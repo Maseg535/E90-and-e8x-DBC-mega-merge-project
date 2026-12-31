@@ -56,6 +56,15 @@ This DBC is derived from and extends the following sources:
 
 ---
 
+## Our other public projects
+
+- [eseries-cic-plugins-project](https://github.com/Maseg535/eseries-cic-plugins-project): Bluetooth, Android Auto, widgets and map styles for the BMW CIC head unit, installed from a USB stick. Beta, with a [project page](https://maseg535.github.io/eseries-cic-plugins-project/)
+- [S3-based-ethernet-adapter-for-Harman-mmis](https://github.com/Maseg535/S3-based-ethernet-adapter-for-Harman-mmis): USB network adapter for the CIC on an ESP32-S3, with Wi-Fi and a console over Bluetooth LE. Firmware files, experimental
+- [c64x-emu](https://github.com/Maseg535/c64x-emu): simulator of the Texas Instruments C64x signal processor in C, with a model of the DM642
+- [pico2w-btstack-spp-notes](https://github.com/Maseg535/pico2w-btstack-spp-notes): practical notes on Bluetooth Classic SPP with the Raspberry Pi Pico 2 W
+
+---
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
