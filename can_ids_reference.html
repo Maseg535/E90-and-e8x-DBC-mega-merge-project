@@ -12,6 +12,14 @@ body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f3f5f7;color:#1d
 .hero p{margin:0;color:#cbd5e1;}
 .meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
 .meta span{display:inline-block;background:#1f2937;color:#e5e7eb;padding:10px 12px;border-radius:999px;font-size:14px;}
+.hero .to-projects{margin-top:12px;}
+.hero .to-projects a{color:#93c5fd;}
+.projects{background:#fff;border:1px solid #dbe3ee;border-radius:18px;padding:22px 24px;margin-top:28px;scroll-margin-top:16px;}
+.projects h2{margin:0 0 12px;font-size:22px;}
+.projects ul{margin:0;padding-left:20px;}
+.projects li{margin:8px 0;line-height:1.5;overflow-wrap:anywhere;}
+.projects a{color:#1d4ed8;}
+@media (prefers-color-scheme:dark){.projects{background:#1e293b;border-color:#334155;}.projects a{color:#93c5fd;}}
 .search-wrap{margin:20px 0 0;}
 .filter-wrap{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;}
 .fbtn{padding:6px 14px;border-radius:999px;border:1px solid #475569;background:transparent;color:#94a3b8;font-size:13px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;}
@@ -129,6 +137,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <section class="hero">
 <h1>BMW CAN IDs Reference</h1>
 <p>Static HTML generated from the merged BMW E8x/E9x DBC. Simple offline reference for CAN IDs, messages, and signals.</p>
+<p class="to-projects"><a href="#projects">Our other public projects &darr;</a></p>
 <div class="meta">
 <span>Source: bmw_e9x_e8x1_merged.dbc</span>
 <span>Generated: 2026-05-03 17:27:52</span>
@@ -15730,6 +15739,15 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 </tr>
 </tbody>
 </table>
+</section>
+<section class="projects" id="projects">
+<h2>Our other public projects</h2>
+<ul>
+<li><a href="https://github.com/Maseg535/eseries-cic-plugins-project">eseries-cic-plugins-project</a>: Bluetooth, Android Auto, widgets and map styles for the BMW CIC head unit, installed from a USB stick. Beta, with a <a href="https://maseg535.github.io/eseries-cic-plugins-project/">project page</a></li>
+<li><a href="https://github.com/Maseg535/S3-based-ethernet-adapter-for-Harman-mmis">S3-based-ethernet-adapter-for-Harman-mmis</a>: USB network adapter for the CIC on an ESP32-S3, with Wi-Fi and a console over Bluetooth LE. Firmware files, experimental</li>
+<li><a href="https://github.com/Maseg535/c64x-emu">c64x-emu</a>: Simulator of the Texas Instruments C64x signal processor in C, with a model of the DM642</li>
+<li><a href="https://github.com/Maseg535/pico2w-btstack-spp-notes">pico2w-btstack-spp-notes</a>: Practical notes on Bluetooth Classic SPP with the Raspberry Pi Pico 2 W</li>
+</ul>
 </section>
 </div>
 <button id="totop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">&#8679;</button>
