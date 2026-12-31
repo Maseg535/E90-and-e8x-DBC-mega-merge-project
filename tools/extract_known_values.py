@@ -21,6 +21,8 @@ from collections import defaultdict, Counter
 LOG_DIR = r"E:\HIL_LOGS"
 JSON_PATH = os.path.join(os.path.dirname(__file__), 'known_values.json')
 MIN_OCCURRENCES = 5  # skip IDs seen fewer than this many times
+# Never publish values of the test car for these: GPS position (0x34A, 0x412-0x415) and chassis number (0x380)
+PRIVATE_IDS = {0x34A, 0x380, 0x412, 0x413, 0x414, 0x415}
 
 # Accumulate: {can_id_decimal: {byte_pos: Counter}}
 byte_counters = defaultdict(lambda: defaultdict(Counter))
@@ -100,11 +102,13 @@ for key, val in existing_raw.items():
 # Build output: start with existing (rekeyed), overwrite with fresh HIL data
 output = {'_meta': meta}
 for key, val in existing.items():
+    if int(key) in PRIVATE_IDS:
+        continue
     output[key] = val
 
 hil_count = 0
 for can_id in sorted(byte_counters.keys()):
-    if id_count[can_id] < MIN_OCCURRENCES:
+    if can_id in PRIVATE_IDS or id_count[can_id] < MIN_OCCURRENCES:
         continue
     byte_dict = byte_counters[can_id]
     max_pos = max(byte_dict.keys())

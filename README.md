@@ -15,13 +15,32 @@ captured signal definitions from real vehicle and HIL (Hardware-in-the-Loop) ben
 
 ---
 
+## Update of 2026-12-31
+
+- **Opens in strict parsers** (checked with cantools): 400 messages, 746 signals. Before, a missing `;` stopped them.
+- **Message lengths** corrected for 99 messages and for all network management frames, from logs of an E90 LCI and from the gateway table of its CIC.
+- **Layout from BMW**: the CIC keeps a table of the K-CAN fields it reads. About 230 fields were added from it. Their place and width are known, their scale and use on an E90 are not checked; the message comments say so.
+- **Corrected meaning or scale**, so check your code if you use these:
+  - `0x330`, `0x366`: range is in whole km (12 bits); `0x330` also has the fuel level. Offset of the temperature in `0x366` is -40
+  - `0x362`: average speed and consumption are 12 bits, both in tenths
+  - `0x2FC`: door bits are in byte 1, byte 0 is the lock state
+  - `0x34A`: longitude comes first, then latitude
+  - `0x413`, `0x415`: GPS data of the CIC, not a lamp status
+  - `0x338`, `0x172`: number of the Check Control message, not a counter
+  - `0x5E2`: services frame of the CIC, not a button of the iDrive controller
+  - `0x26E`: window commands
+- **New messages**: GPS date and time `0x410`, `0x411`, and others seen in logs or in the CIC table
+- Replayed against six logs, 267,232 frames: every length fits
+
+---
+
 ## What Was Added
 
 Signal definitions and message comments added beyond the source material:
 
 - **Central locking (0x2A0)** — `LockCmd_B0/B1/B2`: lock, unlock, trunk open command bytes (empirical)
 - **Windows (0x3B6–0x3B9)** — `WindowMovement`: per-door open/moving/closed state
-- **Interior lighting (0x2FA / 0x2FC)** — FZD lamp states and door/boot/bonnet open bitmask
+- **Doors and locks (0x2FC)** — lock state, door/boot/bonnet open bits
 - **Wiper switch (0x2A6)** — `WiperSpeedMode`, `WiperAutoActive` from SZL stalk
 - **Wiper status (0x252)** — `WiperStatus`: parked / going up
 - **Climate (0x2D5, 0x2D6, 0x34F)** — rear window heater, AC compressor, AC status
