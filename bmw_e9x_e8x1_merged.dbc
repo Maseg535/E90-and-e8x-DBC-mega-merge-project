@@ -50,23 +50,23 @@ BO_ 128 SYNC: 5 XXX
 BO_ 133 Synchronization_SC_VDA: 8 DSC
 
 BO_ 168 EngineAndBrake: 8 DME
- SG_ Checksum_0xa8 : 0|8@1+ (1,0) [0|0] "" EGS,DSC,CAS,Kombi
- SG_ Counter_0xa8 : 8|4@1+ (1,0) [0|15] "" EGS,DSC,CAS,Kombi
- SG_ TORQ_AVL : 12|12@1- (0.5,0) [-1024|1023.5] "Nm" EGS,DSC,CAS,CIC,Kombi
- SG_ ST_TORQ_AVL : 27|4@0+ (1,0) [0|15] "" EGS,DSC,CAS,Kombi
- SG_ TORQ_AVL_DMEE : 28|12@1- (0.5,0) [-1024|1023.5] "Nm" EGS,DSC,CAS,Kombi
- SG_ ST_SW_CLT : 41|2@0+ (1,0) [0|3] "" EGS,DSC,CAS,CIC,Kombi
- SG_ ST_RTIR : 43|2@0+ (1,0) [0|3] "" EGS,DSC,CAS,Kombi
- SG_ ST_DMEA_SWO : 44|2@1+ (1,0) [0|0] "" EGS,DSC,CAS,Kombi
- SG_ RCPT_ACC_SWO_SYS_DME : 47|2@0+ (1,0) [0|3] "" EGS,DSC,CAS,Kombi
- SG_ ST_RCPT_ENG_ACC : 48|2@1+ (1,0) [0|0] "" EGS,DSC,CAS,Kombi
- SG_ ST_RCPT_ENG_ARS : 50|2@1+ (1,0) [0|0] "" EGS,DSC,CAS,Kombi
- SG_ ST_RCPT_ENG_DSC : 52|2@1+ (1,0) [0|0] "" EGS,DSC,CAS,Kombi
- SG_ ST_RCPT_ENG_EGS : 54|2@1+ (1,0) [0|0] "" EGS,DSC,CAS,Kombi
- SG_ ST_OBD_CTFN_GRB : 60|5@0+ (1,0) [0|31] "" EGS,DSC,CAS,Kombi
- SG_ BrakePressed : 61|1@0+ (1,0) [0|1] "" EGS,DSC,CAS,CIC,Kombi
- SG_ BrakeActive : 62|1@0+ (1,0) [0|1] "" EGS,DSC,CAS,CIC,Kombi
- SG_ BrakeStatusInvalid : 63|1@1+ (1,0) [0|1] "" EGS,DSC,CAS,CIC,Kombi
+ SG_ Checksum_0xa8 : 0|8@1+ (1,0) [0|0] "" EGS,DSC,CAS,Kombi,AFS,LDM,VGSG
+ SG_ Counter_0xa8 : 8|4@1+ (1,0) [0|15] "" EGS,DSC,CAS,Kombi,AFS,LDM,VGSG
+ SG_ TORQ_AVL : 12|12@1- (0.5,0) [-1024|1023.5] "Nm" EGS,DSC,CAS,CIC,Kombi,AFS,LDM,VGSG
+ SG_ ST_TORQ_AVL : 27|4@0+ (1,0) [0|15] "" EGS,DSC,CAS,Kombi,AFS,LDM,VGSG
+ SG_ TORQ_AVL_DMEE : 28|12@1- (0.5,0) [-1024|1023.5] "Nm" EGS,DSC,CAS,Kombi,AFS,LDM,VGSG
+ SG_ ST_SW_CLT : 41|2@0+ (1,0) [0|3] "" EGS,DSC,CAS,CIC,Kombi,AFS,LDM,VGSG
+ SG_ ST_RTIR : 43|2@0+ (1,0) [0|3] "" EGS,DSC,CAS,Kombi,AFS,LDM,VGSG
+ SG_ ST_DMEA_SWO : 44|2@1+ (1,0) [0|0] "" EGS,DSC,CAS,Kombi,AFS,LDM,VGSG
+ SG_ RCPT_ACC_SWO_SYS_DME : 47|2@0+ (1,0) [0|3] "" EGS,DSC,CAS,Kombi,AFS,LDM,VGSG
+ SG_ ST_RCPT_ENG_ACC : 48|2@1+ (1,0) [0|0] "" EGS,DSC,CAS,Kombi,AFS,LDM,VGSG
+ SG_ ST_RCPT_ENG_ARS : 50|2@1+ (1,0) [0|0] "" EGS,DSC,CAS,Kombi,AFS,LDM,VGSG
+ SG_ ST_RCPT_ENG_DSC : 52|2@1+ (1,0) [0|0] "" EGS,DSC,CAS,Kombi,AFS,LDM,VGSG
+ SG_ ST_RCPT_ENG_EGS : 54|2@1+ (1,0) [0|0] "" EGS,DSC,CAS,Kombi,AFS,LDM,VGSG
+ SG_ ST_OBD_CTFN_GRB : 60|5@0+ (1,0) [0|31] "" EGS,DSC,CAS,Kombi,AFS,LDM,VGSG
+ SG_ BrakePressed : 61|1@0+ (1,0) [0|1] "" EGS,DSC,CAS,CIC,Kombi,AFS,LDM,VGSG
+ SG_ BrakeActive : 62|1@0+ (1,0) [0|1] "" EGS,DSC,CAS,CIC,Kombi,AFS,LDM,VGSG
+ SG_ BrakeStatusInvalid : 63|1@1+ (1,0) [0|1] "" EGS,DSC,CAS,CIC,Kombi,AFS,LDM,VGSG
 
 BO_ 169 Torque2: 8 DME
  SG_ Checksum_0xa9 : 0|8@1+ (1,0) [0|0] "" EGS,DSC
@@ -79,19 +79,19 @@ BO_ 169 Torque2: 8 DME
  SG_ TORQ_AVL_SPAR_POS : 52|12@1- (0.5,0) [-1023.5|1023.5] "Nm" EGS,DSC
 
 BO_ 170 AccPedal: 8 DME
- SG_ Checksum_0xaa : 0|8@1- (1,0) [0|65535] "" EGS,DSC,ACC,CAS,Kombi,IHKA
- SG_ Counter_0xaa : 8|4@1+ (1,0) [0|14] "" EGS,DSC,ACC,CAS,Kombi,IHKA
- SG_ AcceleratorPedalPercentage : 16|16@1+ (0.04,0) [0|100] "" EGS,DSC,ACC,CAS,CIC,Kombi,IHKA
- SG_ EngineSpeed : 32|16@1+ (0.25,0) [0|8000] "rpm" EGS,DSC,ACC,CAS,CIC,Kombi,IHKA
- SG_ ThrottlelActive : 50|1@0+ (1,0) [0|1] "" EGS,DSC,ACC,CAS,Kombi,IHKA
- SG_ AcceleratorPedalPressed : 52|1@0+ (1,0) [0|7] "" EGS,DSC,ACC,CAS,Kombi,IHKA
- SG_ KickDownPressed : 53|1@0+ (1,0) [0|3] "" EGS,DSC,ACC,CAS,Kombi,IHKA
- SG_ CruisePedalActive : 54|1@0+ (1,0) [0|1] "" EGS,DSC,ACC,CAS,Kombi,IHKA
- SG_ CruisePedalInactive : 55|1@0+ (1,0) [0|1] "" EGS,DSC,ACC,CAS,Kombi,IHKA
+ SG_ Checksum_0xaa : 0|8@1- (1,0) [0|65535] "" EGS,DSC,ACC,CAS,Kombi,IHKA,AFS,LDM,VGSG
+ SG_ Counter_0xaa : 8|4@1+ (1,0) [0|14] "" EGS,DSC,ACC,CAS,Kombi,IHKA,AFS,LDM,VGSG
+ SG_ AcceleratorPedalPercentage : 16|16@1+ (0.04,0) [0|100] "" EGS,DSC,ACC,CAS,CIC,Kombi,IHKA,AFS,LDM,VGSG
+ SG_ EngineSpeed : 32|16@1+ (0.25,0) [0|8000] "rpm" EGS,DSC,ACC,CAS,CIC,Kombi,IHKA,AFS,LDM,VGSG
+ SG_ ThrottlelActive : 50|1@0+ (1,0) [0|1] "" EGS,DSC,ACC,CAS,Kombi,IHKA,AFS,LDM,VGSG
+ SG_ AcceleratorPedalPressed : 52|1@0+ (1,0) [0|7] "" EGS,DSC,ACC,CAS,Kombi,IHKA,AFS,LDM,VGSG
+ SG_ KickDownPressed : 53|1@0+ (1,0) [0|3] "" EGS,DSC,ACC,CAS,Kombi,IHKA,AFS,LDM,VGSG
+ SG_ CruisePedalActive : 54|1@0+ (1,0) [0|1] "" EGS,DSC,ACC,CAS,Kombi,IHKA,AFS,LDM,VGSG
+ SG_ CruisePedalInactive : 55|1@0+ (1,0) [0|1] "" EGS,DSC,ACC,CAS,Kombi,IHKA,AFS,LDM,VGSG
 
 BO_ 172 WheelTorqueDrivetrain2: 8 DME
 
-BO_ 173 Delay_request_ACC: 8 LDM
+BO_ 173 Delay_request_ACC: 7 LDM
 
 BO_ 177 Torque_request_steering: 8 DSC
 
@@ -135,19 +135,25 @@ BO_ 184 Torque_request_DCT: 8 DKG
  SG_ TORQ_TAR_ADJR_POS_DKG : 24|12@1- (0.5,0) [-1024|1023.5] "Nm" DME
  SG_ TORQ_CLT_DKG : 36|12@1- (1,0) [0|0] "" DME
 
-BO_ 185 Torque_request_AFS: 8 AFS
+BO_ 185 Torque_request_AFS: 6 AFS
 
 BO_ 186 TransmissionData: 8 EGS
- SG_ GearTar : 0|4@1+ (1,-4) [0|0] "" DME,DSC,GWS
- SG_ Shifting : 4|1@1+ (1,0) [0|1] "" DME,DSC,GWS
- SG_ GearRatio : 8|8@1+ (0.05,0) [0|255] "" DME,DSC,GWS
- SG_ OutputShaftSpeed : 24|16@1- (0.125,0) [0|0] "rpm" DME,DSC,GWS
- SG_ Checksum_0xba : 40|8@1+ (1,0) [0|255] "" DME,DSC,GWS
- SG_ Counter_0xba : 48|4@1+ (1,0) [0|14] "" DME,DSC,GWS
+ SG_ GearTar : 0|4@1+ (1,-4) [0|0] "" DME,DSC,GWS,ACC,VGSG
+ SG_ Shifting : 4|1@1+ (1,0) [0|1] "" DME,DSC,GWS,ACC,VGSG
+ SG_ GearRatio : 8|8@1+ (0.05,0) [0|255] "" DME,DSC,GWS,ACC,VGSG
+ SG_ OutputShaftSpeed : 24|16@1- (0.125,0) [0|0] "rpm" DME,DSC,GWS,ACC,VGSG
+ SG_ Checksum_0xba : 40|8@1+ (1,0) [0|255] "" DME,DSC,GWS,ACC,VGSG
+ SG_ Counter_0xba : 48|4@1+ (1,0) [0|14] "" DME,DSC,GWS,ACC,VGSG
 
 BO_ 187 Target_torque_request: 8 DSC
 
 BO_ 188 Status_target_torque_conversion: 7 VGSG
+ SG_ TransferCase_0 : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ TransferCase_16 : 16|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ TransferCase_32 : 32|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ TransferCase_35 : 35|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ TransferCase_37 : 37|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ TransferCase_40 : 40|16@1+ (1,0) [0|65535] "" Vector__XXX
 
 BO_ 189 Torque_request_SSG: 8 SMG
 
@@ -170,14 +176,14 @@ BO_ 193 Alive_counter_telephone: 2 CIC
  SG_ AliveCounter_0 : 0|4@1+ (1,0) [0|15] "" Kombi
 
 BO_ 196 SteeringWheelAngle: 7 DSC
- SG_ SteeringPosition : 0|16@1- (0.04395,0) [-600|600] "deg" EPS,DME,ACC,CIC,FRMFA,EDCK,FLA
- SG_ SteeringSpeed : 24|16@1- (0.04395,0) [0|0] "deg/s" EPS,DME,ACC,CIC,FRMFA,EDCK,FLA
- SG_ SteeringWheelAngle_2 : 16|2@1+ (1,0) [0|3] "" CIC,FRMFA,EDCK,FLA
+ SG_ SteeringPosition : 0|16@1- (0.04395,0) [-600|600] "deg" EPS,DME,ACC,CIC,FRMFA,EDCK,FLA,RFK,VGSG
+ SG_ SteeringSpeed : 24|16@1- (0.04395,0) [0|0] "deg/s" EPS,DME,ACC,CIC,FRMFA,EDCK,FLA,RFK,VGSG
+ SG_ SteeringWheelAngle_2 : 16|2@1+ (1,0) [0|3] "" CIC,FRMFA,EDCK,FLA,ACC,RFK,VGSG
 
 BO_ 200 SteeringWheelAngle_slow: 6 SZL
- SG_ SteeringPosition : 0|16@1- (0.04395,0) [-600|600] "deg" DSC,EPS,ACC,CAS,FRMFA
- SG_ Counter_0xc8 : 20|4@1+ (1,0) [0|15] "" DSC,EPS,ACC,CAS,FRMFA
- SG_ SteeringSpeed : 24|16@1- (0.04395,0) [-65535|65535] "deg/s" DSC,EPS,ACC,CAS,FRMFA
+ SG_ SteeringPosition : 0|16@1- (0.04395,0) [-600|600] "deg" DSC,EPS,ACC,CAS,FRMFA,RFK
+ SG_ Counter_0xc8 : 20|4@1+ (1,0) [0|15] "" DSC,EPS,ACC,CAS,FRMFA,RFK
+ SG_ SteeringSpeed : 24|16@1- (0.04395,0) [-65535|65535] "deg/s" DSC,EPS,ACC,CAS,FRMFA,RFK
 
 BO_ 201 SteeringWheelAngle_DSC: 8 SZL
  SG_ SteeringPosition : 0|16@1- (0.04395,0) [-600|600] "deg" DSC,FRMFA
@@ -191,10 +197,10 @@ BO_ 205 Accelerometer2: 8 XXX
  SG_ Counter_0xcd : 52|4@1+ (1,0) [0|15] "" DSC,ACSM
 
 BO_ 206 WheelSpeeds: 8 DSC
- SG_ Wheel_FL : 0|16@1- (0.0625,0) [0|0] "km/h" DME,EGS,Kombi,ACC,CAS,CIC,EDCK
- SG_ Wheel_FR : 16|16@1- (0.0625,0) [0|0] "km/h" DME,EGS,Kombi,ACC,CAS,CIC,EDCK
- SG_ Wheel_RL : 32|16@1- (0.0625,0) [0|0] "km/h" DME,EGS,Kombi,ACC,CAS,CIC,EDCK
- SG_ Wheel_RR : 48|16@1- (0.0625,0) [0|0] "km/h" DME,EGS,Kombi,ACC,CAS,CIC,EDCK
+ SG_ Wheel_FL : 0|16@1- (0.0625,0) [0|0] "km/h" DME,EGS,Kombi,ACC,CAS,CIC,EDCK,AFS,LDM,VGSG
+ SG_ Wheel_FR : 16|16@1- (0.0625,0) [0|0] "km/h" DME,EGS,Kombi,ACC,CAS,CIC,EDCK,AFS,LDM,VGSG
+ SG_ Wheel_RL : 32|16@1- (0.0625,0) [0|0] "km/h" DME,EGS,Kombi,ACC,CAS,CIC,EDCK,AFS,LDM,VGSG
+ SG_ Wheel_RR : 48|16@1- (0.0625,0) [0|0] "km/h" DME,EGS,Kombi,ACC,CAS,CIC,EDCK,AFS,LDM,VGSG
 
 BO_ 209 Accelerometer1: 8 XXX
  SG_ YawRate : 0|16@1- (1,0) [0|0] "" DSC,ACSM
@@ -208,7 +214,7 @@ BO_ 212 Unknown_d4: 8 XXX
  SG_ Counter_0xd4 : 52|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum_0xd4 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
-BO_ 213 Request_wheel_torque_brake: 8 LDM
+BO_ 213 Request_wheel_torque_brake: 6 LDM
  SG_ Checksum_0xd5 : 0|8@1+ (1,0) [0|255] "" DSC
  SG_ Counter_0xd5 : 8|4@1- (1,0) [0|15] "" DSC
 
@@ -220,22 +226,22 @@ BO_ 216 CLU1_VDA: 8 VDA
 BO_ 225 Wheel_torque_brake: 6 DSC
 
 BO_ 226 Status_central_locking_BFT: 8 Gate1
- SG_ DoorLockStatus_BFT : 0|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA
- SG_ DoorOpenStatus_BFT : 24|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA
+ SG_ DoorLockStatus_BFT : 0|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA,SM_BF
+ SG_ DoorOpenStatus_BFT : 24|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA,SM_BF
 
 BO_ 227 CLU2_VDA: 8 VDA
 
 BO_ 230 Status_central_locking_BFTH: 8 Gate1
- SG_ DoorLockStatus_BFTH : 0|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA
- SG_ DoorOpenStatus_BFTH : 24|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA
+ SG_ DoorLockStatus_BFTH : 0|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA,SM_BF
+ SG_ DoorOpenStatus_BFTH : 24|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA,SM_BF
 
 BO_ 234 Status_central_locking_FAT: 8 Gate1
- SG_ DoorLockStatus_FAT : 0|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA
- SG_ DoorOpenStatus_FAT : 24|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA
+ SG_ DoorLockStatus_FAT : 0|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA,SM_BF
+ SG_ DoorOpenStatus_FAT : 24|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA,SM_BF
 
 BO_ 238 Central_locking_status_FATH: 8 Gate1
- SG_ DoorLockStatus_FATH : 0|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA
- SG_ DoorOpenStatus_FATH : 24|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA
+ SG_ DoorLockStatus_FATH : 0|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA,SM_BF
+ SG_ DoorOpenStatus_FATH : 24|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,SM_FA,SM_BF
 
 BO_ 242 Status_central_locking_HK: 8 Gate1
  SG_ BootLockStatus : 0|8@1+ (1,0) [0|255] "" CAS,Kombi,FRMFA,AHM,DWA
@@ -245,8 +251,8 @@ BO_ 242 Status_central_locking_HK: 8 Gate1
 BO_ 244 CLU3_VDA: 8 VDA
 
 BO_ 246 MirrorControl_0F6: 2 FRMFA
- SG_ MirrorControl_2 : 2|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ MirrorControl_10 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ MirrorControl_2 : 2|2@1+ (1,0) [0|3] "" RFK
+ SG_ MirrorControl_10 : 10|2@1+ (1,0) [0|3] "" RFK
 
 BO_ 247 lateral_dynamics_ARS_VDM: 8 ARS
 
@@ -280,17 +286,17 @@ BO_ 298 Sensor_data_ROSE: 8 ASCM
 BO_ 300 input_data_ROSE: 8 DSC
 
 BO_ 304 TerminalStatus: 5 CAS
- SG_ ST_KL_R : 1|2@0+ (1,0) [0|3] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC
- SG_ ST_KL_15 : 3|2@0+ (1,0) [0|1] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC
- SG_ ST_KL_50 : 5|2@0+ (1,0) [0|3] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC
- SG_ ST_KEY_VLD : 7|2@0+ (1,0) [0|3] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC
- SG_ NO_KEY : 11|4@0+ (1,0) [0|15] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC
- SG_ IgnitionOff : 22|1@1+ (1,0) [0|3] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC
- SG_ AccOn : 23|1@1+ (1,0) [0|255] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC
- SG_ ST_KL15_HW : 31|2@0+ (1,0) [0|3] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC
- SG_ Counter_0x130 : 32|4@1+ (1,0) [0|15] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC
- SG_ Checksum_0x130 : 36|4@1+ (1,0) [0|255] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC
- SG_ ClampStatus_6 : 16|2@1+ (1,0) [0|3] "" CIC,FRMFA,Kombi,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC
+ SG_ ST_KL_R : 1|2@0+ (1,0) [0|3] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC,ACC,AFS,LDM,RFK,SM_BF,VGSG
+ SG_ ST_KL_15 : 3|2@0+ (1,0) [0|1] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC,ACC,AFS,LDM,RFK,SM_BF,VGSG
+ SG_ ST_KL_50 : 5|2@0+ (1,0) [0|3] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC,ACC,AFS,LDM,RFK,SM_BF,VGSG
+ SG_ ST_KEY_VLD : 7|2@0+ (1,0) [0|3] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC,ACC,AFS,LDM,RFK,SM_BF,VGSG
+ SG_ NO_KEY : 11|4@0+ (1,0) [0|15] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC,ACC,AFS,LDM,RFK,SM_BF,VGSG
+ SG_ IgnitionOff : 22|1@1+ (1,0) [0|3] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC,ACC,AFS,LDM,RFK,SM_BF,VGSG
+ SG_ AccOn : 23|1@1+ (1,0) [0|255] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC,ACC,AFS,LDM,RFK,SM_BF,VGSG
+ SG_ ST_KL15_HW : 31|2@0+ (1,0) [0|3] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC,ACC,AFS,LDM,RFK,SM_BF,VGSG
+ SG_ Counter_0x130 : 32|4@1+ (1,0) [0|15] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC,ACC,AFS,LDM,RFK,SM_BF,VGSG
+ SG_ Checksum_0x130 : 36|4@1+ (1,0) [0|255] "" DME,EGS,FRMFA,Kombi,CIC,IHKA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,PGS,RDC,ACC,AFS,LDM,RFK,SM_BF,VGSG
+ SG_ ClampStatus_6 : 16|2@1+ (1,0) [0|3] "" CIC,FRMFA,Kombi,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC,ACC,AFS,LDM,RFK,SM_BF,VGSG
 
 BO_ 309 CrashDisconnectControl: 2 ACSM
 
@@ -301,7 +307,7 @@ BO_ 336 Request_1_ACC: 8 LDM
  SG_ Checksum_0x150 : 0|8@1+ (1,0) [0|255] "" ACC
  SG_ Counter_0x150 : 8|4@1- (1,0) [0|15] "" ACC
 
-BO_ 339 Request_2_ACC: 8 LDM
+BO_ 339 Request_2_ACC: 7 LDM
  SG_ Checksum_0x153 : 0|8@1+ (1,0) [0|255] "" ACC
  SG_ Counter_0x153 : 8|4@1- (1,0) [0|15] "" ACC
 
@@ -340,17 +346,17 @@ BO_ 403 DynamicCruiseControlStatus: 8 DSC
  SG_ CruiseSpeedChangeRequest : 48|1@0+ (1,0) [0|1] "" ACC,Kombi
 
 BO_ 404 CruiseControlStalk: 4 SZL
- SG_ Checksum_0x194 : 7|8@0+ (1,0) [0|255] "" ACC,DME,Kombi
- SG_ Counter_0x194 : 11|4@0+ (1,0) [0|14] "" ACC,DME,Kombi
- SG_ requests_0xF : 15|4@0+ (1,0) [0|15] "" ACC,DME,Kombi
- SG_ plus1 : 16|1@0+ (1,0) [0|1] "" ACC,DME,Kombi
- SG_ plus5 : 17|1@0+ (1,0) [0|1] "" ACC,DME,Kombi
- SG_ minus1 : 18|1@0+ (1,0) [0|1] "" ACC,DME,Kombi
- SG_ minus5 : 19|1@0+ (1,0) [0|1] "" ACC,DME,Kombi
- SG_ cancel : 20|1@0+ (1,0) [0|1] "" ACC,DME,Kombi
- SG_ resume : 22|1@0+ (1,0) [0|1] "" ACC,DME,Kombi
- SG_ cancel_lever_up : 23|1@0+ (1,0) [0|1] "" ACC,DME,Kombi
- SG_ setMe_0xFC : 31|8@0+ (1,0) [255|255] "" ACC,DME,Kombi
+ SG_ Checksum_0x194 : 7|8@0+ (1,0) [0|255] "" ACC,DME,Kombi,LDM
+ SG_ Counter_0x194 : 11|4@0+ (1,0) [0|14] "" ACC,DME,Kombi,LDM
+ SG_ requests_0xF : 15|4@0+ (1,0) [0|15] "" ACC,DME,Kombi,LDM
+ SG_ plus1 : 16|1@0+ (1,0) [0|1] "" ACC,DME,Kombi,LDM
+ SG_ plus5 : 17|1@0+ (1,0) [0|1] "" ACC,DME,Kombi,LDM
+ SG_ minus1 : 18|1@0+ (1,0) [0|1] "" ACC,DME,Kombi,LDM
+ SG_ minus5 : 19|1@0+ (1,0) [0|1] "" ACC,DME,Kombi,LDM
+ SG_ cancel : 20|1@0+ (1,0) [0|1] "" ACC,DME,Kombi,LDM
+ SG_ resume : 22|1@0+ (1,0) [0|1] "" ACC,DME,Kombi,LDM
+ SG_ cancel_lever_up : 23|1@0+ (1,0) [0|1] "" ACC,DME,Kombi,LDM
+ SG_ setMe_0xFC : 31|8@0+ (1,0) [255|255] "" ACC,DME,Kombi,LDM
 
 BO_ 405 Operation_push_button_MSA: 2 IHKA
  SG_ PushButtonMSA_1 : 0|2@1+ (1,0) [0|3] "" CIC
@@ -374,38 +380,38 @@ BO_ 408 GearSelectorSwitch: 5 GWS
  SG_ always11 : 38|2@1+ (1,0) [0|3] "" EGS,DME,Kombi
 
 BO_ 414 StatusDSC_KCAN: 8 DSC
- SG_ DSC_full_off : 8|4@1+ (1,0) [0|1] "" Kombi,CIC,CAS,FRMFA,AHM
- SG_ DTC_on : 12|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,FRMFA,AHM
- SG_ Counter_0x19e : 20|4@1+ (1,0) [0|15] "" Kombi,CIC,CAS,FRMFA,AHM
- SG_ BrakeStates : 40|8@1+ (1,0) [0|255] "" Kombi,CIC,CAS,FRMFA,AHM
- SG_ BrakePressure : 48|8@1- (1,0) [0|0] "" Kombi,CIC,CAS,FRMFA,AHM
- SG_ Checksum_0x19e : 56|8@1+ (1,0) [0|255] "" Kombi,CIC,CAS,FRMFA,AHM
+ SG_ DSC_full_off : 8|4@1+ (1,0) [0|1] "" Kombi,CIC,CAS,FRMFA,AHM,ACC,AFS,LDM,RFK,VGSG
+ SG_ DTC_on : 12|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,FRMFA,AHM,ACC,AFS,LDM,RFK,VGSG
+ SG_ Counter_0x19e : 20|4@1+ (1,0) [0|15] "" Kombi,CIC,CAS,FRMFA,AHM,ACC,AFS,LDM,RFK,VGSG
+ SG_ BrakeStates : 40|8@1+ (1,0) [0|255] "" Kombi,CIC,CAS,FRMFA,AHM,ACC,AFS,LDM,RFK,VGSG
+ SG_ BrakePressure : 48|8@1- (1,0) [0|0] "" Kombi,CIC,CAS,FRMFA,AHM,ACC,AFS,LDM,RFK,VGSG
+ SG_ Checksum_0x19e : 56|8@1+ (1,0) [0|255] "" Kombi,CIC,CAS,FRMFA,AHM,ACC,AFS,LDM,RFK,VGSG
 
 BO_ 416 Speed: 8 DSC
- SG_ VehicleSpeed : 0|12@1- (0.103,0) [0|0] "km/h" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC
- SG_ MovingForward : 12|1@1+ (1,0) [0|1] "" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC
- SG_ MovingReverse : 13|1@1+ (1,0) [0|1] "" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC
- SG_ LongAcc : 16|12@1- (0.025,0) [0|0] "m/s^2" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC
- SG_ LatlAcc : 28|12@1- (0.025,0) [0|0] "m/s^2" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC
- SG_ YawRate : 40|12@1- (0.05,0) [0|0] "deg/s" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC
- SG_ Counter_0x1a0 : 52|4@1+ (1,0) [0|14] "" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC
- SG_ Checksum_0x1a0 : 56|8@1+ (1,0) [0|255] "" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC
+ SG_ VehicleSpeed : 0|12@1- (0.103,0) [0|0] "km/h" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC,LDM,RFK,SM_BF,VGSG
+ SG_ MovingForward : 12|1@1+ (1,0) [0|1] "" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC,LDM,RFK,SM_BF,VGSG
+ SG_ MovingReverse : 13|1@1+ (1,0) [0|1] "" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC,LDM,RFK,SM_BF,VGSG
+ SG_ LongAcc : 16|12@1- (0.025,0) [0|0] "m/s^2" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC,LDM,RFK,SM_BF,VGSG
+ SG_ LatlAcc : 28|12@1- (0.025,0) [0|0] "m/s^2" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC,LDM,RFK,SM_BF,VGSG
+ SG_ YawRate : 40|12@1- (0.05,0) [0|0] "deg/s" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC,LDM,RFK,SM_BF,VGSG
+ SG_ Counter_0x1a0 : 52|4@1+ (1,0) [0|14] "" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC,LDM,RFK,SM_BF,VGSG
+ SG_ Checksum_0x1a0 : 56|8@1+ (1,0) [0|255] "" Kombi,CIC,IHKA,ACC,CAS,FRMFA,SM_FA,AHM,CTM,EDCK,FLA,FZD,GWS,PGS,RDC,LDM,RFK,SM_BF,VGSG
 
 BO_ 417 SpeedKombi_1A1: 5 XXX
  SG_ SpeedKmh_1A1 : 23|16@0+ (0.0160934,0) [0|1054.4] "km/h" Kombi,CIC
 
 BO_ 418 TransimissionData2: 8 EGS
- SG_ Counter_0x1a2 : 28|4@1+ (1,0) [0|14] "" DME,Kombi
- SG_ ManualMode : 50|1@0+ (1,0) [0|1] "" DME,Kombi
- SG_ Checksum_0x1a2 : 56|8@1+ (1,0) [0|255] "" DME,Kombi
+ SG_ Counter_0x1a2 : 28|4@1+ (1,0) [0|14] "" DME,Kombi,VGSG
+ SG_ ManualMode : 50|1@0+ (1,0) [0|1] "" DME,Kombi,VGSG
+ SG_ Checksum_0x1a2 : 56|8@1+ (1,0) [0|255] "" DME,Kombi,VGSG
 
 BO_ 419 Raw_data_longitudinal_acceleration: 5 DSC
 
 BO_ 422 DistanceRoute: 8 DSC
- SG_ SpeedCounter1 : 0|16@1+ (1,0) [0|65535] "" Kombi,CIC
- SG_ SpeedCounter2 : 16|16@1+ (1,0) [0|65535] "" Kombi,CIC
- SG_ SpeedCounter3 : 32|16@1+ (1,0) [0|65535] "" Kombi,CIC
- SG_ TimeCounter : 48|16@1+ (1,0) [0|65535] "" Kombi,CIC
+ SG_ SpeedCounter1 : 0|16@1+ (1,0) [0|65535] "" Kombi,CIC,RFK
+ SG_ SpeedCounter2 : 16|16@1+ (1,0) [0|65535] "" Kombi,CIC,RFK
+ SG_ SpeedCounter3 : 32|16@1+ (1,0) [0|65535] "" Kombi,CIC,RFK
+ SG_ TimeCounter : 48|16@1+ (1,0) [0|65535] "" Kombi,CIC,RFK
 
 BO_ 423 actuation_request_EMF: 8 DSC
 
@@ -422,11 +428,11 @@ BO_ 426 Effect_ErgoCommander: 8 CIC
 BO_ 428 Status_ARS_module: 8 ARS
 
 BO_ 436 InstrumentClusterStatus_KOMBI: 8 Kombi
- SG_ HandbrakeActive : 41|1@1+ (1,0) [0|1] "" Kombi,DSC
- SG_ SpeedDisplayed : 0|12@1+ (0.1,0) [0|409.5] "km/h" CIC,DSC
- SG_ SpeedUnit : 12|2@1+ (1,0) [0|3] "" CIC,DSC
- SG_ DSCLight : 38|2@1+ (1,0) [0|3] "" CIC,DSC
- SG_ HandBrakeLight : 48|7@1+ (1,0) [0|127] "" CIC,DSC
+ SG_ HandbrakeActive : 41|1@1+ (1,0) [0|1] "" Kombi,DSC,ACC,LDM
+ SG_ SpeedDisplayed : 0|12@1+ (0.1,0) [0|409.5] "km/h" CIC,DSC,ACC,LDM
+ SG_ SpeedUnit : 12|2@1+ (1,0) [0|3] "" CIC,DSC,ACC,LDM
+ SG_ DSCLight : 38|2@1+ (1,0) [0|3] "" CIC,DSC,ACC,LDM
+ SG_ HandBrakeLight : 48|7@1+ (1,0) [0|127] "" CIC,DSC,ACC,LDM
 
 BO_ 437 HeatFlow_LoadTorqueClimate: 7 IHKA
  SG_ AirConditionHeatFlow : 8|8@1+ (1,0) [0|255] "" CIC
@@ -463,24 +469,24 @@ BO_ 454 Acoustic_message_PDC: 4 PDC
  SG_ PDCAcousticMessage_4 : 24|8@1+ (1,0) [0|255] "" CIC
 
 BO_ 464 EngineData: 8 DME
- SG_ TEMP_ENG : 0|8@1+ (1,-48) [0|0] "degC" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC
- SG_ TEMP_EOI : 8|8@1+ (1,-48) [0|0] "degC" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC
- SG_ Counter_0x1d0 : 16|4@1+ (1,0) [0|14] "" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC
- SG_ ST_ENG_RUN : 20|2@1+ (1,0) [0|0] "" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC
- SG_ ST_SW_WAUP : 22|2@1+ (1,0) [0|0] "" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC
- SG_ AIP_ENG : 24|8@1+ (2,598) [600|1106] "hPa" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC
- SG_ IJV_FU : 32|16@1+ (1,0) [0|65535] "" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC
- SG_ CTR_SLCK : 48|2@1+ (1,0) [0|0] "" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC
- SG_ RPM_IDLG_TAR : 56|8@1+ (5,0) [0|1270] "rpm" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC
+ SG_ TEMP_ENG : 0|8@1+ (1,-48) [0|0] "degC" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC,ACC,AFS,VGSG
+ SG_ TEMP_EOI : 8|8@1+ (1,-48) [0|0] "degC" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC,ACC,AFS,VGSG
+ SG_ Counter_0x1d0 : 16|4@1+ (1,0) [0|14] "" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC,ACC,AFS,VGSG
+ SG_ ST_ENG_RUN : 20|2@1+ (1,0) [0|0] "" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC,ACC,AFS,VGSG
+ SG_ ST_SW_WAUP : 22|2@1+ (1,0) [0|0] "" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC,ACC,AFS,VGSG
+ SG_ AIP_ENG : 24|8@1+ (2,598) [600|1106] "hPa" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC,ACC,AFS,VGSG
+ SG_ IJV_FU : 32|16@1+ (1,0) [0|65535] "" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC,ACC,AFS,VGSG
+ SG_ CTR_SLCK : 48|2@1+ (1,0) [0|0] "" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC,ACC,AFS,VGSG
+ SG_ RPM_IDLG_TAR : 56|8@1+ (5,0) [0|1270] "rpm" Kombi,CIC,CAS,FRMFA,AHM,DWA,GWS,IHKA,PGS,RDC,ACC,AFS,VGSG
 
 BO_ 466 TransmissionDataDisplay: 6 EGS
- SG_ ShiftLeverPosition : 0|4@1+ (1,0) [0|8] "" Kombi,CIC,GWS
- SG_ ShiftLeverPositionXOR : 4|4@1+ (1,0) [0|0] "" Kombi,CIC,GWS
- SG_ GearAct : 12|4@1+ (1,-4) [0|15] "" Kombi,CIC,GWS
- SG_ SportButtonState : 26|1@1+ (1,0) [0|1] "" Kombi,CIC,GWS
- SG_ Counter_0x1d2 : 28|4@1+ (1,0) [0|14] "" Kombi,CIC,GWS
- SG_ ShiftLeverMode : 32|2@1+ (1,0) [0|3] "" Kombi,CIC,GWS
- SG_ xFF : 40|8@1+ (1,0) [0|255] "" Kombi,CIC,GWS
+ SG_ ShiftLeverPosition : 0|4@1+ (1,0) [0|8] "" Kombi,CIC,GWS,ACC
+ SG_ ShiftLeverPositionXOR : 4|4@1+ (1,0) [0|0] "" Kombi,CIC,GWS,ACC
+ SG_ GearAct : 12|4@1+ (1,-4) [0|15] "" Kombi,CIC,GWS,ACC
+ SG_ SportButtonState : 26|1@1+ (1,0) [0|1] "" Kombi,CIC,GWS,ACC
+ SG_ Counter_0x1d2 : 28|4@1+ (1,0) [0|14] "" Kombi,CIC,GWS,ACC
+ SG_ ShiftLeverMode : 32|2@1+ (1,0) [0|3] "" Kombi,CIC,GWS,ACC
+ SG_ xFF : 40|8@1+ (1,0) [0|255] "" Kombi,CIC,GWS,ACC
 
 BO_ 470 SteeringButtons: 2 SZL
  SG_ Telephone : 0|1@0+ (1,0) [0|1] "" CIC,Kombi
@@ -531,10 +537,10 @@ BO_ 483 Operation_pushbutton_interior_lighting: 2 FZD
  SG_ InteriorLightButton_2 : 2|1@1+ (1,0) [0|1] "" FRMFA
 
 BO_ 487 Operation_seat_heating_seat_climate_FA: 2 IHKA
- SG_ SeatHeatingButtonDriver : 0|2@1+ (1,0) [0|3] "" Gate1,SM_FA
+ SG_ SeatHeatingButtonDriver : 0|2@1+ (1,0) [0|3] "" Gate1,SM_FA,SM_BF
 
 BO_ 488 Operation_seat_heating_seat_climate_BF: 2 IHKA
- SG_ SeatHeatingButtonPassenger : 0|2@1+ (1,0) [0|3] "" Gate1,SM_FA
+ SG_ SeatHeatingButtonPassenger : 0|2@1+ (1,0) [0|3] "" Gate1,SM_FA,SM_BF
 
 BO_ 490 Steering_column_adjustment_control: 8 IHKA
 
@@ -550,15 +556,17 @@ BO_ 494 Steering_column_switch_operation: 2 FRMFA
 BO_ 495 Operation_backrest_adjust_BF: 8 SZM
 
 BO_ 498 Operation_seat_memory_BF: 2 SZM
+ SG_ SeatMemoryButton : 0|3@1+ (1,0) [0|7] "" SM_BF,SM_FA
 
 BO_ 499 Operation_seat_memory_FA: 2 SZM
+ SG_ SeatMemoryButton : 0|3@1+ (1,0) [0|7] "" SM_BF,SM_FA
 
 BO_ 502 TurnSignals: 2 FRMFA
- SG_ HoldActivated : 0|1@1+ (1,0) [0|1] "" Kombi,FRMFA,AHM
- SG_ LeftTurn : 4|1@1+ (1,0) [0|1] "" Kombi,FRMFA,CIC,AHM
- SG_ RightTurn : 5|1@0+ (1,0) [0|1] "" Kombi,FRMFA,CIC,AHM
- SG_ TurnSignalActive : 8|1@0+ (1,0) [0|1] "" Kombi,FRMFA,AHM
- SG_ TurnSignalIdle : 9|1@0+ (1,0) [0|1] "" Kombi,FRMFA,AHM
+ SG_ HoldActivated : 0|1@1+ (1,0) [0|1] "" Kombi,FRMFA,AHM,ACC,RFK
+ SG_ LeftTurn : 4|1@1+ (1,0) [0|1] "" Kombi,FRMFA,CIC,AHM,ACC,RFK
+ SG_ RightTurn : 5|1@0+ (1,0) [0|1] "" Kombi,FRMFA,CIC,AHM,ACC,RFK
+ SG_ TurnSignalActive : 8|1@0+ (1,0) [0|1] "" Kombi,FRMFA,AHM,ACC,RFK
+ SG_ TurnSignalIdle : 9|1@0+ (1,0) [0|1] "" Kombi,FRMFA,AHM,ACC,RFK
 
 BO_ 504 Operation_SHD_MDS: 2 FZD
  SG_ SunroofSwitch : 0|8@1+ (1,0) [0|255] "" Vector__XXX
@@ -595,8 +603,13 @@ BO_ 517 Acoustic_request_Kombi: 2 Kombi
 BO_ 518 Control_Display_Shiftlights: 2 DME
 
 BO_ 523 Memory_adjustment: 2 SM_FA
+ SG_ MemoryCommand : 0|2@1+ (1,0) [0|3] "" FRMFA
+ SG_ MemoryNumber : 8|8@1+ (1,0) [0|255] "" FRMFA
 
 BO_ 524 Steering_column_control: 5 SM_FA
+ SG_ SteeringColumnCommand : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SteeringColumnPosition_1 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SteeringColumnPosition_2 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
 
 BO_ 525 Position_steering_column: 8 IHKA
 
@@ -607,16 +620,16 @@ BO_ 529 Status_HUD: 8 HUD
 BO_ 530 Height_levels_air_spring: 8 EHC
 
 BO_ 538 LampStatus: 3 FRMFA
- SG_ DippedBeam : 0|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1
- SG_ MainBeam : 1|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1
- SG_ SideLights : 2|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1
- SG_ FrontFogLights : 5|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1
- SG_ RearFogLights : 6|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1
- SG_ BrakeLights : 7|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1
- SG_ ReverseLight : 8|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1
- SG_ LampStatus_9 : 9|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1
- SG_ LampStatus_12 : 12|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1
- SG_ DaytimeLights : 13|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1
+ SG_ DippedBeam : 0|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1,RFK
+ SG_ MainBeam : 1|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1,RFK
+ SG_ SideLights : 2|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1,RFK
+ SG_ FrontFogLights : 5|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1,RFK
+ SG_ RearFogLights : 6|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1,RFK
+ SG_ BrakeLights : 7|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1,RFK
+ SG_ ReverseLight : 8|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1,RFK
+ SG_ LampStatus_9 : 9|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1,RFK
+ SG_ LampStatus_12 : 12|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1,RFK
+ SG_ DaytimeLights : 13|1@1+ (1,0) [0|1] "" Kombi,CIC,CAS,AHM,CID,FLA,Gate1,RFK
 
 BO_ 540 Operation_NightVision: 8 CCC
 
@@ -635,20 +648,36 @@ BO_ 552 Operation_special_function: 2 CIC
 
 BO_ 554 Status_BFS: 3 Gate1
  SG_ SeatHeatingPS : 4|4@1+ (1,0) [0|15] "" CIC,IHKA
+ SG_ SeatStatus_0 : 0|4@1+ (1,0) [0|15] "" IHKA
+ SG_ SeatStatus_8 : 8|4@1+ (1,0) [0|15] "" IHKA
+ SG_ SeatStatus_12 : 12|2@1+ (1,0) [0|3] "" IHKA
+ SG_ SeatStatus_14 : 14|2@1+ (1,0) [0|3] "" IHKA
+ SG_ SeatStatus_16 : 16|4@1+ (1,0) [0|15] "" IHKA
 
 BO_ 556 Operation_push_button_NSL: 2 FRMFA
  SG_ RearFogButton : 0|2@1+ (1,0) [0|3] "" Vector__XXX
 
 BO_ 562 Status_FAS: 3 Gate1
  SG_ SeatHeatingDR : 4|4@1+ (1,0) [0|15] "" CIC,IHKA
+ SG_ SeatStatus_0 : 0|4@1+ (1,0) [0|15] "" IHKA
+ SG_ SeatStatus_8 : 8|4@1+ (1,0) [0|15] "" IHKA
+ SG_ SeatStatus_12 : 12|2@1+ (1,0) [0|3] "" IHKA
+ SG_ SeatStatus_14 : 14|2@1+ (1,0) [0|3] "" IHKA
+ SG_ SeatStatus_16 : 16|4@1+ (1,0) [0|15] "" IHKA
 
 BO_ 566 Status_FASH: 3 XXX
+ SG_ SeatStatus_0 : 0|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ SeatStatus_4 : 4|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ SeatStatus_8 : 8|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ SeatStatus_12 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatStatus_14 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatStatus_16 : 16|4@1+ (1,0) [0|15] "" Vector__XXX
 
 BO_ 570 Status_radio_key: 4 CAS
- SG_ KeyfobAction : 8|8@1+ (1,0) [0|255] "" CIC,RAD1,FRMFA,Kombi,SM_FA,CID,DWA,FZD,IHKA
- SG_ KeyfobButton : 16|8@1+ (1,0) [0|255] "" CIC,RAD1,FRMFA,Kombi,SM_FA,CID,DWA,FZD,IHKA
- SG_ IgnitionKey_1 : 0|4@1+ (1,0) [0|15] "" CIC,FRMFA,Kombi,SM_FA,CID,DWA,FZD,IHKA
- SG_ IgnitionKey_2 : 4|4@1+ (1,0) [0|15] "" CIC,FRMFA,Kombi,SM_FA,CID,DWA,FZD,IHKA
+ SG_ KeyfobAction : 8|8@1+ (1,0) [0|255] "" CIC,RAD1,FRMFA,Kombi,SM_FA,CID,DWA,FZD,IHKA,RFK,SM_BF
+ SG_ KeyfobButton : 16|8@1+ (1,0) [0|255] "" CIC,RAD1,FRMFA,Kombi,SM_FA,CID,DWA,FZD,IHKA,RFK,SM_BF
+ SG_ IgnitionKey_1 : 0|4@1+ (1,0) [0|15] "" CIC,FRMFA,Kombi,SM_FA,CID,DWA,FZD,IHKA,RFK,SM_BF
+ SG_ IgnitionKey_2 : 4|4@1+ (1,0) [0|15] "" CIC,FRMFA,Kombi,SM_FA,CID,DWA,FZD,IHKA,RFK,SM_BF
 
 BO_ 571 Status_climate_front_extended: 8 IHKA
 
@@ -677,6 +706,8 @@ BO_ 585 Control_rear_view_camera: 8 CCC
 
 BO_ 586 Status_PDC: 2 PDC
  SG_ PDCStatus : 0|2@1+ (1,0) [0|3] "" CIC,IHKA
+ SG_ PDCStatus_2 : 2|2@1+ (1,0) [0|3] "" IHKA
+ SG_ PDCStatus_4 : 4|4@1+ (1,0) [0|15] "" IHKA
 
 BO_ 587 Status_door_sensors: 2 FRMFA
  SG_ DoorSensors_1 : 0|2@1+ (1,0) [0|3] "" CIC,Gate1
@@ -687,7 +718,15 @@ BO_ 594 Wiper_status: 2 Gate1
 
 BO_ 598 Challenge_Passive_Access: 8 CAS
 
-BO_ 600 Status_Transmission_Passive_Access: 8 PGS
+BO_ 600 Status_Transmission_Passive_Access: 5 PGS
+ SG_ PassiveAccess_0 : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PassiveAccess_1 : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PassiveAccess_2 : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PassiveAccess_8 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PassiveAccess_16 : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PassiveAccess_17 : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PassiveAccess_18 : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PassiveAccess_19 : 19|1@1+ (1,0) [0|1] "" Vector__XXX
 
 BO_ 604 Operation_of_climate_additional_programs: 2 CIC
  SG_ AirConditionAddOnProgramCabrio : 0|2@1+ (1,0) [0|3] "" IHKA
@@ -727,11 +766,11 @@ BO_ 621 Operation_blinds_MK: 3 IHKA
  SG_ BlindButton : 0|2@1+ (1,0) [0|3] "" Gate1
 
 BO_ 622 Control_FH_SHD_central_comfort: 8 CAS
- SG_ FrontDrvWindow : 0|3@1+ (1,0) [0|7] "" FRMFA,Gate1,SM_FA,CTM,DWA,FZD
- SG_ FrontPasWindow : 3|3@1+ (1,0) [0|7] "" FRMFA,Gate1,SM_FA,CTM,DWA,FZD
- SG_ RearDrvWindow : 8|3@1+ (1,0) [0|7] "" FRMFA,Gate1,SM_FA,CTM,DWA,FZD
- SG_ RearPasWindow : 11|3@1+ (1,0) [0|7] "" FRMFA,Gate1,SM_FA,CTM,DWA,FZD
- SG_ WindowMode : 30|2@1+ (1,0) [0|3] "" CTM,DWA,FRMFA,FZD,Gate1,SM_FA
+ SG_ FrontDrvWindow : 0|3@1+ (1,0) [0|7] "" FRMFA,Gate1,SM_FA,CTM,DWA,FZD,SM_BF
+ SG_ FrontPasWindow : 3|3@1+ (1,0) [0|7] "" FRMFA,Gate1,SM_FA,CTM,DWA,FZD,SM_BF
+ SG_ RearDrvWindow : 8|3@1+ (1,0) [0|7] "" FRMFA,Gate1,SM_FA,CTM,DWA,FZD,SM_BF
+ SG_ RearPasWindow : 11|3@1+ (1,0) [0|7] "" FRMFA,Gate1,SM_FA,CTM,DWA,FZD,SM_BF
+ SG_ WindowMode : 30|2@1+ (1,0) [0|3] "" CTM,DWA,FRMFA,FZD,Gate1,SM_FA,SM_BF
 
 BO_ 627 CIC_Status_for_Idrive: 8 CIC
  SG_ ccsRotaryEncoderConfig_0 : 0|5@1+ (1,0) [0|31] "" ZBE
@@ -784,6 +823,10 @@ BO_ 637 Status_convertible_top_manual_convertible: 8 CAS
 
 BO_ 638 Status_convertible_top_convertible: 3 CTM
  SG_ PositionFoldingtopCabrioStatus : 0|3@1+ (1,0) [0|7] "" CIC,CAS,FRMFA,Kombi,EDCK,FZD,GWS,IHKA,PGS
+ SG_ FoldingTop_3 : 3|2@1+ (1,0) [0|3] "" EDCK,FRMFA,FZD,GWS,IHKA,PGS
+ SG_ FoldingTop_8 : 8|2@1+ (1,0) [0|3] "" EDCK,FRMFA,FZD,GWS,IHKA,PGS
+ SG_ FoldingTop_10 : 10|2@1+ (1,0) [0|3] "" EDCK,FRMFA,FZD,GWS,IHKA,PGS
+ SG_ FoldingTop_12 : 12|2@1+ (1,0) [0|3] "" EDCK,FRMFA,FZD,GWS,IHKA,PGS
 
 BO_ 639 Status_central_locking_convertible_top: 8 Gate1
 
@@ -794,13 +837,15 @@ BO_ 644 Control_remote_start_safety_vehicle: 2 CAS
 BO_ 646 Electrochromic_control: 2 FZD
  SG_ AmbientLight : 0|8@1+ (1,0) [0|100] "" CIC,FRMFA
 
-BO_ 652 Pushbutton_vertical_dynamics: 8 GWS
+BO_ 652 Pushbutton_vertical_dynamics: 2 GWS
 
-BO_ 653 Operation_pushbutton_sport: 8 GWS
+BO_ 653 Operation_pushbutton_sport: 2 GWS
 
 BO_ 656 Control_response_hydrogen_vehicle: 8 XXX
 
-BO_ 658 Control_high_beam_assistant: 8 FLA
+BO_ 658 Control_high_beam_assistant: 2 FLA
+ SG_ HighBeamRequest : 0|2@1+ (1,0) [0|3] "" FRMFA
+ SG_ HighBeamRequest_8 : 8|8@1+ (1,0) [0|255] "" FRMFA
 
 BO_ 670 Central_locking_control_for_security_vehicle: 8 XXX
 
@@ -832,23 +877,26 @@ BO_ 674 Operation_of_climate_stand_functions: 2 CIC
 BO_ 676 Operation_personalization: 4 Kombi
 
 BO_ 678 WiperSwitch: 2 SZL
- SG_ WiperSpeedMode : 0|4@1+ (1,0) [0|15] "" FRMFA,Kombi,CIC,DSC,FZD,IHKA
- SG_ WiperAutoActive : 4|1@1+ (1,0) [0|1] "" FRMFA,Kombi,CIC,DSC,FZD,IHKA
+ SG_ WiperSpeedMode : 0|4@1+ (1,0) [0|15] "" FRMFA,Kombi,CIC,DSC,FZD,IHKA,ACC
+ SG_ WiperAutoActive : 4|1@1+ (1,0) [0|1] "" FRMFA,Kombi,CIC,DSC,FZD,IHKA,ACC
 
 BO_ 690 WheelPressure_KCAN: 8 DSC
- SG_ BrakePressure_1 : 0|8@1+ (1,0) [0|255] "" CIC
- SG_ BrakePressure_2 : 8|8@1+ (1,0) [0|255] "" CIC
- SG_ BrakePressure_3 : 16|8@1+ (1,0) [0|255] "" CIC
- SG_ BrakePressure_4 : 24|8@1+ (1,0) [0|255] "" CIC
+ SG_ BrakePressure_1 : 0|8@1+ (1,0) [0|255] "" CIC,ACC
+ SG_ BrakePressure_2 : 8|8@1+ (1,0) [0|255] "" CIC,ACC
+ SG_ BrakePressure_3 : 16|8@1+ (1,0) [0|255] "" CIC,ACC
+ SG_ BrakePressure_4 : 24|8@1+ (1,0) [0|255] "" CIC,ACC
 
 BO_ 691 AccelerationData: 5 DSC
  SG_ Checksum_0x2b3 : 7|8@0+ (1,0) [0|15] "" ACSM,DME,FRMFA
  SG_ Counter_0x2b3 : 8|4@1+ (1,0) [0|15] "" ACSM,DME,FRMFA
  SG_ Deceleration : 12|8@1- (1,0) [0|255] "" ACSM,DME,FRMFA
 
-BO_ 692 DWA_Alarm: 8 DWA
+BO_ 692 DWA_Alarm: 2 DWA
+ SG_ AlarmStatus_0 : 0|8@1+ (1,0) [0|255] "" FRMFA
+ SG_ AlarmStatus_8 : 8|4@1+ (1,0) [0|15] "" FRMFA
 
-BO_ 694 Control_horn_DWA: 8 DWA
+BO_ 694 Control_horn_DWA: 2 DWA
+ SG_ AlarmHorn : 0|2@1+ (1,0) [0|3] "" Vector__XXX
 
 BO_ 696 Operation_onboard_computer: 6 CIC
  SG_ OperationBordcomputer_0 : 0|4@1+ (1,0) [0|15] "" Kombi
@@ -888,7 +936,7 @@ BO_ 710 Telematic_Service_Control: 2 CIC
 BO_ 711 Display_Kombination_extended: 8 DME
 
 BO_ 714 Outside_temperature: 2 Kombi
- SG_ OutsideTemp : 0|8@1+ (0.5,-40) [-40|87.5] "degC" CIC,IHKA,CAS,FRMFA,SM_FA,CTM,DWA,FLA,FZD,Gate1,PGS,RDC
+ SG_ OutsideTemp : 0|8@1+ (0.5,-40) [-40|87.5] "degC" CIC,IHKA,CAS,FRMFA,SM_FA,CTM,DWA,FLA,FZD,Gate1,PGS,RDC,RFK,SM_BF
 
 BO_ 716 Control_monitor_rear: 8 RSE
 
@@ -929,7 +977,11 @@ BO_ 738 Status_setting_video_night_vision: 8 NVC
 BO_ 739 Status_setting_video_rear_view_camera: 8 RFK
 
 BO_ 740 Status_trailer: 2 AHM
- SG_ TrailerStatus : 0|2@1+ (1,0) [0|3] "" CIC,FRMFA,Kombi,DSC
+ SG_ TrailerStatus : 0|2@1+ (1,0) [0|3] "" CIC,FRMFA,Kombi,DSC,RFK
+ SG_ Trailer_2 : 2|3@1+ (1,0) [0|7] "" DSC,FRMFA,RFK
+ SG_ Trailer_5 : 5|2@1+ (1,0) [0|3] "" DSC,FRMFA,RFK
+ SG_ Trailer_8 : 8|2@1+ (1,0) [0|3] "" DSC,FRMFA,RFK
+ SG_ Trailer_10 : 10|3@1+ (1,0) [0|7] "" DSC,FRMFA,RFK
 
 BO_ 742 Status_of_air_distribution_FA: 8 IHKA
  SG_ ClimateTemp : 56|8@1+ (0.5,0) [0|127.5] "degC" CIC
@@ -952,9 +1004,9 @@ BO_ 750 Status_climate_additional_programs: 2 IHKA
  SG_ AirConditionAddOnProgramCabrio : 0|2@1+ (1,0) [0|3] "" CIC
 
 BO_ 752 Status_air_condition_functions: 2 IHKA
- SG_ ParkFunctions_1 : 8|2@1+ (1,0) [0|3] "" CIC,CAS,SM_FA,DWA
- SG_ ParkFunctions_2 : 2|2@1+ (1,0) [0|3] "" CIC,CAS,SM_FA,DWA
- SG_ ParkFunctions_3 : 0|2@1+ (1,0) [0|3] "" CIC,CAS,SM_FA,DWA
+ SG_ ParkFunctions_1 : 8|2@1+ (1,0) [0|3] "" CIC,CAS,SM_FA,DWA,SM_BF
+ SG_ ParkFunctions_2 : 2|2@1+ (1,0) [0|3] "" CIC,CAS,SM_FA,DWA,SM_BF
+ SG_ ParkFunctions_3 : 0|2@1+ (1,0) [0|3] "" CIC,CAS,SM_FA,DWA,SM_BF
 
 BO_ 753 Status_driver_detection: 3 MRSZ
  SG_ Checksum_0x2f1 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
@@ -991,40 +1043,40 @@ BO_ 760 Time_Date: 8 Kombi
  SG_ ShowTimeDate_6 : 32|4@1+ (1,0) [0|15] "" CIC,CAS,CTM,DWA,PGS,RDC
 
 BO_ 762 OccupancySeatBeltContact: 5 ACSM
- SG_ BeltDriver : 0|8@1+ (1,0) [0|255] "" Kombi,DME,CAS,CIC,FRMFA,SM_FA
- SG_ BeltPassenger : 8|8@1+ (1,0) [0|255] "" Kombi,DME,CAS,CIC,FRMFA,SM_FA
- SG_ BeltContacts_3 : 28|2@1+ (1,0) [0|3] "" CIC,CAS,FRMFA,Kombi,SM_FA
- SG_ BeltContacts_4 : 30|2@1+ (1,0) [0|3] "" CIC,CAS,FRMFA,Kombi,SM_FA
+ SG_ BeltDriver : 0|8@1+ (1,0) [0|255] "" Kombi,DME,CAS,CIC,FRMFA,SM_FA,SM_BF
+ SG_ BeltPassenger : 8|8@1+ (1,0) [0|255] "" Kombi,DME,CAS,CIC,FRMFA,SM_FA,SM_BF
+ SG_ BeltContacts_3 : 28|2@1+ (1,0) [0|3] "" CIC,CAS,FRMFA,Kombi,SM_FA,SM_BF
+ SG_ BeltContacts_4 : 30|2@1+ (1,0) [0|3] "" CIC,CAS,FRMFA,Kombi,SM_FA,SM_BF
 
 BO_ 764 TrunkStatus: 7 CAS
- SG_ BootOpen : 16|1@1+ (1,0) [0|1] "" Gate1,Kombi,FRMFA,SM_FA,CTM,DWA,FZD,IHKA,PGS
- SG_ BonnetOpen : 18|1@1+ (1,0) [0|1] "" Gate1,Kombi,FRMFA,SM_FA,CTM,DWA,FZD,IHKA,PGS
- SG_ LockStatus : 0|4@1+ (1,0) [0|15] "" CIC,Kombi,FRMFA,SM_FA,CTM,DWA,FZD,Gate1,IHKA,PGS
- SG_ DriverDoorOpen : 8|1@1+ (1,0) [0|1] "" Gate1,Kombi,FRMFA,SM_FA,CTM,DWA,FZD,IHKA,PGS
- SG_ PassengerDoorOpen : 10|1@1+ (1,0) [0|1] "" Gate1,Kombi,FRMFA,SM_FA,CTM,DWA,FZD,IHKA,PGS
- SG_ RearDriverDoorOpen : 12|1@1+ (1,0) [0|1] "" Gate1,Kombi,FRMFA,SM_FA,CTM,DWA,FZD,IHKA,PGS
- SG_ RearPassengerDoorOpen : 14|1@1+ (1,0) [0|1] "" Gate1,Kombi,FRMFA,SM_FA,CTM,DWA,FZD,IHKA,PGS
+ SG_ BootOpen : 16|1@1+ (1,0) [0|1] "" Gate1,Kombi,FRMFA,SM_FA,CTM,DWA,FZD,IHKA,PGS,RFK,SM_BF
+ SG_ BonnetOpen : 18|1@1+ (1,0) [0|1] "" Gate1,Kombi,FRMFA,SM_FA,CTM,DWA,FZD,IHKA,PGS,RFK,SM_BF
+ SG_ LockStatus : 0|4@1+ (1,0) [0|15] "" CIC,Kombi,FRMFA,SM_FA,CTM,DWA,FZD,Gate1,IHKA,PGS,RFK,SM_BF
+ SG_ DriverDoorOpen : 8|1@1+ (1,0) [0|1] "" Gate1,Kombi,FRMFA,SM_FA,CTM,DWA,FZD,IHKA,PGS,RFK,SM_BF
+ SG_ PassengerDoorOpen : 10|1@1+ (1,0) [0|1] "" Gate1,Kombi,FRMFA,SM_FA,CTM,DWA,FZD,IHKA,PGS,RFK,SM_BF
+ SG_ RearDriverDoorOpen : 12|1@1+ (1,0) [0|1] "" Gate1,Kombi,FRMFA,SM_FA,CTM,DWA,FZD,IHKA,PGS,RFK,SM_BF
+ SG_ RearPassengerDoorOpen : 14|1@1+ (1,0) [0|1] "" Gate1,Kombi,FRMFA,SM_FA,CTM,DWA,FZD,IHKA,PGS,RFK,SM_BF
 
 BO_ 768 Status_RSE: 8 RSE
 
 BO_ 772 Status_Gang: 2 EGS
- SG_ GearDisplay : 0|8@1+ (1,0) [0|255] "" Kombi,CIC,CAS,FRMFA,SM_FA,FLA,FZD,Gate1,IHKA
+ SG_ GearDisplay : 0|8@1+ (1,0) [0|255] "" Kombi,CIC,CAS,FRMFA,SM_FA,FLA,FZD,Gate1,IHKA,RFK,SM_BF
 
 BO_ 773 Operation_button_convertible_top: 2 IHKA
- SG_ ConvertibleTopButton_0 : 0|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ ConvertibleTopButton_2 : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ConvertibleTopButton_0 : 0|2@1+ (1,0) [0|3] "" CTM
+ SG_ ConvertibleTopButton_2 : 2|2@1+ (1,0) [0|3] "" CTM
 
 BO_ 774 Vehicle_tilt: 2 FRMFA
- SG_ VehicleTilt : 0|12@1+ (1,-2048) [-2048|2047] "" Vector__XXX
+ SG_ VehicleTilt : 0|12@1+ (1,-2048) [-2048|2047] "" RFK
 
 BO_ 775 Operation_button_flap_convertible_top: 2 IHKA
  SG_ FlapButton : 0|2@1+ (1,0) [0|3] "" Vector__XXX
 
 BO_ 776 Status_MSA: 3 DME
- SG_ StatusMSA_8 : 8|2@1+ (1,0) [0|3] "" CIC,CAS,Kombi,DSC,IHKA
- SG_ StatusMSAFunction : 10|2@1+ (1,0) [0|3] "" CIC,CAS,Kombi,DSC,IHKA
- SG_ StatusMSA_12 : 12|2@1+ (1,0) [0|3] "" CIC,CAS,Kombi,DSC,IHKA
- SG_ StatusMSA_14 : 14|2@1+ (1,0) [0|3] "" CIC,CAS,Kombi,DSC,IHKA
+ SG_ StatusMSA_8 : 8|2@1+ (1,0) [0|3] "" CIC,CAS,Kombi,DSC,IHKA,AFS
+ SG_ StatusMSAFunction : 10|2@1+ (1,0) [0|3] "" CIC,CAS,Kombi,DSC,IHKA,AFS
+ SG_ StatusMSA_12 : 12|2@1+ (1,0) [0|3] "" CIC,CAS,Kombi,DSC,IHKA,AFS
+ SG_ StatusMSA_14 : 14|2@1+ (1,0) [0|3] "" CIC,CAS,Kombi,DSC,IHKA,AFS
 
 BO_ 783 Teleservice_Call_30F: 2 CIC
  SG_ ServiceCallTeleservice_0 : 0|4@1+ (1,0) [0|15] "" Kombi
@@ -1045,13 +1097,13 @@ BO_ 787 Status_Service_Call_Teleservice: 2 CIC
  SG_ TeleserviceAutomaticServiceCallStatus_8 : 8|4@1+ (1,0) [0|15] "" Kombi
 
 BO_ 788 Status_driving_light: 3 FZD
- SG_ LightRequest : 0|1@1+ (1,0) [0|1] "" FRMFA,IHKA
- SG_ ReasonNotValid : 2|1@1+ (1,0) [0|1] "" FRMFA,IHKA
- SG_ BrightnessLevel : 4|4@1+ (1,0) [0|15] "" FRMFA,IHKA
- SG_ Reason_Twilight : 8|1@1+ (1,0) [0|1] "" FRMFA,IHKA
- SG_ Reason_Dark : 9|1@1+ (1,0) [0|1] "" FRMFA,IHKA
- SG_ Reason_Wipers : 10|1@1+ (1,0) [0|1] "" FRMFA,IHKA
- SG_ Reason_Tunnel : 11|1@1+ (1,0) [0|1] "" FRMFA,IHKA
+ SG_ LightRequest : 0|1@1+ (1,0) [0|1] "" FRMFA,IHKA,RFK
+ SG_ ReasonNotValid : 2|1@1+ (1,0) [0|1] "" FRMFA,IHKA,RFK
+ SG_ BrightnessLevel : 4|4@1+ (1,0) [0|15] "" FRMFA,IHKA,RFK
+ SG_ Reason_Twilight : 8|1@1+ (1,0) [0|1] "" FRMFA,IHKA,RFK
+ SG_ Reason_Dark : 9|1@1+ (1,0) [0|1] "" FRMFA,IHKA,RFK
+ SG_ Reason_Wipers : 10|1@1+ (1,0) [0|1] "" FRMFA,IHKA,RFK
+ SG_ Reason_Tunnel : 11|1@1+ (1,0) [0|1] "" FRMFA,IHKA,RFK
 
 BO_ 789 Vehicle_mode: 2 Gate1
  SG_ VehicleMode : 8|4@1+ (1,0) [0|15] "" CIC,FRMFA,Kombi,EDCK,GWS
@@ -1082,6 +1134,7 @@ BO_ 796 Status_tire_pressure: 8 RDC
  SG_ RDCTireWarning : 0|5@1+ (1,0) [0|31] "" CIC,Kombi
  SG_ RDCTireFlat : 8|5@1+ (1,0) [0|31] "" CIC,Kombi
  SG_ RDCAcknowledge : 58|2@1+ (1,0) [0|3] "" CIC,Kombi
+ SG_ RDC_60 : 60|4@1+ (1,0) [0|15] "" Vector__XXX
 
 BO_ 797 TirePressureStatus: 2 DSC
  SG_ RPAStatus_1 : 0|3@1+ (1,0) [0|7] "" CIC,Kombi
@@ -1091,11 +1144,17 @@ BO_ 797 TirePressureStatus: 2 DSC
 BO_ 801 Operation_button_camera_BF: 8 IHKA
 
 BO_ 802 Damper_current: 8 EDCK
+ SG_ DamperCurrent_1 : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ DamperCurrent_2 : 16|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ DamperCurrent_3 : 32|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ DamperCurrent_4 : 48|16@1+ (1,0) [0|65535] "" Vector__XXX
 
-BO_ 806 Status_damper_program: 2 VDM
+BO_ 806 Status_damper_program: 2 EDCK
+ SG_ DamperProgram : 0|3@1+ (1,0) [0|7] "" GWS
+ SG_ DamperProgramCounter : 4|4@1+ (1,0) [0|15] "" GWS
 
 BO_ 808 Relativzeit: 6 Kombi
- SG_ SecondsCounter : 0|32@1+ (1,0) [0|4294967295] "s" CIC,Kombi,CAS,FRMFA,SM_FA,CID,FLA,FZD,Gate1,IHKA
+ SG_ SecondsCounter : 0|32@1+ (1,0) [0|4294967295] "s" CIC,Kombi,CAS,FRMFA,SM_FA,CID,FLA,FZD,Gate1,IHKA,CTM,RFK,SM_BF
 
 BO_ 810 Control_ALC: 2 LM
 
@@ -1108,13 +1167,13 @@ BO_ 814 Status_climate_internal_control_info: 8 IHKA
  SG_ AirConditionInternalControl_2 : 56|8@1+ (1,0) [0|255] "" CIC,FRMFA,ZBE
 
 BO_ 816 Range_Mileage: 8 Kombi
- SG_ Odometer_km : 0|24@1+ (1,0) [0|16777215] "km" CIC,CAS,FRMFA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC
- SG_ FuelLevel : 24|8@1+ (1,0) [0|255] "L" CIC,CAS,FRMFA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC
- SG_ FuelLevelLeft : 32|8@1+ (0.5,0) [0|127.5] "L" CIC,CAS,FRMFA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC
- SG_ FuelLevelRight : 40|8@1+ (0.5,0) [0|127.5] "L" CIC,CAS,FRMFA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC
- SG_ RangeStatus_48 : 48|2@1+ (1,0) [0|3] "" CIC,CAS,FRMFA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC
- SG_ RangeStatus_50 : 50|2@1+ (1,0) [0|3] "" CIC,CAS,FRMFA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC
- SG_ RemainingRange_km : 52|12@1+ (1,0) [0|4095] "km" CIC,CAS,FRMFA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC
+ SG_ Odometer_km : 0|24@1+ (1,0) [0|16777215] "km" CIC,CAS,FRMFA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC,ACC,RFK,SM_BF,VGSG
+ SG_ FuelLevel : 24|8@1+ (1,0) [0|255] "L" CIC,CAS,FRMFA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC,ACC,RFK,SM_BF,VGSG
+ SG_ FuelLevelLeft : 32|8@1+ (0.5,0) [0|127.5] "L" CIC,CAS,FRMFA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC,ACC,RFK,SM_BF,VGSG
+ SG_ FuelLevelRight : 40|8@1+ (0.5,0) [0|127.5] "L" CIC,CAS,FRMFA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC,ACC,RFK,SM_BF,VGSG
+ SG_ RangeStatus_48 : 48|2@1+ (1,0) [0|3] "" CIC,CAS,FRMFA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC,ACC,RFK,SM_BF,VGSG
+ SG_ RangeStatus_50 : 50|2@1+ (1,0) [0|3] "" CIC,CAS,FRMFA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC,ACC,RFK,SM_BF,VGSG
+ SG_ RemainingRange_km : 52|12@1+ (1,0) [0|4095] "km" CIC,CAS,FRMFA,SM_FA,ZBE,AHM,CID,CTM,DSC,DWA,EDCK,FLA,FZD,GWS,Gate1,IHKA,PGS,RDC,ACC,RFK,SM_BF,VGSG
 
 BO_ 817 Programming_of_step_cruise_control: 5 CIC
  SG_ ClosedLoopSpeedControlCruiseControl_0 : 0|4@1+ (1,0) [0|15] "" Vector__XXX
@@ -1204,6 +1263,9 @@ BO_ 842 GPS_34A: 8 CIC
  SG_ Latitude : 32|32@1- (8.38190317154e-08,0) [-180|179.999999916] "deg" Kombi
 
 BO_ 843 Status_seat_back_lock_FA: 2 SM_FA
+ SG_ SeatBackLock_0 : 0|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ SeatBackLock_4 : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatBackLock_8 : 8|3@1+ (1,0) [0|7] "" Vector__XXX
 
 BO_ 844 NavGraph_GPS2_34C: 8 CIC
  SG_ Heading : 0|16@1+ (1,0) [0|359] "deg" Vector__XXX
@@ -1213,6 +1275,9 @@ BO_ 844 NavGraph_GPS2_34C: 8 CIC
  SG_ Nav34C_48 : 48|4@1+ (1,0) [0|15] "" Vector__XXX
 
 BO_ 845 Status_seat_back_lock_BF: 2 SM_BF
+ SG_ SeatBackLock_0 : 0|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ SeatBackLock_4 : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatBackLock_8 : 8|3@1+ (1,0) [0|7] "" Vector__XXX
 
 BO_ 846 Navi_sys_info: 8 CIC
  SG_ NavClock : 0|24@1+ (0.001,0) [0|16777.215] "s" Vector__XXX
@@ -1268,7 +1333,7 @@ BO_ 868 Data_onboard_computer_arrival: 7 Kombi
  SG_ BordcomputerArrival_4 : 0|8@1+ (1,0) [0|255] "" CIC
  SG_ BordcomputerArrival_5 : 8|8@1+ (1,0) [0|255] "" CIC
 
-BO_ 869 Status_terminal_request: 6 CAS
+BO_ 869 Status_terminal_request: 6 PDC
  SG_ PDCDistanceFront_1 : 40|8@1+ (1,0) [0|255] "" CIC
  SG_ PDCDistanceFront_2 : 32|8@1+ (1,0) [0|255] "" CIC
  SG_ PDCDistanceFront_3 : 24|8@1+ (1,0) [0|255] "" CIC
@@ -1294,13 +1359,13 @@ BO_ 871 Control_display_of_demand_oriented_service: 7 Kombi
 
 BO_ 874 FRM_36A: 2 FRMFA
 
-BO_ 877 Setting_the_driving_dynamics_switch: 6 Gate1
- SG_ PDCDistanceRear_1 : 40|8@1+ (1,0) [0|255] "" CIC
- SG_ PDCDistanceRear_2 : 32|8@1+ (1,0) [0|255] "" CIC
- SG_ PDCDistanceRear_3 : 24|8@1+ (1,0) [0|255] "" CIC
- SG_ PDCDistanceRear_4 : 16|8@1+ (1,0) [0|255] "" CIC
- SG_ PDCDistanceRear_5 : 8|8@1+ (1,0) [0|255] "" CIC
- SG_ PDCDistanceRear_6 : 0|8@1+ (1,0) [0|255] "" CIC
+BO_ 877 Setting_the_driving_dynamics_switch: 6 PDC
+ SG_ PDCDistanceRear_1 : 40|8@1+ (1,0) [0|255] "" CIC,RFK
+ SG_ PDCDistanceRear_2 : 32|8@1+ (1,0) [0|255] "" CIC,RFK
+ SG_ PDCDistanceRear_3 : 24|8@1+ (1,0) [0|255] "" CIC,RFK
+ SG_ PDCDistanceRear_4 : 16|8@1+ (1,0) [0|255] "" CIC,RFK
+ SG_ PDCDistanceRear_5 : 8|8@1+ (1,0) [0|255] "" CIC,RFK
+ SG_ PDCDistanceRear_6 : 0|8@1+ (1,0) [0|255] "" CIC,RFK
 
 BO_ 878 Climate_Status_36E: 4 IHKA
  SG_ AirConditionStatus_1 : 0|4@1+ (1,0) [0|15] "" CIC
@@ -1309,9 +1374,15 @@ BO_ 878 Climate_Status_36E: 4 IHKA
 BO_ 884 WheelToleranceAdjustment: 5 DSC
 
 BO_ 886 Status_wear_lamella: 8 VGSG
+ SG_ TransferCaseWear_1 : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ TransferCaseWear_2 : 16|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ TransferCaseWear_3 : 32|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ TransferCaseWear_4 : 48|16@1+ (1,0) [0|65535] "" Vector__XXX
 
 BO_ 887 PDC_Status_Function_377: 3 PDC
- SG_ PDCStatusFunction : 16|8@1+ (1,0) [0|255] "" CIC
+ SG_ PDCStatusFunction : 16|8@1+ (1,0) [0|255] "" CIC,RFK
+ SG_ Checksum_0x377 : 0|8@1+ (1,0) [0|255] "" RFK
+ SG_ Counter_0x377 : 8|4@1+ (1,0) [0|15] "" RFK
 
 BO_ 893 Status_DKG: 2 DKG
 
@@ -1320,13 +1391,13 @@ BO_ 894 Temperatur_Bremse: 8 DSC
 BO_ 895 Range_of_diesel_exhaust_gas_additive: 8 DDE1
 
 BO_ 896 chassis_number: 7 CAS
- SG_ VIN_Byte0 : 0|8@1+ (1,0) [0|255] "" DME,EGS,CIC,Kombi,DSC,IHKA
- SG_ VIN_Byte1 : 8|8@1+ (1,0) [0|255] "" DME,EGS,CIC,Kombi,DSC,IHKA
- SG_ VIN_Byte2 : 16|8@1+ (1,0) [0|255] "" DME,EGS,CIC,Kombi,DSC,IHKA
- SG_ VIN_Byte3 : 24|8@1+ (1,0) [0|255] "" DME,EGS,CIC,Kombi,DSC,IHKA
- SG_ VIN_Byte4 : 32|8@1+ (1,0) [0|255] "" DME,EGS,CIC,Kombi,DSC,IHKA
- SG_ VIN_Byte5 : 40|8@1+ (1,0) [0|255] "" DME,EGS,CIC,Kombi,DSC,IHKA
- SG_ VIN_Byte6 : 48|8@1+ (1,0) [0|255] "" DME,EGS,CIC,Kombi,DSC,IHKA
+ SG_ VIN_Byte0 : 0|8@1+ (1,0) [0|255] "" DME,EGS,CIC,Kombi,DSC,IHKA,RFK,VGSG
+ SG_ VIN_Byte1 : 8|8@1+ (1,0) [0|255] "" DME,EGS,CIC,Kombi,DSC,IHKA,RFK,VGSG
+ SG_ VIN_Byte2 : 16|8@1+ (1,0) [0|255] "" DME,EGS,CIC,Kombi,DSC,IHKA,RFK,VGSG
+ SG_ VIN_Byte3 : 24|8@1+ (1,0) [0|255] "" DME,EGS,CIC,Kombi,DSC,IHKA,RFK,VGSG
+ SG_ VIN_Byte4 : 32|8@1+ (1,0) [0|255] "" DME,EGS,CIC,Kombi,DSC,IHKA,RFK,VGSG
+ SG_ VIN_Byte5 : 40|8@1+ (1,0) [0|255] "" DME,EGS,CIC,Kombi,DSC,IHKA,RFK,VGSG
+ SG_ VIN_Byte6 : 48|8@1+ (1,0) [0|255] "" DME,EGS,CIC,Kombi,DSC,IHKA,RFK,VGSG
 
 BO_ 897 EngineOilLevel: 2 DME
  SG_ OilLevel_MeasState : 0|8@1+ (1,0) [0|255] "" CIC,Kombi,CAS
@@ -1337,16 +1408,16 @@ BO_ 898 Electronic_engine_oil_dipstick_M: 8 DME
 BO_ 899 Motor_data_2: 4 DME
 
 BO_ 904 Vehicle_type: 7 CAS
- SG_ TypeVehicle : 0|8@1+ (1,0) [0|255] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC
- SG_ TypeCountry : 40|8@1+ (1,0) [0|255] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC
- SG_ VehiclePartType_1 : 8|8@1+ (1,0) [0|255] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC
- SG_ VehiclePartType_2 : 16|4@1+ (1,0) [0|15] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC
- SG_ VehiclePartType_3 : 20|4@1+ (1,0) [0|15] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC
- SG_ VehiclePartType_4 : 24|4@1+ (1,0) [0|15] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC
- SG_ VehiclePartType_5 : 28|4@1+ (1,0) [0|15] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC
- SG_ VehiclePartType_6 : 32|4@1+ (1,0) [0|15] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC
- SG_ VehiclePartType_7 : 48|8@1+ (1,0) [0|255] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC
- SG_ TypeClassPerformance : 36|4@1+ (1,0) [0|15] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC
+ SG_ TypeVehicle : 0|8@1+ (1,0) [0|255] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC,SM_BF
+ SG_ TypeCountry : 40|8@1+ (1,0) [0|255] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC,SM_BF
+ SG_ VehiclePartType_1 : 8|8@1+ (1,0) [0|255] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC,SM_BF
+ SG_ VehiclePartType_2 : 16|4@1+ (1,0) [0|15] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC,SM_BF
+ SG_ VehiclePartType_3 : 20|4@1+ (1,0) [0|15] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC,SM_BF
+ SG_ VehiclePartType_4 : 24|4@1+ (1,0) [0|15] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC,SM_BF
+ SG_ VehiclePartType_5 : 28|4@1+ (1,0) [0|15] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC,SM_BF
+ SG_ VehiclePartType_6 : 32|4@1+ (1,0) [0|15] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC,SM_BF
+ SG_ VehiclePartType_7 : 48|8@1+ (1,0) [0|255] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC,SM_BF
+ SG_ TypeClassPerformance : 36|4@1+ (1,0) [0|15] "" CIC,FRMFA,SM_FA,DSC,DWA,IHKA,RDC,SM_BF
 
 BO_ 906 PDC_Audio_Feedback_38A: 2 CIC
  SG_ PDCFeedbackAudio_0 : 0|3@1+ (1,0) [0|7] "" Vector__XXX
@@ -1357,11 +1428,11 @@ BO_ 907 Status_battery: 5 DME
 BO_ 910 Start_speed: 8 DME
 
 BO_ 911 Rear_View_Camera_Control_38F: 4 CIC
- SG_ RearViewControl_0 : 0|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ RearViewControl_2 : 2|3@1+ (1,0) [0|7] "" Vector__XXX
- SG_ RearViewControl_8 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
- SG_ RearViewControl_16 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
- SG_ RearViewControl_24 : 24|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ RearViewControl_0 : 0|2@1+ (1,0) [0|3] "" RFK
+ SG_ RearViewControl_2 : 2|3@1+ (1,0) [0|7] "" RFK
+ SG_ RearViewControl_8 : 8|8@1+ (1,0) [0|255] "" RFK
+ SG_ RearViewControl_16 : 16|8@1+ (1,0) [0|255] "" RFK
+ SG_ RearViewControl_24 : 24|5@1+ (1,0) [0|31] "" RFK
 
 BO_ 914 Status_System_AFS: 8 AFS
 
@@ -1370,9 +1441,9 @@ BO_ 916 RDA_request_data_storage: 8 Kombi
 BO_ 917 Coding_power_management: 5 CAS
 
 BO_ 920 Operation_chassis: 2 CIC
- SG_ ChassisControl_2 : 2|2@1+ (1,0) [0|3] "" DSC,EDCK,RDC
- SG_ ChassisControl_4 : 4|2@1+ (1,0) [0|3] "" DSC,EDCK,RDC
- SG_ ChassisControl_10 : 10|3@1+ (1,0) [0|7] "" DSC,EDCK,RDC
+ SG_ ChassisControl_2 : 2|2@1+ (1,0) [0|3] "" DSC,EDCK,RDC,ACC
+ SG_ ChassisControl_4 : 4|2@1+ (1,0) [0|3] "" DSC,EDCK,RDC,ACC
+ SG_ ChassisControl_10 : 10|3@1+ (1,0) [0|7] "" DSC,EDCK,RDC,ACC
 
 BO_ 921 Status_MDrive: 6 DME
  SG_ M_Drive_1 : 38|2@1+ (1,0) [0|3] "" CIC,Kombi,DSC
@@ -1429,25 +1500,28 @@ BO_ 942 Parking_Functions_Request: 2 CIC
  SG_ ParkingFunctionsRequest_5 : 5|2@1+ (1,0) [0|3] "" Vector__XXX
 
 BO_ 943 Parking_Functions_Status_3AF: 4 PDC
- SG_ ParkingFunctionsAvailable : 24|5@1+ (1,0) [0|31] "" CIC
- SG_ ParkingActivationMode_1 : 16|5@1+ (1,0) [0|31] "" CIC
- SG_ ParkingActivationMode_2 : 21|2@1+ (1,0) [0|3] "" CIC
+ SG_ ParkingFunctionsAvailable : 24|5@1+ (1,0) [0|31] "" CIC,RFK
+ SG_ ParkingActivationMode_1 : 16|5@1+ (1,0) [0|31] "" CIC,RFK
+ SG_ ParkingActivationMode_2 : 21|2@1+ (1,0) [0|3] "" CIC,RFK
+ SG_ Checksum_0x3af : 0|8@1+ (1,0) [0|255] "" RFK
+ SG_ Counter_0x3af : 8|4@1+ (1,0) [0|15] "" RFK
+ SG_ ParkingActivationMode_3 : 12|2@1+ (1,0) [0|3] "" RFK
 
 BO_ 944 Status_gear_reverse: 2 FRMFA
- SG_ ReverseGear_3B0 : 8|8@1+ (1,0) [0|255] "" PDC,CIC,DSC,FLA,FZD,Gate1,IHKA
- SG_ ReverseGear : 0|2@1+ (1,0) [0|3] "" CIC,DSC,FLA,FZD,Gate1,IHKA
+ SG_ ReverseGear_3B0 : 8|8@1+ (1,0) [0|255] "" PDC,CIC,DSC,FLA,FZD,Gate1,IHKA,LDM,RFK
+ SG_ ReverseGear : 0|2@1+ (1,0) [0|3] "" CIC,DSC,FLA,FZD,Gate1,IHKA,LDM,RFK
 
 BO_ 945 TransmissionData3: 6 DKG
  SG_ Checksum_0x3b1 : 0|8@1+ (1,0) [0|19] "" DME,Kombi,DSC
  SG_ Counter_0x3b1 : 8|4@1+ (1,0) [0|14] "" DME,Kombi,DSC
 
 BO_ 947 PowerManagmentConsumptionControl: 7 DME
- SG_ ControlParkConsumer : 42|2@1+ (1,0) [0|3] "" CIC,CAS,FRMFA,SM_FA,AHM,CTM,IHKA
- SG_ RequestParkConsumer : 40|2@1+ (1,0) [0|3] "" CIC,CAS,FRMFA,SM_FA,AHM,CTM,IHKA
- SG_ PowerConsumer : 16|16@1+ (1,0) [0|65535] "" CIC,CAS,FRMFA,SM_FA,AHM,CTM,IHKA
+ SG_ ControlParkConsumer : 42|2@1+ (1,0) [0|3] "" CIC,CAS,FRMFA,SM_FA,AHM,CTM,IHKA,SM_BF
+ SG_ RequestParkConsumer : 40|2@1+ (1,0) [0|3] "" CIC,CAS,FRMFA,SM_FA,AHM,CTM,IHKA,SM_BF
+ SG_ PowerConsumer : 16|16@1+ (1,0) [0|65535] "" CIC,CAS,FRMFA,SM_FA,AHM,CTM,IHKA,SM_BF
 
 BO_ 948 PowerBatteryVoltage: 8 DME
- SG_ BatteryVoltage : 0|12@1+ (0.015,0) [0|65535] "V" Kombi,CIC,CAS,FRMFA,SM_FA,DWA,IHKA,PGS
+ SG_ BatteryVoltage : 0|12@1+ (0.015,0) [0|65535] "V" Kombi,CIC,CAS,FRMFA,SM_FA,DWA,IHKA,PGS,RFK,SM_BF
 
 BO_ 949 Status_water_valve: 2 Gate1
  SG_ WaterValveFault : 0|4@1+ (1,0) [0|15] "" IHKA
@@ -1489,13 +1563,27 @@ BO_ 957 Status_consumer_shutdown: 2 FRMFA
  SG_ ConsumersOn : 0|1@1+ (1,0) [0|1] "" Kombi,FZD
 
 BO_ 958 PowerRunningTime: 2 CAS
- SG_ PowerFollowUpTime : 0|12@1+ (10,0) [0|40950] "s" CIC,Kombi,SM_FA,AHM,Gate1,IHKA
+ SG_ PowerFollowUpTime : 0|12@1+ (10,0) [0|40950] "s" CIC,Kombi,SM_FA,AHM,Gate1,IHKA,SM_BF
 
 BO_ 959 Position_window_rear_window: 8 CTM
 
 BO_ 960 Configuration_FAS: 3 SM_FA
+ SG_ SeatConfig_0 : 0|8@1+ (1,0) [0|255] "" Gate1
+ SG_ SeatConfig_8 : 8|2@1+ (1,0) [0|3] "" Gate1
+ SG_ SeatConfig_10 : 10|2@1+ (1,0) [0|3] "" Gate1
+ SG_ SeatConfig_12 : 12|2@1+ (1,0) [0|3] "" Gate1
+ SG_ SeatConfig_14 : 14|2@1+ (1,0) [0|3] "" Gate1
+ SG_ SeatConfig_16 : 16|2@1+ (1,0) [0|3] "" Gate1
+ SG_ SeatConfig_18 : 18|2@1+ (1,0) [0|3] "" Gate1
 
 BO_ 961 Configuration_BFS: 3 SM_BF
+ SG_ SeatConfig_0 : 0|8@1+ (1,0) [0|255] "" Gate1
+ SG_ SeatConfig_8 : 8|2@1+ (1,0) [0|3] "" Gate1
+ SG_ SeatConfig_10 : 10|2@1+ (1,0) [0|3] "" Gate1
+ SG_ SeatConfig_12 : 12|2@1+ (1,0) [0|3] "" Gate1
+ SG_ SeatConfig_14 : 14|2@1+ (1,0) [0|3] "" Gate1
+ SG_ SeatConfig_16 : 16|2@1+ (1,0) [0|3] "" Gate1
+ SG_ SeatConfig_18 : 18|2@1+ (1,0) [0|3] "" Gate1
 
 BO_ 964 Status_EDCK_CKM: 2 Gate1
  SG_ ConfigEDCK : 0|4@1+ (1,0) [0|15] "" CIC
@@ -1549,7 +1637,7 @@ BO_ 981 Status_central_locking_CKM: 2 CAS
 
 BO_ 982 Configuration_DWA_CKM: 3 Kombi
 
-BO_ 983 Status_DWA_CKM: 3 FZD
+BO_ 983 Status_DWA_CKM: 3 DWA
  SG_ ConfigDWA_1 : 0|2@1+ (1,0) [0|3] "" CIC,Kombi
  SG_ ConfigDWA_2 : 2|2@1+ (1,0) [0|3] "" CIC,Kombi
  SG_ ConfigDWA_3 : 4|2@1+ (1,0) [0|3] "" CIC,Kombi
@@ -1932,6 +2020,67 @@ BO_ 2025 OBD2_RESP_7E9_EGS: 8 EGS
  SG_ OBD2_DataC : 40|8@1+ (1,0) [0|255] "" DIA
  SG_ OBD2_DataD : 48|8@1+ (1,0) [0|255] "" DIA
 
+BO_ 927 Status_PDC_39F: 2 PDC
+ SG_ PDC_39F_0 : 0|3@1+ (1,0) [0|7] "" Vector__XXX
+
+BO_ 819 Camera_Status_333: 4 RFK
+ SG_ CameraStatus_0 : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ CameraStatus_2 : 2|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ CameraStatus_6 : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ CameraStatus_8 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ CameraStatus_16 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ CameraStatus_24 : 24|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ CameraStatus_27 : 27|3@1+ (1,0) [0|7] "" Vector__XXX
+
+BO_ 889 Camera_379: 3 RFK
+ SG_ Checksum_0x379 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Counter_0x379 : 8|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Camera_379_16 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 890 Camera_37A: 3 RFK
+ SG_ Checksum_0x37a : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Counter_0x37a : 8|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Camera_37A_16 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 497 Operation_seat_memory_1F1: 2 Vector__XXX
+ SG_ SeatMemoryButton : 0|3@1+ (1,0) [0|7] "" SM_BF,SM_FA
+
+BO_ 496 Operation_seat_memory_1F0: 2 Vector__XXX
+ SG_ SeatMemoryButton : 0|3@1+ (1,0) [0|7] "" SM_BF,SM_FA
+
+BO_ 558 Status_BFSH: 3 Vector__XXX
+ SG_ SeatStatus_0 : 0|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ SeatStatus_4 : 4|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ SeatStatus_8 : 8|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ SeatStatus_12 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatStatus_14 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatStatus_16 : 16|4@1+ (1,0) [0|15] "" Vector__XXX
+
+BO_ 963 Configuration_FASH: 3 Vector__XXX
+ SG_ SeatConfig_0 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SeatConfig_8 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatConfig_10 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatConfig_12 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatConfig_14 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatConfig_16 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatConfig_18 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 962 Configuration_BFSH: 3 Vector__XXX
+ SG_ SeatConfig_0 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SeatConfig_8 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatConfig_10 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatConfig_12 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatConfig_14 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatConfig_16 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatConfig_18 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_TX_BU_ 403 : DSC,LDM;
+BO_TX_BU_ 554 : Gate1,SM_BF;
+BO_TX_BU_ 562 : Gate1,SM_FA;
+BO_TX_BU_ 806 : EDCK,VDM;
+
+BO_ 287 AFS_DSC_11F: 8 AFS
+
 CM_ SG_ 168 Counter_0xa8 "Counter TORQ_1";
 CM_ SG_ 168 TORQ_AVL "Actual engine torque without inertia - combustion torque";
 CM_ SG_ 168 TORQ_AVL_DMEE "Theoretical engine torque - without inertia and without shifting interventions";
@@ -1953,7 +2102,7 @@ CM_ SG_ 181 TORQ_DRAW_GRB "Torque converter - looks like fluid path torque befor
 CM_ SG_ 181 TEMP_GRB "Gearbox/ATF oil temperature. Encoding: phys = raw - 40 (C). Unsigned 0-255, range -40 to +215C. ZF 6HP19 normal operating range 60-90C, alarm >130C. Matches OBD2 PID 0x6C (ATF temp) standard. Source: Raiso77 (confirmed on GM gearbox via OBD2, 2026-03-31). Previously wrong in DBC as signed @1- offset +40 — corrected to unsigned @1+ offset -40. Not confirmed on ZF 6HP19 from our HIL (0x0B5 absent from all bench logs — EGS→DME message, no EGS simulation on bench).";
 CM_ SG_ 182 TORQ_TAR_DSC "torque target (fast)";
 CM_ SG_ 182 TORQ_TAR_ADJR_POS_DSC "torque target (slow)";
-CM_ BO_ 183 "ACC or LDM - active cruise control torque request";
+CM_ BO_ 183 "ACC or LDM - active cruise control torque request In the transmit table of LDM90 (cruise control with radar).";
 CM_ SG_ 183 TORQ_TAR_ACC "torque target (fast)";
 CM_ SG_ 183 TORQ_TAR_ADJR_POS_DSC "torque target (slow)";
 CM_ BO_ 184 "0x0B8 (DKG): DCT torque request";
@@ -1986,7 +2135,7 @@ CM_ SG_ 304 IgnitionOff "Active when engine off (KL15 de-energised)";
 CM_ BO_ 309 "0x135 (ACSM): Crash disconnect control Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN.";
 CM_ BO_ 373 "0x175 (DME): Engine RPM. B0=rolling counter (0x00–0x0E, 15-step). B2=RPM_HIGH byte: formula B2 × 40 = RPM (resolution ±40 RPM). Full 16-bit (B2<<8|B1) encodes finer precision. HIL calibration points from 5min_run_for_testing.log 2026-03-26: B2=0x15(21)→~840 RPM (N47 diesel idle), B2=0x18(24)→~960 RPM (light cruise), B2=0x2A(42)→~1680 RPM (acceleration), B2=0x38(56)→~2240 RPM (hard acceleration peak), B2=0x0C(12)→~480 RPM (overrun/fuel-cut). Existing DBC signals (CruiseControlSetpointSpeed etc.) are from loopybunny — RPM signal not previously mapped. Source: HIL 2026-03-26. Passed on by the junction box (JBBFR3) from PT-CAN to K-CAN.";
 CM_ BO_ 402 "0x192: Gear selector / transmission selector switch operation. Sender: SZL_LWS (Schaltzentrum Lenkrad / Lenkwinkelsensor — Steering Column Switch Centre with integrated Steering Angle Sensor, node 0x02). Also referred to as GearSelectorSwitch_1 in some DBC files. This is the tiptronic/gear-lever operation message from the column stalk. Source: MorGuux E90 K-CAN gist (entry: 402,0x192,Transmission Selector Switch Operation [16],SZL_LWS)";
-CM_ BO_ 403 "0x193 (DSC): Dynamic cruise control status Passed on by the junction box (JBBFR3) from PT-CAN to K-CAN.";
+CM_ BO_ 403 "0x193 (DSC): Dynamic cruise control status Passed on by the junction box (JBBFR3) from PT-CAN to K-CAN. In cars with radar cruise control LDM90 sends it.";
 CM_ SG_ 403 CruiseControlSetpointSpeed "Speed target - unit depends on locale";
 CM_ SG_ 404 Counter_0x194 "Message is sent at higher rate when cruise stalk is pressed";
 CM_ SG_ 404 plus1 "Appears when +1mph/kph stalk is depressed";
@@ -2226,8 +2375,8 @@ CM_ BO_ 440 "0x1B8: Fields named after functions of the CIC (e.g. ErgoCmd1Slope)
 CM_ BO_ 454 "0x1C6: Fields named after functions of the CIC (e.g. PDCAcousticMessage): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 510 "0x1FE: Fields named after functions of the CIC (e.g. Crash): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 512 "0x200: Fields named after functions of the CIC (e.g. ClosedLoopSpeedControlCruiseControl): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. Passed on by the junction box (JBBFR3) from PT-CAN to K-CAN.";
-CM_ BO_ 554 "0x22A: Fields named after functions of the CIC (e.g. SeatHeatingPS): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
-CM_ BO_ 562 "0x232: Fields named after functions of the CIC (e.g. SeatHeatingDR): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
+CM_ BO_ 554 "0x22A: Fields named after functions of the CIC (e.g. SeatHeatingPS): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. In cars with seat memory the seat unit SMPLX1 sends it, otherwise the junction box. Fields SeatStatus from the code of the seat unit, meaning not known.";
+CM_ BO_ 562 "0x232: Fields named after functions of the CIC (e.g. SeatHeatingDR): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. In cars with seat memory the seat unit SMPLX1 sends it, otherwise the junction box. Fields SeatStatus from the code of the seat unit, meaning not known.";
 CM_ BO_ 573 "0x23D: Fields named after functions of the CIC (e.g. ClimateDisplayRequest): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 587 "0x24B: Fields named after functions of the CIC (e.g. DoorSensors): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 635 "0x27B: Fields named after functions of the CIC (e.g. ControlShiftlights): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
@@ -2241,23 +2390,23 @@ CM_ BO_ 759 "0x2F7: Fields named after functions of the CIC (e.g. CurrentUnitsSt
 CM_ BO_ 786 "0x312: Fields named after functions of the CIC (e.g. AutomaticServiceCallTrigger): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 789 "0x315: Fields named after functions of the CIC (e.g. VehicleMode): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 794 "0x31A: Fields named after functions of the CIC (e.g. ECOButton): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN.";
-CM_ BO_ 796 "0x31C: Fields named after functions of the CIC (e.g. RDCStatus): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN.";
+CM_ BO_ 796 "0x31C: Fields named after functions of the CIC (e.g. RDCStatus): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN. Length and fields agree with the code of the tyre pressure unit RDC.";
 CM_ BO_ 826 "0x33A: Fields named after functions of the CIC (e.g. MonitorStatusFront): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 860 "0x35C: Fields named after functions of the CIC (e.g. BordcomputerStatus): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 864 "0x360: Fields named after functions of the CIC (e.g. BordcomputerTravelStart): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 868 "0x364: Fields named after functions of the CIC (e.g. BordcomputerArrival): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
-CM_ BO_ 869 "0x365: Fields named after functions of the CIC (e.g. PDCDistanceFront): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
+CM_ BO_ 869 "0x365: Fields named after functions of the CIC (e.g. PDCDistanceFront): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. From the code of the parking unit PDC84. 254: no sensor at this place. The message name comes from older lists and does not fit, this is the distance of the parking sensors, front.";
 CM_ BO_ 871 "0x367: Fields named after functions of the CIC (e.g. BOSExternalDisplay): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
-CM_ BO_ 877 "0x36D: Fields named after functions of the CIC (e.g. PDCDistanceRear): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
+CM_ BO_ 877 "0x36D: Fields named after functions of the CIC (e.g. PDCDistanceRear): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. From the code of the parking unit PDC84. 254: no sensor at this place. The message name comes from older lists and does not fit, this is the distance of the parking sensors, rear.";
 CM_ BO_ 878 "0x36E: Fields named after functions of the CIC (e.g. AirConditionStatus): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
-CM_ BO_ 887 "0x377: Fields named after functions of the CIC (e.g. PDCStatusFunction): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
+CM_ BO_ 887 "0x377: Fields named after functions of the CIC (e.g. PDCStatusFunction): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. From the code of the parking unit PDC84. Checksum in byte 0: CRC-8, polynomial 0x1D, start 0, over the bytes 8B 00 and then bytes 1 to the end. Same routine as in 0x3AF, no frame to check with.";
 CM_ BO_ 904 "0x388: Fields named after functions of the CIC (e.g. TypeVehicle): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN.";
 CM_ BO_ 907 "0x38B: Fields named after functions of the CIC (e.g. Battery): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. Passed on by the junction box (JBBFR3) from PT-CAN to K-CAN.";
 CM_ BO_ 921 "0x399: Fields named after functions of the CIC (e.g. M_Drive): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. Passed on by the junction box (JBBFR3) from PT-CAN to K-CAN.";
-CM_ BO_ 923 "0x39B: Fields named after functions of the CIC (e.g. RearViewStatus): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
+CM_ BO_ 923 "0x39B: Fields named after functions of the CIC (e.g. RearViewStatus): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. The fields agree with the code of the camera unit TRSVC1.";
 CM_ BO_ 937 "0x3A9: Fields named after functions of the CIC (e.g. ConfigPowerButton): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. Passed on by the junction box (JBBFR3) from PT-CAN to K-CAN.";
 CM_ BO_ 939 "0x3AB: Fields named after functions of the CIC (e.g. ConfigShiftLights): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
-CM_ BO_ 943 "0x3AF: Fields named after functions of the CIC (e.g. ParkingFunctionsAvailable): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
+CM_ BO_ 943 "0x3AF: Fields named after functions of the CIC (e.g. ParkingFunctionsAvailable): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. From the code of the parking unit PDC84. Checksum in byte 0: CRC-8, polynomial 0x1D, start 0, over the bytes 8A 00 and then bytes 1 to the end. Fits 7 of 7 frames recorded on other cars, e.g. 29 CA A5 E5.";
 CM_ BO_ 954 "0x3BA: Fields named after functions of the CIC (e.g. Sunroof): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. From the code of the roof unit FZD81. Byte 0 goes from 0 to 100, byte 1 from 0 to 50.";
 CM_ BO_ 964 "0x3C4: Fields named after functions of the CIC (e.g. ConfigEDCK): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 981 "0x3D5: Fields named after functions of the CIC (e.g. ConfigZV): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
@@ -2401,6 +2550,83 @@ CM_ BO_ 776 "0x308: Passed on by the junction box (JBBFR3) from PT-CAN to K-CAN.
 CM_ BO_ 806 "0x326: Passed on by the junction box (JBBFR3) from PT-CAN to K-CAN.";
 CM_ BO_ 813 "0x32D: Passed on by the junction box (JBBFR3) from PT-CAN to K-CAN.";
 CM_ BO_ 818 "0x332: Passed on by the junction box (JBBFR3) from PT-CAN to K-CAN.";
+CM_ SG_ 943 Counter_0x3af "Counts 0 to 14";
+CM_ SG_ 887 Counter_0x377 "Counts 0 to 14";
+CM_ BO_ 927 "0x39F: From the code of the parking unit PDC84. Not on our car, never seen in our logs. Meaning not known.";
+CM_ SG_ 927 PDC_39F_0 "Code uses 1 and 3";
+CM_ BO_ 819 "0x333: From the code of the camera unit TRSVC1. Not on our car, never seen in our logs. Same build as 0x39B, meaning of the fields not known.";
+CM_ BO_ 889 "0x379: From the code of the camera unit TRSVC1. Not on our car, never seen in our logs. Checksum in byte 0: CRC-8, polynomial 0x1D, start 0, over the bytes 97 00 and then bytes 1 to the end. Same routine as in 0x3AF, no frame to check with.";
+CM_ SG_ 889 Counter_0x379 "Counts 0 to 14";
+CM_ SG_ 889 Camera_379_16 "Code uses 0x20, 0x70, 0x80, 0xE0. Meaning not known";
+CM_ BO_ 890 "0x37A: From the code of the camera unit TRSVC1. Not on our car, never seen in our logs. Checksum in byte 0: CRC-8, polynomial 0x1D, start 0, over the bytes 96 00 and then bytes 1 to the end. Same routine as in 0x3AF, no frame to check with.";
+CM_ SG_ 890 Counter_0x37a "Counts 0 to 14";
+CM_ SG_ 890 Camera_37A_16 "Code uses 0x20, 0x70, 0x80, 0xE0. Meaning not known";
+CM_ BO_ 802 "0x322: The camera unit TRSVC1 also sends a message with this ID, with 4 bytes and other content (same build as 0x39B). On PT-CAN it is the damper control.";
+CM_ SG_ 658 HighBeamRequest_8 "0 with high beam on; otherwise a number, 4 seen in the code, meaning not known";
+CM_ BO_ 658 "0x292: From the code of the high beam assistant FLA65. Two bytes, bits 2 to 7 of byte 0 are not written. Not on our car, never seen in our logs. ";
+CM_ BO_ 600 "0x258: From the code of the passive access unit PGS2. Flags in bytes 0 and 2; if all flags of a byte are 0 the unit sends 0xFF there. Bytes 3 and 4 always 0xFF. Meaning of the flags not known. Not on our car, never seen in our logs. ";
+CM_ BO_ 694 "0x2B6: From the code of the alarm unit DWA360. Switched on and off in turn while the alarm sounds. Not on our car, never seen in our logs. ";
+CM_ SG_ 692 AlarmStatus_8 "Code uses 0, 2 and 3";
+CM_ BO_ 692 "0x2B4: From the code of the alarm unit DWA360. Meaning of the numbers not known. Not on our car, never seen in our logs. ";
+CM_ SG_ 796 RDC_60 "15: no value";
+CM_ SG_ 802 DamperCurrent_1 "From the code of the damper control EDCK. Which damper and scale not known";
+CM_ SG_ 802 DamperCurrent_2 "From the code of the damper control EDCK. Which damper and scale not known";
+CM_ SG_ 802 DamperCurrent_3 "From the code of the damper control EDCK. Which damper and scale not known";
+CM_ SG_ 802 DamperCurrent_4 "From the code of the damper control EDCK. Which damper and scale not known";
+CM_ SG_ 806 DamperProgram "From the code of the damper control EDCK. Code uses 0, 1, 3, 4, 5";
+CM_ SG_ 806 DamperProgramCounter "From the code of the damper control EDCK. Counts 0 to 14";
+CM_ SG_ 638 FoldingTop_3 "From the code of the soft top unit CVM of the 1 series. Meaning not known";
+CM_ SG_ 638 FoldingTop_8 "From the code of the soft top unit CVM of the 1 series. Meaning not known";
+CM_ SG_ 638 FoldingTop_10 "From the code of the soft top unit CVM of the 1 series. Meaning not known";
+CM_ SG_ 638 FoldingTop_12 "From the code of the soft top unit CVM of the 1 series. Meaning not known";
+CM_ SG_ 740 Trailer_2 "From the code of the trailer unit AHM4. Meaning not known";
+CM_ SG_ 740 Trailer_5 "From the code of the trailer unit AHM4. Meaning not known";
+CM_ SG_ 740 Trailer_8 "From the code of the trailer unit AHM4. Meaning not known";
+CM_ SG_ 740 Trailer_10 "From the code of the trailer unit AHM4. Meaning not known";
+CM_ SG_ 886 TransferCaseWear_1 "From the code of the transfer case control VGSG. Scale not known";
+CM_ SG_ 886 TransferCaseWear_2 "From the code of the transfer case control VGSG. Scale not known";
+CM_ SG_ 886 TransferCaseWear_3 "From the code of the transfer case control VGSG. Scale not known";
+CM_ SG_ 886 TransferCaseWear_4 "From the code of the transfer case control VGSG. Scale not known";
+CM_ SG_ 188 TransferCase_0 "From the code of the transfer case control VGSG. Meaning not known";
+CM_ SG_ 188 TransferCase_16 "From the code of the transfer case control VGSG. Meaning not known";
+CM_ SG_ 188 TransferCase_32 "From the code of the transfer case control VGSG. Meaning not known";
+CM_ SG_ 188 TransferCase_35 "From the code of the transfer case control VGSG. Meaning not known";
+CM_ SG_ 188 TransferCase_37 "From the code of the transfer case control VGSG. Meaning not known";
+CM_ SG_ 188 TransferCase_40 "From the code of the transfer case control VGSG. 65535: no value";
+CM_ BO_ 496 "0x1F0: From the code of the seat unit with memory SMPLX1. Button of the seat memory, codes 0, 1, 2, 4, 7 (7: not valid). Rear seat, side not checked.";
+CM_ BO_ 497 "0x1F1: From the code of the seat unit with memory SMPLX1. Button of the seat memory, codes 0, 1, 2, 4, 7 (7: not valid). Rear seat, side not checked.";
+CM_ BO_ 498 "0x1F2: From the code of the seat unit with memory SMPLX1. Button of the seat memory, codes 0, 1, 2, 4, 7 (7: not valid). ";
+CM_ BO_ 499 "0x1F3: From the code of the seat unit with memory SMPLX1. Button of the seat memory, codes 0, 1, 2, 4, 7 (7: not valid). ";
+CM_ SG_ 843 SeatBackLock_0 "From the code of the seat unit with memory SMPLX1. Meaning not known";
+CM_ SG_ 843 SeatBackLock_4 "From the code of the seat unit with memory SMPLX1. Meaning not known";
+CM_ SG_ 843 SeatBackLock_8 "From the code of the seat unit with memory SMPLX1. Meaning not known";
+CM_ SG_ 845 SeatBackLock_0 "From the code of the seat unit with memory SMPLX1. Meaning not known";
+CM_ SG_ 845 SeatBackLock_4 "From the code of the seat unit with memory SMPLX1. Meaning not known";
+CM_ SG_ 845 SeatBackLock_8 "From the code of the seat unit with memory SMPLX1. Meaning not known";
+CM_ BO_ 558 "0x22E: From the code of the seat unit with memory SMPLX1. Rear seat on the passenger side, same build as 0x22A.";
+CM_ BO_ 566 "0x236: From the code of the seat unit with memory SMPLX1. Rear seat on the driver side, same build as 0x232.";
+CM_ BO_ 962 "0x3C2: From the code of the seat unit with memory SMPLX1. Settings of a rear seat unit, side not checked.";
+CM_ BO_ 963 "0x3C3: From the code of the seat unit with memory SMPLX1. Settings of a rear seat unit, side not checked.";
+CM_ BO_ 960 "0x3C0: From the code of the seat unit with memory SMPLX1. Settings of the seat unit, meaning of the fields not known.";
+CM_ BO_ 961 "0x3C1: From the code of the seat unit with memory SMPLX1. Settings of the seat unit, meaning of the fields not known.";
+CM_ SG_ 523 MemoryNumber "255: not valid. Values 13 and up are used, which number is which key is not known";
+CM_ BO_ 523 "0x20B: From the code of the seat unit with memory SMPLX1. Call or store of a memory position for the other units. Not on our car, never seen in our logs. ";
+CM_ BO_ 524 "0x20C: From the code of the seat unit with memory SMPLX1. Position of the electric steering column. Bytes 2 and 4 always 0xFF. Not on our car, never seen in our logs. ";
+CM_ BO_ 287 "0x11F: Sent by the active steering AFS90, from its transmit table. Not on our car, never seen in our logs. ";
+CM_ BO_ 642 "0x282: Sent by the unit SECBE1 with address 0x49, going by the name for security vehicles.";
+CM_ BO_ 336 "0x150: In the transmit table of LDM90 (cruise control with radar).";
+CM_ BO_ 339 "0x153: In the transmit table of LDM90 (cruise control with radar).";
+CM_ BO_ 351 "0x15F: In the transmit table of LDM90 (cruise control with radar).";
+CM_ BO_ 173 "0x0AD: In the transmit table of LDM90 (cruise control with radar).";
+CM_ BO_ 213 "0x0D5: In the transmit table of LDM90 (cruise control with radar).";
+CM_ BO_ 345 "0x159: In the transmit table of the radar ACC260.";
+CM_ BO_ 348 "0x15C: In the transmit table of the radar ACC260.";
+CM_ SG_ 168 Checksum_0xa8 "Add the other bytes and both bytes of the ID, then add the high byte of the sum to its low byte and keep 8 bits. Fits all our frames";
+CM_ SG_ 169 Checksum_0xa9 "Add the other bytes and both bytes of the ID, then add the high byte of the sum to its low byte and keep 8 bits. Fits all our frames";
+CM_ SG_ 170 Checksum_0xaa "Add the other bytes and both bytes of the ID, then add the high byte of the sum to its low byte and keep 8 bits. Fits all our frames";
+CM_ SG_ 481 Counter_1E1_Lo "This is the checksum, not a counter. Add the other bytes and both bytes of the ID, then add the high byte of the sum to its low byte and keep 8 bits. Fits all our frames";
+CM_ SG_ 414 Checksum_0x19e "Add the other bytes and both bytes of the ID, then add the high byte of the sum to its low byte and keep 8 bits. Fits about 99 percent of our frames";
+CM_ SG_ 416 Checksum_0x1a0 "Add the other bytes and both bytes of the ID, then add the high byte of the sum to its low byte and keep 8 bits. Fits about 99 percent of our frames";
 
 VAL_ 168 ST_TORQ_AVL 0 "intervention request executed" 1 "intervention ignition request not executed" 2 "intervention injection request not executed" 3 "intervention ignition and injection request not executed" 15 "signal invalid";
 VAL_ 168 ST_RCPT_ENG_ACC 0 "status okay" 1 "plausibility/activity error" 2 "timeout error";
@@ -2541,6 +2767,8 @@ VAL_ 487 SeatHeatingButtonDriver 0 "released" 1 "pressed" ;
 VAL_ 488 SeatHeatingButtonPassenger 0 "released" 1 "pressed" ;
 VAL_ 791 ParkingAidButton 0 "released" 1 "pressed" ;
 VAL_ 775 FlapButton 0 "released" 1 "pressed" ;
+VAL_ 658 HighBeamRequest 1 "off" 2 "high_beam" ;
+VAL_ 694 AlarmHorn 0 "off" 1 "on" ;
 
 BA_DEF_  "DatabaseVersion" STRING ;
 BA_DEF_  "BusType" STRING ;

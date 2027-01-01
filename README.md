@@ -15,6 +15,17 @@ captured signal definitions from real vehicle and HIL (Hardware-in-the-Loop) ben
 
 ---
 
+## Update of 2027-01-02, fourth part: units that many cars do not have
+
+Now 431 messages, 1172 signals. Source: firmware of the parking unit, camera with guide lines (TRSVC), tyre pressure (RDC), high beam assistant (FLA), radar cruise control (ACC, LDM), seats with memory, passive access (PGS), alarm (DWA), trailer, damper control, active steering, transfer case and soft top. **These units are not in our car. Places, widths and lengths come from the code; the meaning is often unknown, then the name ends in the start bit.**
+
+- **Checksum of the parking messages** `0x3AF`, `0x377` and of the camera messages `0x379`, `0x37A` worked out: CRC-8 with a start value for each message, see the comments. For `0x3AF` it fits 7 of 7 frames recorded on other cars.
+- **Checksum of `0x0A8`, `0x0A9`, `0x0AA`, `0x19E`, `0x1A0`, `0x1E1`** described and checked on about a million of our frames. `Counter_1E1_Lo` is a checksum, the name has not changed.
+- **10 new messages**: `0x11F`, `0x1F0`, `0x1F1`, `0x22E`, `0x333`, `0x379`, `0x37A`, `0x39F`, `0x3C2`, `0x3C3`.
+- **First fields**: high beam assistant `0x292`, passive access `0x258`, alarm `0x2B4`, `0x2B6`, damper current `0x322` and program `0x326`, transfer case `0x0BC`, `0x376`, seat memory `0x1F2`, `0x1F3`, `0x20B`, `0x20C`, `0x34B`, `0x34D`, `0x3C0`, `0x3C1`, `0x236`, and more fields in `0x22A`, `0x232`, `0x24A`, `0x27E`, `0x2E4`.
+- **Lengths corrected**: `0x0AD`, `0x0B9`, `0x0D5`, `0x153`, `0x258`, `0x28C`, `0x28D`, `0x292`, `0x2B4`, `0x2B6`.
+- **Senders corrected**: `0x365` and `0x36D` are the distances from the parking unit, `0x3D7` is the alarm unit, `0x326` the damper control. `0x193`, `0x22A`, `0x232` and `0x326` can have two senders, depending on the equipment.
+
 ## Update of 2027-01-02, third part: junction box, roof unit, DSC
 
 Now 421 messages, 1048 signals. Source: firmware of the junction box (JBBF81 and JBBFR3 of the LCI), roof unit FZD, DSC, climate control and footwell module. Lengths from the firmware agree with our logs for 126 of 127 messages.
