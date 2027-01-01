@@ -140,9 +140,9 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <p class="to-projects"><a href="#projects">Our other public projects &darr;</a></p>
 <div class="meta">
 <span>Source: bmw_e9x_e8x1_merged.dbc</span>
-<span>Generated: 2027-01-01 20:40:31</span>
+<span>Generated: 2027-01-01 20:51:06</span>
 <span>Messages: 410</span>
-<span>Signals: 831</span>
+<span>Signals: 845</span>
 </div>
 <div class="search-wrap">
 <input type="text" id="search" placeholder="Filter by hex ID (e.g. 0x1D2), name, or transmitter&hellip;" autocomplete="off">
@@ -349,9 +349,9 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <a href='#msg-711' title='Display_Kombination_extended'>0x2C7 · Display_Kombination_extended</a>
 <a href='#msg-714' title='Outside_temperature' style='color:#22c55e;font-weight:700;'>0x2CA · Outside_temperature</a>
 <a href='#msg-716' title='Control_monitor_rear'>0x2CC · Control_monitor_rear</a>
-<a href='#msg-718' title='Control_monitor' style='font-weight:700;'>0x2CE · Control_monitor</a>
+<a href='#msg-718' title='Control_monitor' style='color:#22c55e;font-weight:700;'>0x2CE · Control_monitor</a>
 <a href='#msg-719' title='Status_of_auxiliary_water_pump' style='font-weight:700;'>0x2CF · Status_of_auxiliary_water_pump</a>
-<a href='#msg-720' title='Status_Sensor_AUC' style='font-weight:700;'>0x2D0 · Status_Sensor_AUC</a>
+<a href='#msg-720' title='Status_Sensor_AUC' style='color:#22c55e;font-weight:700;'>0x2D0 · Status_Sensor_AUC</a>
 <a href='#msg-721' title='Status_fitting_window_V' style='color:#22c55e;font-weight:700;'>0x2D1 · Status_fitting_window_V</a>
 <a href='#msg-722' title='Status_pressure_refrigeration_circuit' style='color:#22c55e;font-weight:700;'>0x2D2 · Status_pressure_refrigeration_circuit</a>
 <a href='#msg-723' title='Status_stratification_rear' style='color:#22c55e;font-weight:700;'>0x2D3 · Status_stratification_rear</a>
@@ -385,7 +385,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <a href='#msg-785' title='Refill_quantity' style='font-weight:700;'>0x311 · Refill_quantity</a>
 <a href='#msg-786' title='Service_Call_Teleservice' style='color:#22c55e;font-weight:700;'>0x312 · Service_Call_Teleservice</a>
 <a href='#msg-787' title='Status_Service_Call_Teleservice'>0x313 · Status_Service_Call_Teleservice</a>
-<a href='#msg-788' title='Status_driving_light' style='font-weight:700;'>0x314 · Status_driving_light</a>
+<a href='#msg-788' title='Status_driving_light' style='color:#22c55e;font-weight:700;'>0x314 · Status_driving_light</a>
 <a href='#msg-789' title='Vehicle_mode' style='color:#22c55e;'>0x315 · Vehicle_mode</a>
 <a href='#msg-790' title='OperationPushButtonDTC' style='color:#22c55e;font-weight:700;'>0x316 · OperationPushButtonDTC</a>
 <a href='#msg-791' title='Operation_button_parking_aids'>0x317 · Operation_button_parking_aids</a>
@@ -3791,16 +3791,67 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 </div>
 <div class="badge-row">
 <span class='badge'>DLC 3</span>
-<span class='badge'>0 signals</span>
+<span class='badge'>3 signals</span>
 </div>
 </div>
-<div class='comment'>0x0FB (Gate1): Window lifter control front-right</div>
-<div class="hexrow"><span class='hb hb-unknown'>E7</span><span class='hb hb-unknown'>FF</span><span class='hb hb-unknown'>FF</span></div>
+<div class='comment'>0x0FB: window switch of the front passenger door. DLC 3, bytes 1 and 2 always 0xFF, at rest C7 FF FF.</div>
+<div class="hexrow"><span class='hb hb-known'>E7</span><span class='hb hb-unknown'>FF</span><span class='hb hb-unknown'>FF</span></div>
 <div class='bytemap-label'>Byte layout</div>
-<div class="bytemap"><div class='byte-cell byte-empty'><div class='byte-idx'>B0</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B1</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B2</div><div class='byte-sigs'>&mdash;</div></div></div>
+<div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>FrontPasClose, FrontPasAutoClose, FrontPasOpen</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B1</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B2</div><div class='byte-sigs'>&mdash;</div></div></div>
 <table>
 <thead><tr><th>Signal</th><th>Position</th><th>Format</th><th>Scale / Formula</th><th>Range</th><th>Receivers</th></tr></thead>
 <tbody>
+<tr>
+<td data-label="Signal">
+<strong>FrontPasClose</strong>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: switch in the passenger door, close. Same bit as in 0x0FA</div>
+</td>
+<td data-label="Position">
+<div class='human-pos'>B0 bit3</div>
+<div class='dbc-pos'>DBC: 3|1</div>
+</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
+<td data-label="Scale">
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
+</td>
+<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Rx">Vector__XXX</td>
+</tr>
+<tr>
+<td data-label="Signal">
+<strong>FrontPasAutoClose</strong>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: switch in the passenger door, automatic close. Same bit as in 0x0FA</div>
+</td>
+<td data-label="Position">
+<div class='human-pos'>B0 bit4</div>
+<div class='dbc-pos'>DBC: 4|1</div>
+</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
+<td data-label="Scale">
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
+</td>
+<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Rx">Vector__XXX</td>
+</tr>
+<tr>
+<td data-label="Signal">
+<strong>FrontPasOpen</strong>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: switch in the passenger door, open. Same bit as in 0x0FA</div>
+</td>
+<td data-label="Position">
+<div class='human-pos'>B0 bit5</div>
+<div class='dbc-pos'>DBC: 5|1</div>
+</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
+<td data-label="Scale">
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
+</td>
+<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Rx">Vector__XXX</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -5906,7 +5957,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <tr>
 <td data-label="Signal">
 <strong>HeaterRelease</strong>
-<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: release of the electric heater. 0x3C, goes to 0 when the alternator load rises and the voltage drops, then climbs back</div>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: release of the electric heater. 0 with the engine off, 0x3C when it runs; goes to 0 for a moment when the alternator load is high</div>
 </td>
 <td data-label="Position">
 <div class='human-pos'>B2 (full byte)</div>
@@ -5940,7 +5991,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <tr>
 <td data-label="Signal">
 <strong>AlternatorLoad_2</strong>
-<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: load of the alternator, 0 to 84 seen</div>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: load of the alternator. Falls with engine speed, correlation -0.71</div>
 </td>
 <td data-label="Position">
 <div class='human-pos'>B6 (full byte)</div>
@@ -7084,16 +7135,50 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 </div>
 <div class="badge-row">
 <span class='badge'>DLC 2</span>
-<span class='badge'>0 signals</span>
+<span class='badge'>2 signals</span>
 </div>
 </div>
-<div class='comment'>0x1E3 (FZD): Interior light push-button</div>
-<div class="hexrow"><span class='hb hb-unknown'>F1</span><span class='hb hb-unknown'>FF</span></div>
+<div class='comment'>0x1E3 (FZD): buttons of the interior light. DLC 2, at rest F0 FF, sent on a press only.</div>
+<div class="hexrow"><span class='hb hb-known'>F1</span><span class='hb hb-unknown'>FF</span></div>
 <div class='bytemap-label'>Byte layout</div>
-<div class="bytemap"><div class='byte-cell byte-empty'><div class='byte-idx'>B0</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B1</div><div class='byte-sigs'>&mdash;</div></div></div>
+<div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>InteriorLightButton_1, InteriorLightButton_2</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B1</div><div class='byte-sigs'>&mdash;</div></div></div>
 <table>
 <thead><tr><th>Signal</th><th>Position</th><th>Format</th><th>Scale / Formula</th><th>Range</th><th>Receivers</th></tr></thead>
 <tbody>
+<tr>
+<td data-label="Signal">
+<strong>InteriorLightButton_1</strong>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: first button, 1 pressed</div>
+</td>
+<td data-label="Position">
+<div class='human-pos'>B0 bit0</div>
+<div class='dbc-pos'>DBC: 0|1</div>
+</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
+<td data-label="Scale">
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
+</td>
+<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Rx">Vector__XXX</td>
+</tr>
+<tr>
+<td data-label="Signal">
+<strong>InteriorLightButton_2</strong>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: second button, 1 pressed. Which one is front or rear is not known</div>
+</td>
+<td data-label="Position">
+<div class='human-pos'>B0 bit2</div>
+<div class='dbc-pos'>DBC: 2|1</div>
+</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
+<td data-label="Scale">
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
+</td>
+<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Rx">Vector__XXX</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -10893,7 +10978,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 </tbody>
 </table>
 </section>
-<section class='message' id='msg-718' data-search='0x2ce 718 control_monitor ccc' data-tier='1'>
+<section class='message' id='msg-718' data-search='0x2ce 718 control_monitor ccc' data-tier='3'>
 <div class="message-header">
 <div>
 <h2>0x2CE &middot; Control_monitor</h2>
@@ -10901,15 +10986,32 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 </div>
 <div class="badge-row">
 <span class='badge'>DLC 3</span>
-<span class='badge'>0 signals</span>
+<span class='badge'>1 signals</span>
 </div>
 </div>
-<div class="hexrow"><span class='hb hb-unknown'>80</span><span class='hb hb-unknown'>80</span><span class='hb hb-unknown'>C1</span></div>
+<div class="hexrow"><span class='hb hb-unknown'>80</span><span class='hb hb-unknown'>80</span><span class='hb hb-known'>C1</span></div>
 <div class='bytemap-label'>Byte layout</div>
-<div class="bytemap"><div class='byte-cell byte-empty'><div class='byte-idx'>B0</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B1</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B2</div><div class='byte-sigs'>&mdash;</div></div></div>
+<div class="bytemap"><div class='byte-cell byte-empty'><div class='byte-idx'>B0</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B1</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>DisplayOn</div></div></div>
 <table>
 <thead><tr><th>Signal</th><th>Position</th><th>Format</th><th>Scale / Formula</th><th>Range</th><th>Receivers</th></tr></thead>
 <tbody>
+<tr>
+<td data-label="Signal">
+<strong>DisplayOn</strong>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: 1: screen of the CIC on. Goes on at start, off some time after ignition off</div>
+</td>
+<td data-label="Position">
+<div class='human-pos'>B2 bit0</div>
+<div class='dbc-pos'>DBC: 16|1</div>
+</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
+<td data-label="Scale">
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
+</td>
+<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Rx">Vector__XXX</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -10933,7 +11035,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 </tbody>
 </table>
 </section>
-<section class='message' id='msg-720' data-search='0x2d0 720 status_sensor_auc gate1' data-tier='1'>
+<section class='message' id='msg-720' data-search='0x2d0 720 status_sensor_auc gate1' data-tier='3'>
 <div class="message-header">
 <div>
 <h2>0x2D0 &middot; Status_Sensor_AUC</h2>
@@ -10941,15 +11043,39 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 </div>
 <div class="badge-row">
 <span class='badge'>DLC 2</span>
-<span class='badge'>0 signals</span>
+<span class='badge'>1 signals</span>
 </div>
 </div>
-<div class="hexrow"><span class='hb hb-unknown'>02</span><span class='hb hb-unknown'>FF</span></div>
+<div class="hexrow"><span class='hb hb-known'>02</span><span class='hb hb-unknown'>FF</span></div>
 <div class='bytemap-label'>Byte layout</div>
-<div class="bytemap"><div class='byte-cell byte-empty'><div class='byte-idx'>B0</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B1</div><div class='byte-sigs'>&mdash;</div></div></div>
+<div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>AirQualityLevel</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B1</div><div class='byte-sigs'>&mdash;</div></div></div>
 <table>
 <thead><tr><th>Signal</th><th>Position</th><th>Format</th><th>Scale / Formula</th><th>Range</th><th>Receivers</th></tr></thead>
 <tbody>
+<tr>
+<td data-label="Signal">
+<strong>AirQualityLevel</strong>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: pollution of the outside air, one bit per level, moves by one step at a time</div>
+<ul class="enum-list">
+<li><span class='enum-hex'>0x02</span> <span class='enum-dec'>(2)</span> = Level_1</li>
+<li><span class='enum-hex'>0x04</span> <span class='enum-dec'>(4)</span> = Level_2</li>
+<li><span class='enum-hex'>0x08</span> <span class='enum-dec'>(8)</span> = Level_3</li>
+<li><span class='enum-hex'>0x10</span> <span class='enum-dec'>(16)</span> = Level_4</li>
+<li><span class='enum-hex'>0x20</span> <span class='enum-dec'>(32)</span> = Level_5</li>
+</ul>
+</td>
+<td data-label="Position">
+<div class='human-pos'>B0 (full byte)</div>
+<div class='dbc-pos'>DBC: 0|8</div>
+</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
+<td data-label="Scale">
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
+</td>
+<td data-label="Range"><code>[0 .. 255]</code></td>
+<td data-label="Rx">Vector__XXX</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -11011,7 +11137,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <tr>
 <td data-label="Signal">
 <strong>RefrigerantPressure</strong>
-<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: pressure of the air conditioning circuit. 1 to 26 seen, unit taken from the range</div>
+<div class='signal-comment'>Pressure of the air conditioning circuit: 7 to 11 at rest, rises after engine start, falls after stop. 31 highest seen. The unit bar fits the values but was not measured</div>
 </td>
 <td data-label="Position">
 <div class='human-pos'>B0 (full byte)</div>
@@ -11048,7 +11174,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <tr>
 <td data-label="Signal">
 <strong>RearStratification</strong>
-<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: setting of the rear air temperature (stratification). Runs up in 3 s after ignition on, then constant: 0x5C in October, 0x00 in November 2026</div>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: setting of the rear air temperature (stratification). Runs up in some seconds after ignition on, then constant. 0x36 in March, 0x5D in May, 0x5C in October, 0x00 in November 2026</div>
 </td>
 <td data-label="Position">
 <div class='human-pos'>B0 (full byte)</div>
@@ -11631,10 +11757,10 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>3 signals</span>
 </div>
 </div>
-<div class='comment'>0x2F1 (MRSZ): driver detection according to the original file. DLC 3, 1 s. Byte 0 is a checksum, not a counter. The meaning of the detection bit is not verified. Worked out from six logs of an E90 LCI, 2026.</div>
+<div class='comment'>0x2F1 (MRSZ): driver detection according to the original file. DLC 3, 1 s. Byte 0 is a checksum, not a counter. Carries the state of the driver belt. Worked out from six logs of an E90 LCI, 2026.</div>
 <div class="hexrow"><span class='hb hb-known'>E4</span><span class='hb hb-known'>FB</span><span class='hb hb-known'>FD</span></div>
 <div class='bytemap-label'>Byte layout</div>
-<div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>Checksum_0x2f1</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>AliveCounter</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>DetectionBit</div></div></div>
+<div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>Checksum_0x2f1</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>AliveCounter</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>DriverBeltFastened</div></div></div>
 <table>
 <thead><tr><th>Signal</th><th>Position</th><th>Format</th><th>Scale / Formula</th><th>Range</th><th>Receivers</th></tr></thead>
 <tbody>
@@ -11674,8 +11800,12 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 </tr>
 <tr>
 <td data-label="Signal">
-<strong>DetectionBit</strong>
-<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: byte 2 is 0xFC or 0xFD, meaning not known</div>
+<strong>DriverBeltFastened</strong>
+<div class='signal-comment'>1: driver belt fastened. Equal to bit 0 of BeltDriver in 0x2FA in 6742 of 6745 frames</div>
+<ul class="enum-list">
+<li><span class='enum-hex'>0x00</span> <span class='enum-dec'>(0)</span> = Open</li>
+<li><span class='enum-hex'>0x01</span> <span class='enum-dec'>(1)</span> = Fastened</li>
+</ul>
 </td>
 <td data-label="Position">
 <div class='human-pos'>B2 bit0</div>
@@ -12188,7 +12318,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>7 signals</span>
 </div>
 </div>
-<div class='comment'>0x2FC (CAS): central locking state, doors, boot, bonnet. DLC 7, 5 s and on change. The door bits are in byte 1, not in byte 0: the driver door changed bit 8 together with 0x0EA byte 3 in two logs. The other three doors follow the known order 0, 2, 4, 6 and are not checked one by one. Byte 0 low nibble is the lock state, its high nibble is not decoded. Doors also in 0x0E2, 0x0E6, 0x0EA, 0x0EE.</div>
+<div class='comment'>0x2FC (CAS): central locking state, doors, boot, bonnet. DLC 7, 5 s and on change. The door bits are in byte 1, not in byte 0: the driver door changed bit 8 together with 0x0EA byte 3 in two logs. All four doors were opened one after another and agree with 0x0EA, 0x0E2, 0x0EE and 0x0E6. Byte 0 low nibble is the lock state, its high nibble is not decoded. Doors also in 0x0E2, 0x0E6, 0x0EA, 0x0EE.</div>
 <div class="hexrow"><span class='hb hb-known'>82</span><span class='hb hb-known'>00</span><span class='hb hb-known'>0C</span><span class='hb hb-unknown'>FF</span><span class='hb hb-unknown'>FF</span><span class='hb hb-unknown'>FF</span><span class='hb hb-unknown'>FF</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>LockStatus</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>DriverDoorOpen, PassengerDoorOpen, RearDriverDoorOpen, RearPassengerDoorOpen</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>BootOpen, BonnetOpen</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B3</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B4</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B5</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B6</div><div class='byte-sigs'>&mdash;</div></div></div>
@@ -12627,7 +12757,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 </tbody>
 </table>
 </section>
-<section class='message' id='msg-788' data-search='0x314 788 status_driving_light fzd' data-tier='1'>
+<section class='message' id='msg-788' data-search='0x314 788 status_driving_light fzd' data-tier='3'>
 <div class="message-header">
 <div>
 <h2>0x314 &middot; Status_driving_light</h2>
@@ -12635,15 +12765,135 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 </div>
 <div class="badge-row">
 <span class='badge'>DLC 3</span>
-<span class='badge'>0 signals</span>
+<span class='badge'>7 signals</span>
 </div>
 </div>
-<div class="hexrow"><span class='hb hb-unknown'>11</span><span class='hb hb-unknown'>00</span><span class='hb hb-unknown'>FF</span></div>
+<div class='comment'>0x314: driving light request of the rain and light sensor. DLC 3, 2 s and on change, byte 2 always 0xFF. In the dark 11 02 and 10 00 alternate about once per second, not explained.</div>
+<div class="hexrow"><span class='hb hb-known'>11</span><span class='hb hb-known'>00</span><span class='hb hb-unknown'>FF</span></div>
 <div class='bytemap-label'>Byte layout</div>
-<div class="bytemap"><div class='byte-cell byte-empty'><div class='byte-idx'>B0</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B1</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B2</div><div class='byte-sigs'>&mdash;</div></div></div>
+<div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>LightRequest, ReasonNotValid, BrightnessLevel</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>Reason_Twilight, Reason_Dark, Reason_Wipers, Reason_Tunnel</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B2</div><div class='byte-sigs'>&mdash;</div></div></div>
 <table>
 <thead><tr><th>Signal</th><th>Position</th><th>Format</th><th>Scale / Formula</th><th>Range</th><th>Receivers</th></tr></thead>
 <tbody>
+<tr>
+<td data-label="Signal">
+<strong>LightRequest</strong>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: 1: lights wanted. Use only when ReasonNotValid is 0</div>
+</td>
+<td data-label="Position">
+<div class='human-pos'>B0 bit0</div>
+<div class='dbc-pos'>DBC: 0|1</div>
+</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
+<td data-label="Scale">
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
+</td>
+<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Rx">Vector__XXX</td>
+</tr>
+<tr>
+<td data-label="Signal">
+<strong>ReasonNotValid</strong>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: 1: byte 1 is 0xFF, no reason given</div>
+</td>
+<td data-label="Position">
+<div class='human-pos'>B0 bit2</div>
+<div class='dbc-pos'>DBC: 2|1</div>
+</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
+<td data-label="Scale">
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
+</td>
+<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Rx">Vector__XXX</td>
+</tr>
+<tr>
+<td data-label="Signal">
+<strong>BrightnessLevel</strong>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: ambient brightness in steps, 1 dark to 5 bright</div>
+</td>
+<td data-label="Position">
+<div class='human-pos'>B0[7:4] hi-nibble</div>
+<div class='dbc-pos'>DBC: 4|4</div>
+</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
+<td data-label="Scale">
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
+</td>
+<td data-label="Range"><code>[0 .. 15]</code></td>
+<td data-label="Rx">Vector__XXX</td>
+</tr>
+<tr>
+<td data-label="Signal">
+<strong>Reason_Twilight</strong>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: twilight</div>
+</td>
+<td data-label="Position">
+<div class='human-pos'>B1 bit0</div>
+<div class='dbc-pos'>DBC: 8|1</div>
+</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
+<td data-label="Scale">
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
+</td>
+<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Rx">Vector__XXX</td>
+</tr>
+<tr>
+<td data-label="Signal">
+<strong>Reason_Dark</strong>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: darkness</div>
+</td>
+<td data-label="Position">
+<div class='human-pos'>B1 bit1</div>
+<div class='dbc-pos'>DBC: 9|1</div>
+</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
+<td data-label="Scale">
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
+</td>
+<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Rx">Vector__XXX</td>
+</tr>
+<tr>
+<td data-label="Signal">
+<strong>Reason_Wipers</strong>
+<div class='signal-comment'>Wipers running. 614 frames with the stalk in a continuous step, 10 such frames without the bit</div>
+</td>
+<td data-label="Position">
+<div class='human-pos'>B1 bit2</div>
+<div class='dbc-pos'>DBC: 10|1</div>
+</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
+<td data-label="Scale">
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
+</td>
+<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Rx">Vector__XXX</td>
+</tr>
+<tr>
+<td data-label="Signal">
+<strong>Reason_Tunnel</strong>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: tunnel, seen in daytime drives</div>
+</td>
+<td data-label="Position">
+<div class='human-pos'>B1 bit3</div>
+<div class='dbc-pos'>DBC: 11|1</div>
+</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
+<td data-label="Scale">
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
+</td>
+<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Rx">Vector__XXX</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -13504,7 +13754,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <div class='comment'>0x335 (EKP): state of the electric fuel pump. DLC 8, 1 s. Byte 0 always 0. Worked out from six logs of an E90 LCI, 2026.</div>
 <div class="hexrow"><span class='hb hb-unknown'>00</span><span class='hb hb-known'>48</span><span class='hb hb-known'>58</span><span class='hb hb-known'>2C</span><span class='hb hb-known'>33</span><span class='hb hb-known'>91</span><span class='hb hb-known'>AA</span><span class='hb hb-known'>42</span></div>
 <div class='bytemap-label'>Byte layout</div>
-<div class="bytemap"><div class='byte-cell byte-empty'><div class='byte-idx'>B0</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>Counter_335</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>PumpDemand</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B3</div><div class='byte-sigs'>PumpCurrent_raw</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B4</div><div class='byte-sigs'>PumpTemp_raw</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B5</div><div class='byte-sigs'>PumpVoltage</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B6</div><div class='byte-sigs'>PumpSpeed_raw</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B7</div><div class='byte-sigs'>PumpDutyCycle</div></div></div>
+<div class="bytemap"><div class='byte-cell byte-empty'><div class='byte-idx'>B0</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>Counter_335</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>PumpDemand</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B3</div><div class='byte-sigs'>PumpCurrent_raw</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B4</div><div class='byte-sigs'>PumpByte4_raw</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B5</div><div class='byte-sigs'>PumpVoltage</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B6</div><div class='byte-sigs'>PumpSpeed_raw</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B7</div><div class='byte-sigs'>PumpDutyCycle</div></div></div>
 <table>
 <thead><tr><th>Signal</th><th>Position</th><th>Format</th><th>Scale / Formula</th><th>Range</th><th>Receivers</th></tr></thead>
 <tbody>
@@ -13562,18 +13812,18 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <tr>
 <td data-label="Signal">
 <strong>PumpDemand</strong>
-<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: demanded pump power. Goes with voltage times duty cycle, correlation 0.97, maximum 100</div>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: working point of the pump, no percent: up to 113 seen. Goes with voltage times duty cycle, correlation 0.99. 0 when the pump stands still</div>
 </td>
 <td data-label="Position">
 <div class='human-pos'>B2 (full byte)</div>
 <div class='dbc-pos'>DBC: 16|8</div>
 </td>
-<td data-label="Format">Intel (little-endian)<br>Unsigned<br>Unit: %</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
 <td data-label="Scale">
-<div class='formula'>raw (%)</div>
+<div class='formula'>raw value</div>
 <div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
 </td>
-<td data-label="Range"><code>[0 .. 100]</code></td>
+<td data-label="Range"><code>[0 .. 255]</code></td>
 <td data-label="Rx">Vector__XXX</td>
 </tr>
 <tr>
@@ -13595,8 +13845,8 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 </tr>
 <tr>
 <td data-label="Signal">
-<strong>PumpTemp_raw</strong>
-<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: temperature of the electronics, changes slowly, offset not known</div>
+<strong>PumpByte4_raw</strong>
+<div class='signal-comment'>Not decoded. Not a temperature as written before: 0 when the pump stands still, 51 to 81 when it runs</div>
 </td>
 <td data-label="Position">
 <div class='human-pos'>B4 (full byte)</div>
@@ -17423,7 +17673,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <tr>
 <td data-label="Signal">
 <strong>ConsumersOn</strong>
-<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: 1 in operation, went to 0 after ignition off. Seen once</div>
+<div class='signal-comment'>1 with ignition on, 0 after 3 to 7 s with ignition off, in 8 of 8 cases</div>
 </td>
 <td data-label="Position">
 <div class='human-pos'>B0 bit0</div>
@@ -22445,7 +22695,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>6 signals</span>
 </div>
 </div>
-<div class='comment'>0x6F1 (DIA → module): UDS diagnostic request from tester (our Pico 2W IDRIVE_NEW firmware acting as diagnostic tool). This is the ISO 15765-2 / ISO 14229 tester address on BMW K-CAN. All module requests are sent from this address. For functional/broadcast addressing (default session open on all modules simultaneously), BMW uses 0x6F1 with functional target. For physical addressing the ID stays 0x6F1 and byte 0 is the address of the unit (e.g. 0x72 for FRM), which answers on 0x600 + address. Frame format: B0 address of the control unit asked, B1 ISO-TP PCI and length, B2 UDS service ID [B3 sub-function or DID-hi, B4 DID-lo, B5-B7 data]. Source: BMW E9x diagnostic trace, ISO 14229-1</div>
+<div class='comment'>0x6F1 (DIA → module): UDS diagnostic request from tester (our Pico 2W IDRIVE_NEW firmware acting as diagnostic tool). This is the ISO 15765-2 / ISO 14229 tester address on BMW K-CAN. All module requests are sent from this address. For functional/broadcast addressing (default session open on all modules simultaneously), BMW uses 0x6F1 with functional target. For physical addressing the ID stays 0x6F1 and byte 0 is the address of the unit (e.g. 0x72 for FRM), which answers on 0x600 + address. Frame format: B0 address of the control unit asked, B1 ISO-TP PCI and length, B2 UDS service ID [B3 sub-function or DID-hi, B4 DID-lo, B5-B7 data]. Source: BMW E9x diagnostic trace, ISO 14229-1 The length is not fixed: 3, 4, 5 and 8 bytes seen.</div>
 <div class="hexrow"><span class='hb hb-known'>72</span><span class='hb hb-known'>30</span><span class='hb hb-known'>00</span><span class='hb hb-known'>02</span><span class='hb hb-known'>FF</span><span class='hb hb-known'>FF</span><span class='hb hb-known'>FF</span><span class='hb hb-known'>FF</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>TargetAddress</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>ISOTP_PCI, ISOTP_DL</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>UDS_ServiceId</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B3</div><div class='byte-sigs'>UDS_SubFunction</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B4</div><div class='byte-sigs'>UDS_Payload</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B5</div><div class='byte-sigs'>UDS_Payload</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B6</div><div class='byte-sigs'>UDS_Payload</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B7</div><div class='byte-sigs'>UDS_Payload</div></div></div>
