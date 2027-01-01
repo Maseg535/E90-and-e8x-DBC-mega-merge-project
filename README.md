@@ -17,7 +17,8 @@ captured signal definitions from real vehicle and HIL (Hardware-in-the-Loop) ben
 
 ## Update of 2027-01-01
 
-- **Ten diagnostic and services messages added** that were in our logs but not in the file: `0x5F3`, `0x601`, `0x662`, `0x663`, `0x667`, `0x673`, `0x678`, `0x692`, `0x6A0`, `0x6F0`. Now 410 messages, 791 signals.
+- **Ten diagnostic and services messages added** that were in our logs but not in the file: `0x5F3`, `0x601`, `0x662`, `0x663`, `0x667`, `0x673`, `0x678`, `0x692`, `0x6A0`, `0x6F0`. Now 410 messages, 801 signals.
+- **Layout corrected in ten diagnostic messages**, so check your code if you use them: `0x612`, `0x63C`, `0x640`, `0x656`, `0x658`, `0x660`, `0x668`, `0x672`, `0x68C`, `0x6F1`. Byte 0 is an address (new signal `TesterAddress` or `TargetAddress`), and all other fields sit one byte later than before.
 - **Example bytes** (`tools/known_values.json`): 92 entries under wrong IDs removed, 7 put back under the right ones.
 
 ## Update of 2026-12-31
