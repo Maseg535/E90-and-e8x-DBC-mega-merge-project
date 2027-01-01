@@ -19,6 +19,9 @@ captured signal definitions from real vehicle and HIL (Hardware-in-the-Loop) ben
 
 - **Ten diagnostic and services messages added** that were in our logs but not in the file: `0x5F3`, `0x601`, `0x662`, `0x663`, `0x667`, `0x673`, `0x678`, `0x692`, `0x6A0`, `0x6F0`. Now 410 messages, 801 signals.
 - **Layout corrected in ten diagnostic messages**, so check your code if you use them: `0x612`, `0x63C`, `0x640`, `0x656`, `0x658`, `0x660`, `0x668`, `0x672`, `0x68C`, `0x6F1`. Byte 0 is an address (new signal `TesterAddress` or `TargetAddress`), and all other fields sit one byte later than before.
+- **Renamed**: `0x656` is the roof unit FZD, not JBBF. `0x663` and `0x6A0` are the CIC, `0x692` is VIRTSG92.
+- **Lengths**: `0x0FB` is 3 bytes, `0x1E3` and `0x339` are 2 bytes (were 8).
+- **Diagnostic comments**: separate request IDs such as `0x6F9` removed. Every request goes to `0x6F1` with the unit address in byte 0, the answer comes on `0x600` + address. `0x63C`, `0x658`, `0x668` and `0x68C` are marked as unconfirmed.
 - **Example bytes** (`tools/known_values.json`): 92 entries under wrong IDs removed, 7 put back under the right ones.
 
 ## Update of 2026-12-31
