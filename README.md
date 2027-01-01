@@ -15,6 +15,11 @@ captured signal definitions from real vehicle and HIL (Hardware-in-the-Loop) ben
 
 ---
 
+## Update of 2027-01-01
+
+- **Ten diagnostic and services messages added** that were in our logs but not in the file: `0x5F3`, `0x601`, `0x662`, `0x663`, `0x667`, `0x673`, `0x678`, `0x692`, `0x6A0`, `0x6F0`. Now 410 messages, 791 signals.
+- **Example bytes** (`tools/known_values.json`): 92 entries under wrong IDs removed, 7 put back under the right ones.
+
 ## Update of 2026-12-31
 
 - **Opens in strict parsers** (checked with cantools): 400 messages, 746 signals. Before, a missing `;` stopped them.

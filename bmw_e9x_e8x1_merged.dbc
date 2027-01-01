@@ -1465,7 +1465,16 @@ BO_ 1511 Services_ZBE_5E7: 8 ZBE
 
 BO_ 1522 Services_KBM_5F2: 8 KBM
 
+BO_ 1523 Services_CID_5F3: 8 CID
+
 BO_ 1528 Services_IHKA_5F8: 8 IHKA
+
+BO_ 1537 DIAG_RESP_601_ACSM: 8 ACSM
+ SG_ TesterAddress : 0|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_PCI : 12|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_DL : 8|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ServiceId : 16|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ Payload : 24|40@1+ (1,0) [0|0] "" DIA,Diagnosetool_K_CAN_System
 
 BO_ 1544 PTCAN_RESP_608_DME: 8 DME
  SG_ ISOTP_PCI : 4|4@1+ (1,0) [0|15] "" Diagnosetool_PT_CAN
@@ -1523,6 +1532,27 @@ BO_ 1632 DIAG_RESP_660: 8 Kombi
  SG_ UDS_ServiceId : 8|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
  SG_ UDS_Payload : 16|48@1+ (1,0) [0|0] "" DIA,Diagnosetool_K_CAN_System
 
+BO_ 1634 DIAG_RESP_662_CIC: 8 CIC
+ SG_ TesterAddress : 0|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_PCI : 12|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_DL : 8|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ServiceId : 16|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ Payload : 24|40@1+ (1,0) [0|0] "" DIA,Diagnosetool_K_CAN_System
+
+BO_ 1635 DIAG_RESP_663: 8 Vector__XXX
+ SG_ TesterAddress : 0|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_PCI : 12|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_DL : 8|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ServiceId : 16|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ Payload : 24|40@1+ (1,0) [0|0] "" DIA,Diagnosetool_K_CAN_System
+
+BO_ 1639 DIAG_RESP_667_ZBE: 8 ZBE
+ SG_ TesterAddress : 0|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_PCI : 12|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_DL : 8|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ServiceId : 16|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ Payload : 24|40@1+ (1,0) [0|0] "" DIA,Diagnosetool_K_CAN_System
+
 BO_ 1640 DIAG_RESP_668_SZL: 8 SZL
  SG_ ISOTP_PCI : 4|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
  SG_ ISOTP_DL : 0|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
@@ -1535,11 +1565,46 @@ BO_ 1650 DIAG_RESP_672_FRM3: 8 FRM
  SG_ UDS_ServiceId : 8|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
  SG_ UDS_Payload : 16|48@1+ (1,0) [0|0] "" DIA,Diagnosetool_K_CAN_System
 
+BO_ 1651 DIAG_RESP_673_CID: 8 CID
+ SG_ TesterAddress : 0|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_PCI : 12|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_DL : 8|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ServiceId : 16|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ Payload : 24|40@1+ (1,0) [0|0] "" DIA,Diagnosetool_K_CAN_System
+
+BO_ 1656 DIAG_RESP_678_IHKA: 8 IHKA
+ SG_ TesterAddress : 0|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_PCI : 12|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_DL : 8|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ServiceId : 16|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ Payload : 24|40@1+ (1,0) [0|0] "" DIA,Diagnosetool_K_CAN_System
+
 BO_ 1676 DIAG_RESP_68C_PDC: 8 PDC
  SG_ ISOTP_PCI : 4|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
  SG_ ISOTP_DL : 0|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
  SG_ UDS_ServiceId : 8|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
  SG_ UDS_Payload : 16|48@1+ (1,0) [0|0] "" DIA,Diagnosetool_K_CAN_System
+
+BO_ 1682 DIAG_RESP_692: 8 Vector__XXX
+ SG_ TesterAddress : 0|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_PCI : 12|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_DL : 8|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ServiceId : 16|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ Payload : 24|40@1+ (1,0) [0|0] "" DIA,Diagnosetool_K_CAN_System
+
+BO_ 1696 DIAG_RESP_6A0: 8 Vector__XXX
+ SG_ TesterAddress : 0|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_PCI : 12|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ISOTP_DL : 8|4@1+ (1,0) [0|15] "" DIA,Diagnosetool_K_CAN_System
+ SG_ ServiceId : 16|8@1+ (1,0) [0|255] "" DIA,Diagnosetool_K_CAN_System
+ SG_ Payload : 24|40@1+ (1,0) [0|0] "" DIA,Diagnosetool_K_CAN_System
+
+BO_ 1776 DIAG_REQ_6F0: 8 Vector__XXX
+ SG_ TargetAddress : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ISOTP_PCI : 12|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ ISOTP_DL : 8|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ ServiceId : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Payload : 24|40@1+ (1,0) [0|0] "" Vector__XXX
 
 BO_ 1777 DIAG_REQ_6F1: 8 DIA
  SG_ ISOTP_PCI : 4|4@1+ (1,0) [0|15] "" Vector__XXX
@@ -1784,6 +1849,16 @@ CM_ BO_ 1472 "0x5C0: BMW K-CAN Services frame — CAS (Car Access System, node 0
 CM_ BO_ 1494 "0x5D6 (XXX): BMW K-CAN Services range message, rare (2 frames); seen in t1.log";
 CM_ BO_ 1511 "0x5E7 (ZBE — iDrive controller): ZBE operational state heartbeat, 2-second period. B0=0x99, B1=0xE1, B2=0xFE constant. B3 = rolling counter (increments +1 per 2s transmission). B4 = CIC/menu state flag: 0x06=home/idle screen (no active menu interaction), 0x01=CIC menu active (changed from 0x06 to 0x01 at t=2366232ms, ~4s after MENU hard button press). B5-B7=0xFF constant. HIL-3 2026-03-24: B4 remained 0x01 for the rest of the log after menu was entered (never returned to 0x06 within 9.8 min log). Source: HIL-3 2026-03-24 (10minutes_run_Wheel_doors_tests.log)";
 CM_ BO_ 1528 "0x5F8 (XXX): BMW K-CAN Services range message (11 frames); seen in t1.log";
+CM_ BO_ 1523 "0x5F3 (CID): BMW K-CAN Services range message, 0x580 + address 0x73 (14 frames in HIL logs). Content not decoded.";
+CM_ BO_ 1537 "0x601 (ACSM, address 0x01): diagnostic response, ID = 0x600 + address of the control unit. Byte 0 is the address of the tester, the ISO-TP length follows in byte 1. Most common content in HIL logs (8 frames): F0 02 58 00: answer to request 0x18 (read fault memory), no faults. The unit is named from its address, as in the network management and services frames.";
+CM_ BO_ 1634 "0x662 (CIC, address 0x62): diagnostic response, ID = 0x600 + address of the control unit. Byte 0 is the address of the tester, the ISO-TP length follows in byte 1. Most common content in HIL logs (8 frames): F0 02 58 00: answer to request 0x18 (read fault memory), no faults. The unit is named from its address, as in the network management and services frames.";
+CM_ BO_ 1635 "0x663 (address 0x63, control unit not identified): diagnostic response, ID = 0x600 + address of the control unit. Byte 0 is the address of the tester, the ISO-TP length follows in byte 1. Most common content in HIL logs (22 frames): F0 03 7F 18 78: request 0x18 (read fault memory) received, answer pending. The unit is named from its address, as in the network management and services frames.";
+CM_ BO_ 1639 "0x667 (ZBE, address 0x67): diagnostic response, ID = 0x600 + address of the control unit. Byte 0 is the address of the tester, the ISO-TP length follows in byte 1. Most common content in HIL logs (7 frames): F0 02 58 00: answer to request 0x18 (read fault memory), no faults. The unit is named from its address, as in the network management and services frames.";
+CM_ BO_ 1651 "0x673 (CID, address 0x73): diagnostic response, ID = 0x600 + address of the control unit. Byte 0 is the address of the tester, the ISO-TP length follows in byte 1. Most common content in HIL logs (9 frames): F0 02 58 00: answer to request 0x18 (read fault memory), no faults. The unit is named from its address, as in the network management and services frames.";
+CM_ BO_ 1656 "0x678 (IHKA, address 0x78): diagnostic response, ID = 0x600 + address of the control unit. Byte 0 is the address of the tester, the ISO-TP length follows in byte 1. Most common content in HIL logs (9 frames): F0 02 58 00: answer to request 0x18 (read fault memory), no faults. The unit is named from its address, as in the network management and services frames.";
+CM_ BO_ 1682 "0x692 (address 0x92, control unit not identified): diagnostic response, ID = 0x600 + address of the control unit. Byte 0 is the address of the tester, the ISO-TP length follows in byte 1. Most common content in HIL logs (6 frames): F0 02 58 00: answer to request 0x18 (read fault memory), no faults. The unit is named from its address, as in the network management and services frames.";
+CM_ BO_ 1696 "0x6A0 (address 0xA0, control unit not identified): diagnostic response, ID = 0x600 + address of the control unit. Byte 0 is the address of the tester, the ISO-TP length follows in byte 1. Most common content in HIL logs (5 frames): F0 02 58 00: answer to request 0x18 (read fault memory), no faults. The unit is named from its address, as in the network management and services frames.";
+CM_ BO_ 1776 "0x6F0: diagnostic requests of the tester with address 0xF0, like 0x6F1 for the tester 0xF1 (609 frames in HIL logs). Byte 0 is the address of the control unit asked; it answers on 0x600 + this address.";
 CM_ BO_ 672 "0x2A0 (CAS): Central locking control. Three frame types on same ID. (1) HEARTBEAT (~5s periodic): B0=B1=B2=0x88. B3=0x01 static. B4=rolling counter (increments by 2 per cycle, CAS auto-increments correctly regardless of injected commands). B5/B6/B7=current lock state (see below). Sending 88 88 88 wakes bus ~20s but triggers no action. (2) COMMAND BURST (3 rapid frames on keyfob/button press): B0=B1=command byte, B2=modifier. Command bytes: 0x11=unlock, 0x22=lock. B2=0x80 identifies trunk command (pattern: xx xx 80; B0=B1=0x88 for trunk burst). B3=central lock panic-disable: 0x00=enabled(normal), 0x04=disabled(panic lockout). NOTE: 10x rapid toggle triggers ~1min lockout of both cabin button and keyfob. (3) TRUNK: identified by B2=0x80. B5/B6/B7 lock state encoding (CONFIRMED HIL 2026-04-08): 0x40 0x06 0x00=unlocked by keyfob (simple), 0x44 0x05 0x04=locked by keyfob (simple), 0x84 0x02 0x00=comfort open by keyfob (windows opened), 0x84 0x02 0x04=comfort close by keyfob (windows closed), 0x40 0x0B 0x00=interior button unlock, 0x43 0x0B 0x03=interior button lock, 0x?? 0x0B 0xx=interior button (general pattern: B6=0x0B). Trunk lock state: B5=0x80. Interior cabin button and trunk button are NOT on K-CAN — CAS blocks K-CAN button signals after real keyfob lock. Sleep state (post ignition-off): B5/B6/B7=44 05 04. Per-door status NOT in this frame — see 0x0E2/0x0E6/0x0EA/0x0EE. Source: HIL 2026-03-22/23/24/2026-04-07/08. UPDATE 2026-10-25, sent on an E90 LCI: 11 11, 22 22 and 88 88 with all other bytes 00 work as unlock, lock and boot release, so byte 2 = 80 is not needed for the boot. 33 33 38 .. was observed on locking with the remote (armed), not sent by us.";
 CM_ SG_ 672 LockCmd_B0 "Primary command byte. HEARTBEAT: 0x88. COMMAND BURST: 0x11=unlock, 0x22=lock, 0x88=trunk burst. Always identical to LockCmd_B1.";
 CM_ SG_ 672 LockCmd_B1 "Mirror of LockCmd_B0 in all frame types.";
@@ -1996,6 +2071,23 @@ VAL_ 1554 ISOTP_PCI 0 "SingleFrame" 1 "FirstFrame" 2 "ConsecutiveFrame" 3 "FlowC
 VAL_ 1632 ISOTP_PCI 0 "SingleFrame" 1 "FirstFrame" 2 "ConsecutiveFrame" 3 "FlowControl_CTS" 4 "FlowControl_Wait" 5 "FlowControl_Overflow" ;
 VAL_ 1777 UDS_ServiceId 16 "DiagnosticSessionControl_0x10" 17 "ECUReset_0x11" 20 "ClearDTC_0x14" 25 "ReadDTCInfo_0x19" 34 "ReadDataByIdentifier_0x22" 35 "ReadMemByAddress_0x23" 39 "SecurityAccess_0x27" 40 "CommunicationControl_0x28" 46 "WriteDataByIdentifier_0x2E" 49 "RoutineControl_0x31" 52 "RequestDownload_0x34" 54 "TransferData_0x36" 55 "RequestTransferExit_0x37" 62 "TesterPresent_0x3E" 127 "NegativeResponse_0x7F" 133 "ControlDTCSetting_0x85" ;
 VAL_ 1777 UDS_SubFunction 1 "DefaultSession" 2 "ExtendedDiagnosticSession" 3 "ProgrammingSession" ;
+VAL_ 1537 ISOTP_PCI 0 "SingleFrame" 1 "FirstFrame" 2 "ConsecutiveFrame" 3 "FlowControl" ;
+VAL_ 1537 ServiceId 88 "ReadFaultMemory_positive" 127 "NegativeResponse" ;
+VAL_ 1634 ISOTP_PCI 0 "SingleFrame" 1 "FirstFrame" 2 "ConsecutiveFrame" 3 "FlowControl" ;
+VAL_ 1634 ServiceId 88 "ReadFaultMemory_positive" 127 "NegativeResponse" ;
+VAL_ 1635 ISOTP_PCI 0 "SingleFrame" 1 "FirstFrame" 2 "ConsecutiveFrame" 3 "FlowControl" ;
+VAL_ 1635 ServiceId 88 "ReadFaultMemory_positive" 127 "NegativeResponse" ;
+VAL_ 1639 ISOTP_PCI 0 "SingleFrame" 1 "FirstFrame" 2 "ConsecutiveFrame" 3 "FlowControl" ;
+VAL_ 1639 ServiceId 88 "ReadFaultMemory_positive" 127 "NegativeResponse" ;
+VAL_ 1651 ISOTP_PCI 0 "SingleFrame" 1 "FirstFrame" 2 "ConsecutiveFrame" 3 "FlowControl" ;
+VAL_ 1651 ServiceId 88 "ReadFaultMemory_positive" 127 "NegativeResponse" ;
+VAL_ 1656 ISOTP_PCI 0 "SingleFrame" 1 "FirstFrame" 2 "ConsecutiveFrame" 3 "FlowControl" ;
+VAL_ 1656 ServiceId 88 "ReadFaultMemory_positive" 127 "NegativeResponse" ;
+VAL_ 1682 ISOTP_PCI 0 "SingleFrame" 1 "FirstFrame" 2 "ConsecutiveFrame" 3 "FlowControl" ;
+VAL_ 1682 ServiceId 88 "ReadFaultMemory_positive" 127 "NegativeResponse" ;
+VAL_ 1696 ISOTP_PCI 0 "SingleFrame" 1 "FirstFrame" 2 "ConsecutiveFrame" 3 "FlowControl" ;
+VAL_ 1696 ServiceId 88 "ReadFaultMemory_positive" 127 "NegativeResponse" ;
+VAL_ 1776 ISOTP_PCI 0 "SingleFrame" 1 "FirstFrame" 2 "ConsecutiveFrame" 3 "FlowControl" ;
 VAL_ 2015 OBD2_Mode 1 "Mode01_CurrentData" 2 "Mode02_FreezeFrame" 3 "Mode03_StoredDTCs" 4 "Mode04_ClearDTCs" 5 "Mode05_O2MonitorResults" 6 "Mode06_OnboardMonitor" 7 "Mode07_PendingDTCs" 9 "Mode09_VehicleInfo" ;
 VAL_ 2024 OBD2_ModeResp 65 "Mode01_Response_0x41" 66 "Mode02_Response_0x42" 67 "Mode03_Response_0x43" 70 "Mode06_Response_0x46" 71 "Mode07_Response_0x47" 73 "Mode09_Response_0x49" ;
 VAL_ 764 LockStatus 1 "Unlocked" 2 "Locked" 3 "LockedArmed_3" 4 "LockedArmed_4" ;
