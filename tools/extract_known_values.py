@@ -56,11 +56,9 @@ for fname in os.listdir(LOG_DIR):
         print(f"# Warning: {fname}: {e}", file=sys.stderr)
 
 # Load existing JSON to preserve non-HIL entries.
-# Re-key any entries whose key looks like a hex-as-decimal value (legacy format):
-#   Old keys were hex values stored as decimal strings (e.g. "175" meant 0x175=373).
-#   New format: keys are true decimal CAN IDs.
-# Heuristic: if the same key reinterpreted as hex differs from itself as decimal,
-#   and the hex interpretation produces a plausible CAN ID (<= 0x7FF = 2047), rekey it.
+# Keys are true decimal CAN IDs ("464" is 0x1D0) and are taken as they are.
+# Do not convert them here: a decimal key read as hex gives a wrong ID (0x1D0 -> 464 -> 0x464),
+# and every run would add more of them.
 existing_raw = {}
 if os.path.exists(JSON_PATH):
     with open(JSON_PATH, 'r', encoding='utf-8') as f:
@@ -75,31 +73,9 @@ meta = existing_raw.get('_meta', {
     "format": "TRUE DECIMAL CAN ID -> { bytes: [b0..bN hex], source: str, count: int|null }"
 })
 
-def rekey_if_needed(key_str):
-    """Convert legacy hex-as-decimal key to true decimal key."""
-    try:
-        as_dec = int(key_str)       # the stored value treated as decimal
-        as_hex = int(key_str, 16)   # the stored value treated as hex
-    except ValueError:
-        return key_str
-    # If the value is a valid 3-digit hex CAN ID and differs when reinterpreted
-    if as_hex != as_dec and as_hex <= 0x7FF and len(key_str) == 3:
-        return str(as_hex)
-    return key_str
+existing = {key: val for key, val in existing_raw.items() if key != '_meta'}
 
-existing = {}
-for key, val in existing_raw.items():
-    if key == '_meta':
-        continue
-    new_key = rekey_if_needed(key)
-    # If two keys map to the same new key, prefer hil source
-    if new_key in existing:
-        if existing[new_key].get('source') != 'hil' and val.get('source') == 'hil':
-            existing[new_key] = val
-    else:
-        existing[new_key] = val
-
-# Build output: start with existing (rekeyed), overwrite with fresh HIL data
+# Build output: start with existing, overwrite with fresh HIL data
 output = {'_meta': meta}
 for key, val in existing.items():
     if int(key) in PRIVATE_IDS:

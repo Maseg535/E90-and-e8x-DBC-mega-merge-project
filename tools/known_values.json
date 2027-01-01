@@ -5,7 +5,33 @@
       "hil": "E:\\HIL_LOGS\\ \u2014 captured on E90 LCI N47 bench, most common value per byte position",
       "loopybunny": "https://www.loopybunny.co.uk/CarPC/k_can.html \u2014 BMW X1 E84 reference (2012)"
     },
-    "format": "decimal CAN ID -> { bytes: [b0..bN hex], source: str, count: int|null }"
+    "format": "TRUE DECIMAL CAN ID (0x1D0 is \"464\") -> { bytes: [b0..bN hex], source: str, count: int|null }"
+  },
+  "130": {
+    "bytes": [
+      "0x82",
+      "0xF0",
+      "0xFF",
+      "0xFF",
+      "0xFF",
+      "0xFF",
+      "0xFF",
+      "0xFF"
+    ],
+    "source": "loopybunny"
+  },
+  "165": {
+    "bytes": [
+      "0xCD",
+      "0xD5",
+      "0xEC",
+      "0xC7",
+      "0x7E",
+      "0x34",
+      "0x0C",
+      "0xF1"
+    ],
+    "source": "loopybunny"
   },
   "168": {
     "bytes": [
@@ -219,48 +245,6 @@
     "source": "hil",
     "count": 618
   },
-  "360": {
-    "bytes": [
-      "0x4F",
-      "0x51",
-      "0x04",
-      "0x50",
-      "0x04",
-      "0xF1",
-      "0x0F",
-      "0x02"
-    ],
-    "source": "hil",
-    "count": 85341
-  },
-  "361": {
-    "bytes": [
-      "0x3B",
-      "0x19",
-      "0x98",
-      "0x8F",
-      "0x17",
-      "0x98",
-      "0xFF",
-      "0x11"
-    ],
-    "source": "hil",
-    "count": 77177
-  },
-  "368": {
-    "bytes": [
-      "0x86",
-      "0x50",
-      "0x04",
-      "0x00",
-      "0x00",
-      "0x0C",
-      "0x80",
-      "0x00"
-    ],
-    "source": "hil",
-    "count": 76052
-  },
   "373": {
     "bytes": [
       "0x03",
@@ -270,26 +254,18 @@
     "source": "hil",
     "count": 79414
   },
-  "402": {
+  "403": {
     "bytes": [
-      "0xF3",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 31630
-  },
-  "406": {
-    "bytes": [
-      "0x88",
-      "0xFF",
-      "0xFC",
+      "0x27",
+      "0xFE",
+      "0xF1",
       "0x00",
+      "0xF8",
+      "0x50",
       "0x00",
-      "0xFF",
-      "0xF1"
+      "0x00"
     ],
-    "source": "hil",
-    "count": 42831
+    "source": "loopybunny"
   },
   "414": {
     "bytes": [
@@ -318,6 +294,16 @@
     ],
     "source": "hil",
     "count": 79783
+  },
+  "417": {
+    "bytes": [
+      "0xBE",
+      "0xDE",
+      "0x12",
+      "0x04",
+      "0x91"
+    ],
+    "source": "loopybunny"
   },
   "422": {
     "bytes": [
@@ -387,6 +373,19 @@
     ],
     "source": "hil",
     "count": 8336
+  },
+  "450": {
+    "bytes": [
+      "0x8D",
+      "0x72",
+      "0x5B",
+      "0x5A",
+      "0xFF",
+      "0xFF",
+      "0xFF",
+      "0xFF"
+    ],
+    "source": "loopybunny"
   },
   "464": {
     "bytes": [
@@ -488,28 +487,6 @@
     "source": "hil",
     "count": 1269
   },
-  "518": {
-    "bytes": [
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00"
-    ],
-    "source": "hil",
-    "count": 86665
-  },
-  "533": {
-    "bytes": [
-      "0x44",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 34362
-  },
   "538": {
     "bytes": [
       "0x05",
@@ -537,48 +514,6 @@
     ],
     "source": "hil",
     "count": 8
-  },
-  "560": {
-    "bytes": [
-      "0x82",
-      "0xFF",
-      "0xE7",
-      "0xFC",
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 3522
-  },
-  "564": {
-    "bytes": [
-      "0x82",
-      "0xFF",
-      "0xE7",
-      "0xFC",
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 3404
-  },
-  "568": {
-    "bytes": [
-      "0x82",
-      "0xFF",
-      "0xE7",
-      "0xFC",
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 3989
   },
   "570": {
     "bytes": [
@@ -612,6 +547,13 @@
     "source": "hil",
     "count": 8562
   },
+  "586": {
+    "bytes": [
+      "0x06",
+      "0xFF"
+    ],
+    "source": "loopybunny"
+  },
   "587": {
     "bytes": [
       "0x00",
@@ -619,24 +561,6 @@
     ],
     "source": "hil",
     "count": 726
-  },
-  "592": {
-    "bytes": [
-      "0xC0",
-      "0x00",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 406
-  },
-  "593": {
-    "bytes": [
-      "0xE7",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 30
   },
   "594": {
     "bytes": [
@@ -779,6 +703,17 @@
     ],
     "source": "hil",
     "count": 91682
+  },
+  "696": {
+    "bytes": [
+      "0x31",
+      "0x00",
+      "0xF0",
+      "0x00",
+      "0x00",
+      "0xE3"
+    ],
+    "source": "loopybunny"
   },
   "698": {
     "bytes": [
@@ -1012,14 +947,6 @@
     "source": "hil",
     "count": 6705
   },
-  "777": {
-    "bytes": [
-      "0xF5",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 615
-  },
   "783": {
     "bytes": [
       "0x0F",
@@ -1237,19 +1164,6 @@
     "source": "hil",
     "count": 1428
   },
-  "855": {
-    "bytes": [
-      "0xCD",
-      "0xD5",
-      "0xEC",
-      "0xC7",
-      "0x7E",
-      "0x34",
-      "0x0C",
-      "0xF1"
-    ],
-    "source": "loopybunny"
-  },
   "860": {
     "bytes": [
       "0xDF",
@@ -1335,28 +1249,6 @@
     ],
     "source": "hil",
     "count": 3466
-  },
-  "872": {
-    "bytes": [
-      "0x5F",
-      "0x59",
-      "0xFF",
-      "0x00",
-      "0x34",
-      "0x0D",
-      "0x80",
-      "0x99"
-    ],
-    "source": "loopybunny"
-  },
-  "883": {
-    "bytes": [
-      "0x03",
-      "0x00",
-      "0x0C"
-    ],
-    "source": "hil",
-    "count": 78907
   },
   "904": {
     "bytes": [
@@ -1580,38 +1472,6 @@
     "source": "hil",
     "count": 10015
   },
-  "1026": {
-    "bytes": [
-      "0xF4",
-      "0xFF"
-    ],
-    "source": "loopybunny"
-  },
-  "1027": {
-    "bytes": [
-      "0x27",
-      "0xFE",
-      "0xF1",
-      "0x00",
-      "0xF8",
-      "0x50",
-      "0x00",
-      "0x00"
-    ],
-    "source": "loopybunny"
-  },
-  "1030": {
-    "bytes": [
-      "0x83",
-      "0xFD",
-      "0xFC",
-      "0x00",
-      "0x00",
-      "0xFF",
-      "0xF1"
-    ],
-    "source": "loopybunny"
-  },
   "1040": {
     "bytes": [
       "0x1B",
@@ -1630,160 +1490,6 @@
     ],
     "source": "hil",
     "count": 121
-  },
-  "1044": {
-    "bytes": [
-      "0x00",
-      "0xE0",
-      "0x6F",
-      "0xFC",
-      "0xFE",
-      "0x00",
-      "0x00",
-      "0x3C"
-    ],
-    "source": "hil",
-    "count": 40533
-  },
-  "1046": {
-    "bytes": [
-      "0x00",
-      "0x80",
-      "0x00",
-      "0xB0",
-      "0xFF",
-      "0x00",
-      "0xC0",
-      "0x33"
-    ],
-    "source": "hil",
-    "count": 79272
-  },
-  "1047": {
-    "bytes": [
-      "0xBE",
-      "0xDE",
-      "0x12",
-      "0x04",
-      "0x91"
-    ],
-    "source": "loopybunny"
-  },
-  "1058": {
-    "bytes": [
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x40",
-      "0xF0"
-    ],
-    "source": "hil",
-    "count": 84940
-  },
-  "1062": {
-    "bytes": [
-      "0xFE",
-      "0x03",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00"
-    ],
-    "source": "hil",
-    "count": 18
-  },
-  "1078": {
-    "bytes": [
-      "0x00",
-      "0xC0",
-      "0xE2",
-      "0xF4",
-      "0x00",
-      "0x30",
-      "0xFC",
-      "0x84"
-    ],
-    "source": "hil",
-    "count": 79482
-  },
-  "1079": {
-    "bytes": [
-      "0xC8",
-      "0xFF",
-      "0x0F",
-      "0x00",
-      "0x0A",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 12301
-  },
-  "1080": {
-    "bytes": [
-      "0xFF",
-      "0xFF",
-      "0x3C",
-      "0x00",
-      "0x1B",
-      "0xA0",
-      "0x00",
-      "0x64"
-    ],
-    "source": "hil",
-    "count": 8286
-  },
-  "1104": {
-    "bytes": [
-      "0x8D",
-      "0x72",
-      "0x5B",
-      "0x5A",
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "loopybunny"
-  },
-  "1124": {
-    "bytes": [
-      "0x8B",
-      "0xFF",
-      "0x6A",
-      "0xC8",
-      "0xFA",
-      "0x00",
-      "0x0D",
-      "0x9C"
-    ],
-    "source": "hil",
-    "count": 84789
-  },
-  "1126": {
-    "bytes": [
-      "0x78",
-      "0x0C",
-      "0xFF",
-      "0x0C",
-      "0xF0",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 41383
-  },
-  "1136": {
-    "bytes": [
-      "0xC0",
-      "0x0C"
-    ],
-    "source": "hil",
-    "count": 7873
   },
   "1152": {
     "bytes": [
@@ -1812,22 +1518,6 @@
     ],
     "source": "hil",
     "count": 8775
-  },
-  "1155": {
-    "bytes": [
-      "0xF1",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 46
-  },
-  "1172": {
-    "bytes": [
-      "0x00",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 7914
   },
   "1216": {
     "bytes": [
@@ -1941,152 +1631,6 @@
     "source": "hil",
     "count": 9447
   },
-  "1282": {
-    "bytes": [
-      "0xA1",
-      "0xF1"
-    ],
-    "source": "hil",
-    "count": 1095
-  },
-  "1287": {
-    "bytes": [
-      "0xF9",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 38663
-  },
-  "1298": {
-    "bytes": [
-      "0x2C",
-      "0x91",
-      "0xFC",
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 36580
-  },
-  "1300": {
-    "bytes": [
-      "0x7E",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 1259
-  },
-  "1304": {
-    "bytes": [
-      "0xDA",
-      "0x02",
-      "0xDC",
-      "0x02",
-      "0xDC",
-      "0x02",
-      "0xD9",
-      "0x02"
-    ],
-    "source": "loopybunny"
-  },
-  "1331": {
-    "bytes": [
-      "0xC3",
-      "0xFF"
-    ],
-    "source": "loopybunny"
-  },
-  "1336": {
-    "bytes": [
-      "0x05",
-      "0x12",
-      "0xF7"
-    ],
-    "source": "hil",
-    "count": 2959
-  },
-  "1360": {
-    "bytes": [
-      "0x00",
-      "0xFE",
-      "0xFF",
-      "0x4F",
-      "0xF3"
-    ],
-    "source": "hil",
-    "count": 833
-  },
-  "1362": {
-    "bytes": [
-      "0x00",
-      "0x00"
-    ],
-    "source": "hil",
-    "count": 7
-  },
-  "1376": {
-    "bytes": [
-      "0x81",
-      "0xFF",
-      "0xE7",
-      "0xFC",
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "loopybunny"
-  },
-  "1380": {
-    "bytes": [
-      "0x81",
-      "0xFF",
-      "0xE7",
-      "0xFC",
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "loopybunny"
-  },
-  "1384": {
-    "bytes": [
-      "0x81",
-      "0xFF",
-      "0xE7",
-      "0xFC",
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "loopybunny"
-  },
-  "1392": {
-    "bytes": [
-      "0x00",
-      "0x30",
-      "0x00",
-      "0x60"
-    ],
-    "source": "hil",
-    "count": 287
-  },
-  "1400": {
-    "bytes": [
-      "0x01",
-      "0xF1",
-      "0xFD",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 707
-  },
   "1408": {
     "bytes": [
       "0x6E",
@@ -2115,32 +1659,6 @@
     "source": "hil",
     "count": 182
   },
-  "1410": {
-    "bytes": [
-      "0x3F",
-      "0xF3",
-      "0x64",
-      "0xFD",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 8541
-  },
-  "1414": {
-    "bytes": [
-      "0x06",
-      "0xFF"
-    ],
-    "source": "loopybunny"
-  },
-  "1415": {
-    "bytes": [
-      "0x00",
-      "0xF8"
-    ],
-    "source": "hil",
-    "count": 717
-  },
   "1426": {
     "bytes": [
       "0x80",
@@ -2154,22 +1672,6 @@
     ],
     "source": "hil",
     "count": 504
-  },
-  "1427": {
-    "bytes": [
-      "0xC7",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "loopybunny"
-  },
-  "1428": {
-    "bytes": [
-      "0xCD",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 1473
   },
   "1432": {
     "bytes": [
@@ -2325,96 +1827,6 @@
     "source": "hil",
     "count": 8
   },
-  "1554": {
-    "bytes": [
-      "0xE1",
-      "0xFD",
-      "0xFA",
-      "0x00",
-      "0x80",
-      "0x1E"
-    ],
-    "source": "hil",
-    "count": 76
-  },
-  "1557": {
-    "bytes": [
-      "0xE1",
-      "0xFD",
-      "0x48",
-      "0x00",
-      "0xC0",
-      "0x01"
-    ],
-    "source": "hil",
-    "count": 340
-  },
-  "1570": {
-    "bytes": [
-      "0x40",
-      "0x40",
-      "0x7F",
-      "0x00",
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 4393
-  },
-  "1575": {
-    "bytes": [
-      "0x1D",
-      "0xE1",
-      "0x00",
-      "0xF0",
-      "0xFF",
-      "0x7F",
-      "0xDE",
-      "0x01"
-    ],
-    "source": "hil",
-    "count": 83
-  },
-  "1585": {
-    "bytes": [
-      "0xE1",
-      "0x9D",
-      "0x03",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 182
-  },
-  "1586": {
-    "bytes": [
-      "0x0A",
-      "0x15",
-      "0x01",
-      "0x0F",
-      "0x00",
-      "0x14",
-      "0x2E",
-      "0xE6"
-    ],
-    "source": "hil",
-    "count": 10074
-  },
-  "1588": {
-    "bytes": [
-      "0x04",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0xFE",
-      "0xF8",
-      "0x20"
-    ],
-    "source": "hil",
-    "count": 5260
-  },
   "1600": {
     "bytes": [
       "0xF0",
@@ -2428,14 +1840,6 @@
     ],
     "source": "hil",
     "count": 195
-  },
-  "1606": {
-    "bytes": [
-      "0x00",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 12619
   },
   "1622": {
     "bytes": [
@@ -2549,20 +1953,6 @@
     "source": "hil",
     "count": 9
   },
-  "1680": {
-    "bytes": [
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x04"
-    ],
-    "source": "hil",
-    "count": 91404
-  },
   "1682": {
     "bytes": [
       "0xF0",
@@ -2576,28 +1966,6 @@
     ],
     "source": "hil",
     "count": 6
-  },
-  "1686": {
-    "bytes": [
-      "0x31",
-      "0x00",
-      "0xF0",
-      "0x00",
-      "0x00",
-      "0xE3"
-    ],
-    "source": "loopybunny"
-  },
-  "1688": {
-    "bytes": [
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x00",
-      "0x10"
-    ],
-    "source": "hil",
-    "count": 1549
   },
   "1696": {
     "bytes": [
@@ -2640,276 +2008,6 @@
     ],
     "source": "hil",
     "count": 63
-  },
-  "1796": {
-    "bytes": [
-      "0x1F",
-      "0x81",
-      "0x01"
-    ],
-    "source": "hil",
-    "count": 1077
-  },
-  "1812": {
-    "bytes": [
-      "0x6B",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 6833
-  },
-  "1816": {
-    "bytes": [
-      "0x80",
-      "0x80",
-      "0xC1"
-    ],
-    "source": "hil",
-    "count": 712
-  },
-  "1817": {
-    "bytes": [
-      "0xF8",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 207
-  },
-  "1824": {
-    "bytes": [
-      "0x02",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 416
-  },
-  "1825": {
-    "bytes": [
-      "0x86",
-      "0xF8"
-    ],
-    "source": "hil",
-    "count": 1635
-  },
-  "1826": {
-    "bytes": [
-      "0x14",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 957
-  },
-  "1827": {
-    "bytes": [
-      "0x36",
-      "0xF8",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 390
-  },
-  "1829": {
-    "bytes": [
-      "0xFC",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 2110
-  },
-  "1830": {
-    "bytes": [
-      "0xFF",
-      "0xFD",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 405
-  },
-  "1858": {
-    "bytes": [
-      "0x00",
-      "0x64",
-      "0x64",
-      "0x00",
-      "0x20",
-      "0x04",
-      "0x7F",
-      "0x30"
-    ],
-    "source": "hil",
-    "count": 2350
-  },
-  "1862": {
-    "bytes": [
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0x30"
-    ],
-    "source": "hil",
-    "count": 1094
-  },
-  "1872": {
-    "bytes": [
-      "0xFC",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 27
-  },
-  "1874": {
-    "bytes": [
-      "0xF7",
-      "0xFC"
-    ],
-    "source": "hil",
-    "count": 3123
-  },
-  "1875": {
-    "bytes": [
-      "0xE4",
-      "0xFB",
-      "0xFD"
-    ],
-    "source": "hil",
-    "count": 6754
-  },
-  "1878": {
-    "bytes": [
-      "0xCF",
-      "0xFF",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 1079
-  },
-  "1880": {
-    "bytes": [
-      "0x00",
-      "0xF5"
-    ],
-    "source": "hil",
-    "count": 1707
-  },
-  "1881": {
-    "bytes": [
-      "0x0E",
-      "0xD9",
-      "0x79",
-      "0xF9"
-    ],
-    "source": "hil",
-    "count": 68
-  },
-  "1888": {
-    "bytes": [
-      "0x0F",
-      "0x20",
-      "0x00",
-      "0x1B",
-      "0x3F",
-      "0xEA",
-      "0x07",
-      "0xFD"
-    ],
-    "source": "hil",
-    "count": 657
-  },
-  "1890": {
-    "bytes": [
-      "0xFD",
-      "0x90",
-      "0xFF",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 1597
-  },
-  "1892": {
-    "bytes": [
-      "0x82",
-      "0x00",
-      "0x0C",
-      "0xFF",
-      "0xFF",
-      "0xFF",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 1928
-  },
-  "1906": {
-    "bytes": [
-      "0xE3",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 6689
-  },
-  "1908": {
-    "bytes": [
-      "0x00",
-      "0xF0"
-    ],
-    "source": "hil",
-    "count": 6676
-  },
-  "1923": {
-    "bytes": [
-      "0x0F",
-      "0xF0"
-    ],
-    "source": "hil",
-    "count": 22
-  },
-  "1925": {
-    "bytes": [
-      "0x00",
-      "0xF0"
-    ],
-    "source": "hil",
-    "count": 312
-  },
-  "1926": {
-    "bytes": [
-      "0xF8",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 7
-  },
-  "1928": {
-    "bytes": [
-      "0x11",
-      "0x00",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 7062
-  },
-  "1936": {
-    "bytes": [
-      "0xFD",
-      "0xFF"
-    ],
-    "source": "hil",
-    "count": 26
-  },
-  "1943": {
-    "bytes": [
-      "0x00",
-      "0xFE"
-    ],
-    "source": "hil",
-    "count": 1286
   },
   "1987": {
     "bytes": [
