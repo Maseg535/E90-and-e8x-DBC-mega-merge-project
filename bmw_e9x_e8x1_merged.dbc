@@ -164,6 +164,7 @@ BO_ 191 RequestedWheelTorqueDriveTrain: 5 DSC_LDM
  SG_ RQ_GSI_CLCTR_LN : 38|2@1+ (1,0) [0|3] "" DME
 
 BO_ 192 Alive_Central_Gateway: 2 Gate1
+ SG_ AliveCounter : 0|4@1+ (1,0) [0|14] "" Vector__XXX
 
 BO_ 193 Alive_counter_telephone: 8 CCC
 
@@ -211,6 +212,7 @@ BO_ 213 Request_wheel_torque_brake: 8 LDM
  SG_ Counter_0xd5 : 8|4@1- (1,0) [0|15] "" DSC
 
 BO_ 215 Alive_Counter_Security: 2 ACSM
+ SG_ AliveCounter : 0|8@1+ (1,0) [0|254] "" Vector__XXX
 
 BO_ 216 CLU1_VDA: 8 VDA
 
@@ -418,6 +420,9 @@ BO_ 437 HeatFlow_LoadTorqueClimate: 7 IHKA
  SG_ AirConditionHeatFlow : 8|8@1+ (1,0) [0|255] "" CIC
 
 BO_ 438 HeatFlowEngine: 8 DME
+ SG_ HeaterRelease : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ AlternatorLoad_1 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ AlternatorLoad_2 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
 
 BO_ 440 Operation_ErgoCommander: 6 ZBE
  SG_ ErgoCmd1Slope : 0|8@1+ (1,0) [0|255] "" CIC
@@ -530,6 +535,7 @@ BO_ 502 TurnSignals: 2 FRMFA
 BO_ 504 Operation_SHD_MDS: 8 FZD
 
 BO_ 507 Status_EPS: 2 EPS
+ SG_ AliveCounter : 0|4@1+ (1,0) [0|14] "" Vector__XXX
 
 BO_ 508 Status_AFS: 8 AFS
 
@@ -689,6 +695,9 @@ BO_ 632 CIC_278: 8 CIC
  SG_ SegmentLength : 40|8@1+ (1,0) [0|255] "" Kombi
 
 BO_ 634 NavGraph_Sync_27A: 8 CCC_GW
+ SG_ NavSync_Type : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ NavSync_Counter : 8|8@1+ (1,0) [0|253] "" Vector__XXX
+ SG_ NavSync_Id : 16|16@1+ (1,0) [0|65535] "" Vector__XXX
 
 BO_ 635 Status_Shiftlights: 2 Kombi
  SG_ ControlShiftlights_1 : 0|8@1+ (1,0) [0|255] "" CIC
@@ -798,10 +807,13 @@ BO_ 719 Status_of_auxiliary_water_pump: 2 Gate1
 BO_ 720 Status_Sensor_AUC: 2 Gate1
 
 BO_ 721 Status_fitting_window_V: 2 FZD
+ SG_ WindscreenSensor : 0|8@1+ (1,0) [0|255] "" Vector__XXX
 
 BO_ 722 Status_pressure_refrigeration_circuit: 3 Gate1
+ SG_ RefrigerantPressure : 0|8@1+ (1,0) [0|255] "bar" Vector__XXX
 
 BO_ 723 Status_stratification_rear: 4 Gate1
+ SG_ RearStratification : 0|8@1+ (1,0) [0|255] "" Vector__XXX
 
 BO_ 725 Status_heating_rear_window: 2 Gate1
  SG_ RearWindowHeater : 0|1@1+ (1,0) [0|1] "" Kombi,CIC
@@ -846,6 +858,9 @@ BO_ 752 Status_air_condition_functions: 2 IHKA
  SG_ ParkFunctions_3 : 0|2@1+ (1,0) [0|3] "" CIC
 
 BO_ 753 Status_driver_detection: 3 MRSZ
+ SG_ Checksum_0x2f1 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ AliveCounter : 8|4@1+ (1,0) [0|14] "" Vector__XXX
+ SG_ DetectionBit : 16|1@1+ (1,0) [0|1] "" Vector__XXX
 
 BO_ 755 Display_switching_instruction: 3 DME
  SG_ GearIndicator : 8|2@1+ (1,0) [0|3] "" CIC
@@ -984,6 +999,13 @@ BO_ 817 Programming_of_step_cruise_control: 8 CCC
 BO_ 818 Driver_display_speed_range: 2 DME
 
 BO_ 821 ElectricFuelPumpStatus: 8 EKP
+ SG_ Counter_335 : 12|4@1+ (1,0) [0|14] "" Vector__XXX
+ SG_ PumpVoltage : 40|8@1+ (0.1,0) [0|25.5] "V" Vector__XXX
+ SG_ PumpDutyCycle : 56|8@1+ (1,0) [0|100] "%" Vector__XXX
+ SG_ PumpDemand : 16|8@1+ (1,0) [0|100] "%" Vector__XXX
+ SG_ PumpCurrent_raw : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PumpTemp_raw : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PumpSpeed_raw : 48|8@1+ (1,0) [0|255] "" Vector__XXX
 
 BO_ 822 Display_check_control_message_role: 7 Kombi
  SG_ CCMessageID_1 : 8|16@1+ (1,0) [0|65535] "" CIC
@@ -1031,10 +1053,15 @@ BO_ 842 GPS_34A: 8 CCC
 BO_ 843 Status_seat_back_lock_FA: 8 SM_FA
 
 BO_ 844 NavGraph_GPS2_34C: 8 CCC_GW
+ SG_ Heading : 0|16@1+ (1,0) [0|359] "deg" Vector__XXX
+ SG_ NavSpeed : 16|16@1+ (0.036,0) [0|2359.26] "km/h" Vector__XXX
+ SG_ Heading2 : 32|8@1+ (1.5,0) [0|358.5] "deg" Vector__XXX
+ SG_ HeadingValid : 47|1@1+ (1,0) [0|1] "" Vector__XXX
 
 BO_ 845 Status_seat_back_lock_BF: 8 SM_BF
 
 BO_ 846 Navi_sys_info: 8 CCC
+ SG_ NavClock : 0|24@1+ (0.001,0) [0|16777.215] "s" Vector__XXX
 
 BO_ 847 Status_contact_handbrake: 2 Gate1
  SG_ Handbrake_pushed_down : 0|1@1+ (1,0) [0|1] "" DSC,Kombi
@@ -1258,6 +1285,7 @@ BO_ 954 Position_SHD: 7 FZD
 BO_ 956 Position_window_lifter_security_vehicle: 8 XXX
 
 BO_ 957 Status_consumer_shutdown: 2 FRMFA
+ SG_ ConsumersOn : 0|1@1+ (1,0) [0|1] "" Vector__XXX
 
 BO_ 958 PowerRunningTime: 2 CAS
  SG_ PowerFollowUpTime : 0|12@1+ (1,0) [0|4095] "" CIC
@@ -1276,6 +1304,7 @@ BO_ 967 Access_radio: 8 RAD1
 BO_ 968 Operation_push_button_radio: 8 RAD1
 
 BO_ 972 NavGraph_3CC: 7 CCC_GW
+ SG_ SegmentIndex : 0|7@1+ (1,0) [0|127] "" Kombi
 
 BO_ 974 Radio_audio_control_interface_display: 8 ACI
 
@@ -1342,6 +1371,7 @@ BO_ 1009 LightExtStatus_CKM_3F1: 2 LM
  SG_ ConfigLMExt_4 : 4|2@1+ (1,0) [0|3] "" CIC
 
 BO_ 1015 NavGraph_3F7: 8 CCC_GW
+ SG_ SegmentIndex : 0|7@1+ (1,0) [0|127] "" Kombi
 
 BO_ 1038 GPS_Date_40E: 4 TEL
  SG_ Day : 0|8@1+ (1,0) [0|255] "" CIC
@@ -1780,7 +1810,6 @@ CM_ SG_ 790 DTC_pressed "Traction control off. Message transmitted when pressed.
 CM_ SG_ 790 setMe_0x3FFF "All ones";
 CM_ BO_ 797 "0x31D (DSC): Tire pressure status Fields named after functions of the CIC (e.g. RPAStatus): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 814 "0x32E (IHKA — Automatic Climate Control): Climate internal control info. B0=LightSensor (dash dimming, 0-16). B3=IRTempSensor (interior cabin IR temp, formula raw*0.1+6=degC): HIL-observed 15.0C at cold start (14C ambient) rising to 16.5C after 10 min, 21.0C with cabin warmed by heater — physically consistent, best available interior temp signal on K-CAN. Formula and byte confirmed from loopybunny source + HIL 2026-03-24 cross-validation. B4=SolarSensor (0-255, raw lux proxy). NOTE: prior CM_ incorrectly cited this as 0x328 — correct hex ID is 0x32E. Source: loopybunny.co.uk/CarPC + HIL 2026-03-24 Fields named after functions of the CIC (e.g. TemperatureInside): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
-CM_ BO_ 821 "0x335 (EKP): Electric fuel pump status";
 CM_ BO_ 823 "0x337 (DME): Fuel control status";
 CM_ BO_ 841 "0x349 (Gate1): Raw fuel level sensor data (left and right tank floats) DLC 5. 0xFFFF in either value: no data. Byte 4 not decoded.";
 CM_ BO_ 847 "0x34F (Gate1): Handbrake lever contact. B0 bit0=Handbrake_pushed_down (1=lever down/released), B0 bit1=Handbrake_pulled_up (1=lever up/engaged). Exactly one bit active at a time. 0xFE=engaged, 0xFD=released. Validated across all HIL sessions: stationary sessions=0xFE, driving sessions=0xFD. Source: 5ninutes_Full_Run_Cycle.log HIL capture";
@@ -1828,22 +1857,16 @@ CM_ BO_ 953 "0x3B9 (Gate1): RR (passenger rear) Window position feedback. Window
 CM_ BO_ 570 "0x23A (CAS or CIC gateway): Keyfob/CIC interaction state. B3=0x60 constant. B1 state: 0x30=idle/home, 0x33=active menu/CIC interaction ongoing. B2 countdown: 0x04→0x01→0x00 during startup init; 0x00 during normal operation. HIL-3 2026-03-24: B1 transitions 0x30→0x33 within 5ms of MENU hard button release (t=2365334ms), confirming B1=0x33 marks CIC menu mode active. Also B2 runs 0x04→0x00 countdown at both session start AND session end (shutdown). Loopybunny source labels B2 as keyfob button command (0x04=lock, 0x01=unlock) — this appears incorrect for CIC-equipped E90 LCI; in our data B2 is an init/deinit counter, not a keyfob command. Source: loopybunny.co.uk/CarPC (partial); HIL-3 2026-03-24 (override) Fields named after functions of the CIC (e.g. IgnitionKey): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 594 "0x252 (Gate1): Wiper status. Byte 0: 0xCE=down/parked, 0xCD=going up. Source: loopybunny.co.uk/CarPC";
 CM_ BO_ 714 "0x2CA (Kombi): Outside ambient temperature. Byte 0: (value-80)/2 = degC; byte 1=0xFF. Source: loopybunny.co.uk/CarPC";
-CM_ BO_ 721 "0x2D1 (FZD — Roof Functions Centre): Attributed to FZD (Dachfunktionszentrum — overhead console module). B0: slowly-varying temperature-like signal, range 0x83-0x9E (131-158 raw) in intensive driving session. Formula raw-48=degC gives 83-110 degC range, consistent with solar/IR-heated interior surface (headliner area) or FZD-mounted temperature sensor. At drive start: 0x9E=110C declining to 0x83=83C over ~110s, then stabilising ~83-87C (ambient cabin normalisation). N.B.: formula raw-48 is the same as DME TEMP_ENG/TEMP_EOI — possibly shared ECU convention. DBC name 'Status_fitting_window_V' (Verglasung) may refer to glazing/glass temperature rather than mechanical window status. B1=0xF8 fixed (0xF8 = common 'data valid' marker in K-CAN). No signals currently defined in DBC — signal decode unconfirmed, requires dedicated HIL session. Source: HIL intensive driving 2026-03-29";
 CM_ BO_ 725 "0x2D5 (Gate1): Rear window heater status. B0 bit0=RearWindowHeater (0xFC=off, 0xFD=on). Source: clima_modes_bottom_up.log HIL capture (ON at t=40.87s, OFF at t=43.87s)";
 CM_ BO_ 726 "0x2D6 (Gate1): AC compressor valve status. Byte 1: 252=off, 253=on. Source: loopybunny.co.uk/CarPC";
 CM_ BO_ 742 "0x2E6 (IHKA — Automatic Climate Control): Climate air distribution — driver side (FA = Fahrerseite). B7=ClimateTemp actual driver zone output (raw/2 degC, e.g. 0x20=16C, 0x38=28C). B5=FanSpeed 1-7 (AUTO=0 not observed, min seen=1). B0/B1/B2=air distribution percentages for 3 vents: observed patterns: 0x28/0x32/0x64=default mix, 0x3C/0x64/0x00=floor-dominant, 0x2D/0x00/0x64=center-face, 0x00/0x3C/0x64=window mode, 0x64/0x00/0x00+B5=7=defrost, 0x00/0x64/0x00+B5=7=MAX AC. B3=0x29 constant. B6 bit6 set in MAX AC mode (0x7F vs 0x3F). Confirmed independent from passenger zone (0x2EA): driver stays fixed when only passenger zone adjusted. Source: clima_temp_fan.log + clima_modes_bottom_up.log HIL captures Fields named after functions of the CIC (e.g. AirConditionDRStatus): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 746 "0x2EA (IHKA — Automatic Climate Control): Climate air distribution — passenger side (BF = Beifahrerseite). B7=ClimateTempPassenger actual passenger zone output (raw/2 degC, same scale as 0x2E6). Confirmed independent from driver zone: rises separately when only left/passenger knob is adjusted. Source: clima_temp_fan.log HIL capture Fields named after functions of the CIC (e.g. AirConditionPSStatus): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 752 "0x2F0: [HYPOTHESIS — UNVERIFIED] Original DBC: Status_air_condition_functions, sender IHKA, 8 bytes. CONFLICT: 10minutes_run.log shows DLC=2, payload always F7 FC (100% static across 195 frames, period ~2000 ms, no variation during or after mirror adjustments). DBC DLC claim of 8 bytes does not match observed DLC=2. Copilot hypothesis: Mirror Status from TSG (door module) to FRM3 — bit0=MirrorMoveActive, bits1-2=MirrorMoveDirection, bit3=MirrorSelect, bit4=MirrorHeaterStatus, bit5=MirrorFault. This hypothesis is NOT supported by the drive log: payload never changes from F7 FC even when mirrors were physically adjusted. Static heartbeat behaviour is inconsistent with a movement-status frame. True identity unknown — needs HIL capture with known sender isolation. Fields named after functions of the CIC (e.g. ParkFunctions): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
-CM_ BO_ 753 "0x2F1: [HYPOTHESIS — UNVERIFIED] Original DBC: Status_driver_detection, sender MRSZ (occupant detection / airbag), 3 bytes — DLC matches observed DLC=3. 10minutes_run.log: 412 frames, period ~1000 ms. B0 and B1 are rolling counters (incrementing mod 256, loosely correlated). B2 alternates FC/FD. Rolling counter pattern is consistent with a periodic MRSZ heartbeat — NOT consistent with Copilot hypothesis of Mirror Command (button press bits from TSG). Copilot hypothesis claims bit0=AdjustUp, bit1=AdjustDown, bit2=AdjustLeft, bit3=AdjustRight, bit4=SelectLeft, bit5=SelectRight — payload structure (counter + counter + status nibble) does not match button-press bitmask semantics. Most likely this is genuine MRSZ occupant detection status. Needs HIL confirmation.";
 CM_ SG_ 714 OutsideTemp "Byte 0: (raw-80)/2 = degC. Encoded as (degC*2)+80. DBC uses factor=0.5, offset=-40.";
 CM_ SG_ 944 ReverseGear_3B0 "Byte 1: 0xFD=not in reverse, 0xFE=in reverse";
 CM_ BO_ 481 "0x1E1 (XXX): Counter and Door Status, sent every 200ms. Bytes 0-1 rolling counter (211-225 normal, 36-50/240-254 engine starting). Byte 2 door open bitmask: b0=driver, b2=passenger, b4=rear driver, b6=rear passenger. Bytes 3-5 padding 0xFF. Source: loopybunny.co.uk/CarPC";
 CM_ BO_ 627 "0x273 (CCC — Car Communication Computer / CIC): CIC state event counter. B1=0xE1, B2=0x00, B3=0xF0, B4=0xFF, B5=0x7F, B6=0xDE constant. B7 = global event counter, increments by 1 on each significant CIC menu state transition (enter submenu, back-to-menu, mode change). NOT a per-knob-detent counter — too infrequent (~11 events over 9.8 min). B0 flag byte: 0x1D=normal CIC interaction, 0x5D=rapid/held interaction (bit6 set, observed during 78-92ms rapid button burst at t=2857995-2858165ms). HIL-3 2026-03-24: first 4 counter events at t=2365659-2375390ms coincide exactly with CIC menu navigation session (3 events ~250-750ms apart = scrolling through items; 4th event after 8.7s gap = returned from submenu). Counter range 0x01-0x0C observed in 9.8 min log. ID already referenced by CM_ BO_ 631 (0x277 = reply frame). Source: HIL-3 2026-03-24 (10minutes_run_Wheel_doors_tests.log)";
 CM_ BO_ 631 "0x277 (ZBE — iDrive controller reply to CCC 0x273): CIC screen/state acknowledgement frame. B0=0xE1, B1=0x9D (may encode active screen/context — constant at 0x9D throughout HIL-3 main-menu session), B3=0xFF constants. B2 = event counter echo: mirrors B7 of the triggering 0x273 frame (same value, confirms handshake). Sends 1-3 frames per 0x273 event at ~160ms intervals. First 0x277 frame arrives at the same millisecond as the 0x273 event. HIL-3 2026-03-24: B2 range 0x01-0x0C, skips values that arrived too close together (0x07 skipped when two 0x273 events fired 92ms apart). B1=0x9D may change per screen context — all observations in this log are within the same menu session so a different B1 value would indicate a different CIC screen. Source: loopybunny.co.uk/CarPC (extended); HIL-3 2026-03-24 Fields named after functions of the CIC (e.g. ccsRotaryEncoderConfig): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
-CM_ BO_ 634 "0x27A: Navigation Graph Sync. Sender: CCC_GW (iDrive CCC Gateway). DLC 4. Source: rusefi.com BMW E65 Tool32 K-CAN table";
-CM_ BO_ 844 "0x34C: Navigation GPS 2. Sender: CCC_GW. DLC 5. Source: rusefi.com BMW E65 Tool32 K-CAN table";
-CM_ BO_ 972 "0x3CC (CCC_GW): NavGraph group dormant message. DLC 7. B0: rolling counter shared with 0x278/0x3F7 (7-bit, 0x0A-0x7E). B1=0xF6, B2-B4=0xFE fixed (data not available). B5: varies 0x00-0xFF (purpose unknown). B6: 3 states (0xF0, 0xF7, 0xFF — likely status flags). Consistently present in all driving sessions. Source: HIL 2026-03-29";
-CM_ BO_ 1015 "0x3F7 (CCC_GW): NavGraph group dormant message. DLC 8. B0: rolling counter shared with 0x278/0x3CC. B1: 3 states (0xE2, 0xE6, 0xEE). B3: 2 states (0x7F, 0xFF). B4: 2 states (0x15, 0xFF). Most bytes fixed 0xFF/0xFE. Mostly inactive — likely GPS or nav sub-message dormant when no active navigation. Source: HIL 2026-03-29";
 CM_ BO_ 1009 "0x3F1: Extended Lighting Personalisation Status (CKM — Comfort Coding Module data). Sender: LM/FRM (Light Module / Footwell Module, node 0x70). Paired with 0x3F0 (Extended Lighting Personalisation Configuration from CCC_GW). Appears once at startup — FRM broadcasts current extended-lighting personalisation state. Source: MorGuux BMW E90 K-CAN gist (entry: 1009,0x3F1,Status Light Extended CKM [1],112,0x70,LM) Fields named after functions of the CIC (e.g. ConfigLMExt): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 1153 "0x481: BMW K-CAN Network Management alive frame — ACSM (Airbag Control Module, node 0x01). Source: MorGuux E90 K-CAN gist Network management, DLC 8. NM_NextNode: address of the next unit in the ring. Names of NM_State read from logs, not from a specification; 0x32 was seen once, from 0x480 just before silence.";
 CM_ BO_ 1216 "0x4C0 (XXX): BMW K-CAN Network Management alive message (52 frames); seen in t1.log Network management, DLC 8. NM_NextNode: address of the next unit in the ring. Names of NM_State read from logs, not from a specification; 0x32 was seen once, from 0x480 just before silence.";
@@ -2006,6 +2029,44 @@ CM_ BO_ 985 "0x3D9: Fields named after functions of the CIC (e.g. ConfigRainDevi
 CM_ BO_ 987 "0x3DB: Fields named after functions of the CIC (e.g. ConfigSMFAMode): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 989 "0x3DD: Fields named after functions of the CIC (e.g. ConfigLM): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 991 "0x3DF: Fields named after functions of the CIC (e.g. ConfigIHKA): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
+CM_ SG_ 844 Heading "Course over the map, whole degrees, 0 is north. 0x7FFF: not valid. Checked against the track of 0x34A: median error 2.4 degrees";
+CM_ SG_ 844 NavSpeed "Raw value is cm/s. Checked against 0x1A0: mean error 0.44 km/h";
+CM_ SG_ 844 Heading2 "Second heading, raw 0 to 239. Median error against the track 2.0 degrees. Stays valid when Heading is not";
+CM_ SG_ 844 HeadingValid "1 when Heading is valid";
+CM_ BO_ 844 "0x34C (CIC): heading and speed of the navigation. DLC 8, 1 s. Bits 40 and 42 not decoded, bit 42 goes with motion. Worked out from six logs of an E90 LCI, 2026.";
+CM_ SG_ 846 NavClock "Milliseconds since start of the CIC, runs 1000 per second in six logs";
+CM_ BO_ 846 "0x34E (CIC): running clock. DLC 8, 5 s. Bytes 3-7 constant (03 60 07 52 54), not decoded. Worked out from six logs of an E90 LCI, 2026.";
+CM_ SG_ 821 Counter_335 "0 to 14";
+CM_ SG_ 821 PumpVoltage "Equal to the battery voltage of 0x3B4, mean difference 0.01 V";
+CM_ SG_ 821 PumpDutyCycle "100 at engine start at 10.4 V, about 65 in normal running";
+CM_ SG_ 821 PumpDemand "PROBABLE, from statistics of logs, not verified: demanded pump power. Goes with voltage times duty cycle, correlation 0.97, maximum 100";
+CM_ SG_ 821 PumpCurrent_raw "PROBABLE, from statistics of logs, not verified: current of the pump, perhaps 0.1 A per count";
+CM_ SG_ 821 PumpTemp_raw "PROBABLE, from statistics of logs, not verified: temperature of the electronics, changes slowly, offset not known";
+CM_ SG_ 821 PumpSpeed_raw "PROBABLE, from statistics of logs, not verified: speed of the pump, unit not known";
+CM_ BO_ 821 "0x335 (EKP): state of the electric fuel pump. DLC 8, 1 s. Byte 0 always 0. Worked out from six logs of an E90 LCI, 2026.";
+CM_ SG_ 192 AliveCounter "0 to 14, one step every 200 ms";
+CM_ SG_ 215 AliveCounter "0 to 254, one step every 200 ms";
+CM_ SG_ 507 AliveCounter "0 to 14, one step every 200 ms";
+CM_ SG_ 753 Checksum_0x2f1 "Sum of bytes 1 and 2 and of both bytes of the ID, carry added. Fits all 1155 frames";
+CM_ SG_ 753 AliveCounter "0 to 14, one step per second";
+CM_ SG_ 753 DetectionBit "PROBABLE, from statistics of logs, not verified: byte 2 is 0xFC or 0xFD, meaning not known";
+CM_ BO_ 753 "0x2F1 (MRSZ): driver detection according to the original file. DLC 3, 1 s. Byte 0 is a checksum, not a counter. The meaning of the detection bit is not verified. Worked out from six logs of an E90 LCI, 2026.";
+CM_ SG_ 972 SegmentIndex "Index of the road segment, the same as in 0x278";
+CM_ BO_ 972 "0x3CC (CIC): further data of a road segment of 0x278, from the CIC functions: extra limits (variable sign, time, vehicle). DLC 7. Only the index is decoded, the other bytes are mostly empty in our logs.";
+CM_ SG_ 1015 SegmentIndex "Index of the road segment, the same as in 0x278";
+CM_ BO_ 1015 "0x3F7 (CIC): further data of a road segment of 0x278, from the CIC functions: road class and map data. DLC 8. Only the index is decoded, the other bytes are mostly empty in our logs.";
+CM_ SG_ 722 RefrigerantPressure "PROBABLE, from statistics of logs, not verified: pressure of the air conditioning circuit. 1 to 26 seen, unit taken from the range";
+CM_ SG_ 438 HeaterRelease "PROBABLE, from statistics of logs, not verified: release of the electric heater. 0x3C, goes to 0 when the alternator load rises and the voltage drops, then climbs back";
+CM_ SG_ 438 AlternatorLoad_1 "PROBABLE, from statistics of logs, not verified: load of the alternator, 0 to 105 seen";
+CM_ SG_ 438 AlternatorLoad_2 "PROBABLE, from statistics of logs, not verified: load of the alternator, 0 to 84 seen";
+CM_ SG_ 721 WindscreenSensor "PROBABLE, from statistics of logs, not verified: sensor at the windscreen for fogging, changes slowly, 0x75 to 0xA3 seen, unit not known";
+CM_ BO_ 721 "0x2D1 (FZD): windscreen fogging sensor. DLC 2, byte 1 always 0xF8. The former reading as 83 to 110 degC was wrong. Worked out from six logs of an E90 LCI, 2026.";
+CM_ SG_ 723 RearStratification "PROBABLE, from statistics of logs, not verified: setting of the rear air temperature (stratification). Runs up in 3 s after ignition on, then constant: 0x5C in October, 0x00 in November 2026";
+CM_ SG_ 957 ConsumersOn "PROBABLE, from statistics of logs, not verified: 1 in operation, went to 0 after ignition off. Seen once";
+CM_ SG_ 634 NavSync_Type "PROBABLE, from statistics of logs, not verified: kind of the record, 0 to 4";
+CM_ SG_ 634 NavSync_Counter "Counter, 0 to 253";
+CM_ SG_ 634 NavSync_Id "PROBABLE, from statistics of logs, not verified: identifier, changes without order";
+CM_ BO_ 634 "0x27A (CIC): navigation, companion of 0x278. DLC 8, about 0.6 s. Only the counter in byte 1 is certain. Worked out from six logs of an E90 LCI, 2026.";
 
 VAL_ 168 ST_TORQ_AVL 0 "intervention request executed" 1 "intervention ignition request not executed" 2 "intervention injection request not executed" 3 "intervention ignition and injection request not executed" 15 "signal invalid";
 VAL_ 168 ST_RCPT_ENG_ACC 0 "status okay" 1 "plausibility/activity error" 2 "timeout error";
@@ -2124,6 +2185,7 @@ VAL_ 1255 NM_State 1 "Alive" 2 "Ring" 17 "State_11" 18 "State_12" 50 "BeforeSlee
 VAL_ 1266 NM_State 1 "Alive" 2 "Ring" 17 "State_11" 18 "State_12" 50 "BeforeSleep" 66 "Active" 82 "ReadyToSleep" ;
 VAL_ 1267 NM_State 1 "Alive" 2 "Ring" 17 "State_11" 18 "State_12" 50 "BeforeSleep" 66 "Active" 82 "ReadyToSleep" ;
 VAL_ 1272 NM_State 1 "Alive" 2 "Ring" 17 "State_11" 18 "State_12" 50 "BeforeSleep" 66 "Active" 82 "ReadyToSleep" ;
+VAL_ 844 HeadingValid 0 "NotValid" 1 "Valid" ;
 
 BA_DEF_  "DatabaseVersion" STRING ;
 BA_DEF_  "BusType" STRING ;
@@ -2147,6 +2209,6 @@ BA_DEF_DEF_ "SystemMessageLongSymbol" "" ;
 BA_DEF_DEF_ "SystemSignalLongSymbol" "" ;
 BA_DEF_DEF_ "GenSigStartValue" 0 ;
 
-BA_ "DatabaseVersion" "bmw_e9x_e8x1_merged_2026-12-31" ;
+BA_ "DatabaseVersion" "bmw_e9x_e8x1_merged_2027-01-01" ;
 BA_ "BusType" "KCAN" ;
 BA_ "ProtocolType" "CAN" ;

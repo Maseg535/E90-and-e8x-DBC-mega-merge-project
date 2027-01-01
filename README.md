@@ -17,8 +17,11 @@ captured signal definitions from real vehicle and HIL (Hardware-in-the-Loop) ben
 
 ## Update of 2027-01-01
 
-- **Ten diagnostic and services messages added** that were in our logs but not in the file: `0x5F3`, `0x601`, `0x662`, `0x663`, `0x667`, `0x673`, `0x678`, `0x692`, `0x6A0`, `0x6F0`. Now 410 messages, 801 signals.
+- **Ten diagnostic and services messages added** that were in our logs but not in the file: `0x5F3`, `0x601`, `0x662`, `0x663`, `0x667`, `0x673`, `0x678`, `0x692`, `0x6A0`, `0x6F0`. Now 410 messages, 831 signals.
 - **Layout corrected in ten diagnostic messages**, so check your code if you use them: `0x612`, `0x63C`, `0x640`, `0x656`, `0x658`, `0x660`, `0x668`, `0x672`, `0x68C`, `0x6F1`. Byte 0 is an address (new signal `TesterAddress` or `TargetAddress`), and all other fields sit one byte later than before.
+- **15 messages got their first fields**, worked out from six logs:
+  - confirmed: `0x34C` heading and speed of the navigation, `0x34E` clock of the CIC, `0x335` fuel pump, counters in `0x0C0`, `0x0D7`, `0x1FB`, `0x2F1` (with checksum), segment index in `0x3CC`, `0x3F7`
+  - probable: `0x1B6`, `0x27A`, `0x2D1`, `0x2D2`, `0x2D3`, `0x3BD` and four fields of `0x335`. Their comments start with `PROBABLE`: this is statistics, not a check on the car
 - **Renamed**: `0x656` is the roof unit FZD, not JBBF. `0x663` and `0x6A0` are the CIC, `0x692` is VIRTSG92.
 - **Lengths**: `0x0FB` is 3 bytes, `0x1E3` and `0x339` are 2 bytes (were 8).
 - **Diagnostic comments**: separate request IDs such as `0x6F9` removed. Every request goes to `0x6F1` with the unit address in byte 0, the answer comes on `0x600` + address. `0x63C`, `0x658`, `0x668` and `0x68C` are marked as unconfirmed.
