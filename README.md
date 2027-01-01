@@ -15,6 +15,17 @@ captured signal definitions from real vehicle and HIL (Hardware-in-the-Loop) ben
 
 ---
 
+## Update of 2027-01-02
+
+Checked against 55 more logs. Now 410 messages, 835 signals.
+
+- **Window switches `0x0FA`, `0x0FB` were wrong**, so check your code if you use them: each window has a number of 3 bits, 1 open while held, 2 open automatically, 3 close while held, 4 close automatically. The old single-bit signals (`FrontDrvClose` and others) had opening and closing mixed up. They are replaced by `FrontDrvWindow`, `FrontPasWindow`, `RearDrvWindow`, `RearPasWindow`. The bytes to send have not changed.
+- **Window state `0x3B6` to `0x3B9`**: the middle value means partly open, not moving. The rear windows use F0, F1, F2 instead of FC, FD, FE.
+- **Scale**: `PowerFollowUpTime` in `0x3BE` is now in seconds, 10 s per step.
+- **`0x2C0`** is the brightness of the displays, not the rear window heater.
+- `0x286` goes to 0 in reverse gear. The voice button in `0x1D6` is checked on the car.
+- Probable: daytime running lights in `0x21A`, home lighting time in `0x3DD`, which button is which in `0x1E3`.
+
 ## Update of 2027-01-01
 
 - **Ten diagnostic and services messages added** that were in our logs but not in the file: `0x5F3`, `0x601`, `0x662`, `0x663`, `0x667`, `0x673`, `0x678`, `0x692`, `0x6A0`, `0x6F0`. Now 410 messages, 845 signals.
@@ -51,7 +62,7 @@ captured signal definitions from real vehicle and HIL (Hardware-in-the-Loop) ben
 Signal definitions and message comments added beyond the source material:
 
 - **Central locking (0x2A0)** — `LockCmd_B0/B1/B2`: lock, unlock, trunk open command bytes (empirical)
-- **Windows (0x3B6–0x3B9)** — `WindowMovement`: per-door open/moving/closed state
+- **Windows (0x3B6–0x3B9)** — `WindowMovement`: per-door open/partly open/closed state
 - **Doors and locks (0x2FC)** — lock state, door/boot/bonnet open bits
 - **Wiper switch (0x2A6)** — `WiperSpeedMode`, `WiperAutoActive` from SZL stalk
 - **Wiper status (0x252)** — `WiperStatus`: parked / going up
