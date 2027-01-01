@@ -671,8 +671,10 @@ BO_ 620 Operation_blinds_FA: 8 KGM
 BO_ 621 Operation_blinds_MK: 8 IHKA
 
 BO_ 622 Control_FH_SHD_central_comfort: 8 CAS
- SG_ WindowCmdFront : 0|8@1+ (1,0) [0|255] "" FRMFA,Gate1
- SG_ WindowCmdRear : 8|8@1+ (1,0) [0|255] "" FRMFA,Gate1
+ SG_ FrontDrvWindow : 0|3@1+ (1,0) [0|7] "" FRMFA,Gate1
+ SG_ FrontPasWindow : 3|3@1+ (1,0) [0|7] "" FRMFA,Gate1
+ SG_ RearDrvWindow : 8|3@1+ (1,0) [0|7] "" FRMFA,Gate1
+ SG_ RearPasWindow : 11|3@1+ (1,0) [0|7] "" FRMFA,Gate1
 
 BO_ 627 CIC_Status_for_Idrive: 8 CCC
 
@@ -1264,7 +1266,8 @@ BO_ 949 Status_water_valve: 8 Gate1
 BO_ 950 Position_window_lifter_FAT: 3 FRMFA
  SG_ WindowPosition : 0|8@1+ (1,0) [0|87] "" Kombi
  SG_ WindowMovement : 8|8@1+ (1,0) [0|255] "" Kombi
- SG_ WindowMotionFlags : 16|8@1+ (1,0) [0|255] "" Kombi
+ SG_ WindowStatus : 16|3@1+ (1,0) [0|7] "" Kombi
+ SG_ WindowDirection : 19|2@1+ (1,0) [0|3] "" Kombi
 
 BO_ 951 Position_window_lifter_FATH: 3 Gate1
  SG_ WindowPosition : 0|8@1+ (1,0) [0|87] "" Kombi
@@ -1274,7 +1277,8 @@ BO_ 951 Position_window_lifter_FATH: 3 Gate1
 BO_ 952 Position_window_regulator_BFT: 3 FRMFA
  SG_ WindowPosition : 0|8@1+ (1,0) [0|87] "" Gate1
  SG_ WindowMovement : 8|8@1+ (1,0) [0|255] "" Gate1
- SG_ WindowMotionFlags : 16|8@1+ (1,0) [0|255] "" Gate1
+ SG_ WindowStatus : 16|3@1+ (1,0) [0|7] "" Gate1
+ SG_ WindowDirection : 19|2@1+ (1,0) [0|3] "" Gate1
 
 BO_ 953 Position_window_regulator_BFTH: 3 Gate1
  SG_ WindowPosition : 0|8@1+ (1,0) [0|87] "" Gate1
@@ -1852,10 +1856,10 @@ CM_ BO_ 612 "0x264 (ZBE — iDrive Controller): iDrive knob rotary encoder per-d
 CM_ BO_ 615 "0x267 (ZBE — iDrive Controller): iDrive button/joystick event frame. B0=0xE1, B1=0xFD constants. B2=ByteCounter: shared sequence counter (same as 0x264 B2). B3=action byte: high nibble=joystick direction (0=none,1=up,2=right,4=down,8=left), low nibble=press state (0x1=pressed/short,0x2=long-press,0x0=released). B4=area context: 0xC0=panel hard buttons, 0xDE=knob center press, 0xDD=joystick. B5=button ID: for B4=0xC0 panel buttons bitmask: 0x01=Menu/Mode, 0x02=Back, 0x04=Option, 0x08=Radio, 0x10=CD/Media, 0x20=NAV, 0x40=Tel; for B4=0xDE knob-center: B5=0x01; for B4=0xDD joystick: B5=0x00 (direction in B3 high nibble). Protocol: press sends B3=0x01 frame then after hold B3=0x00 release frame; B2 increments between press and release. Long-press of knob-center (B4=DE, B5=0x01, B3=0x02): native BMW CIC behaviour. Long-press of Menu/Mode (B4=C0, B5=0x01, B3=0x02, 3s hold): NOT native BMW behaviour — this is a custom firmware trick in idCanSend.txt (TBit=15) used to switch video output to aftermarket MMI instead of CIC; observed in HIL-3 at t=2889271ms. HIL-3 2026-03-24 confirmed: Back(C0/02), NAV(C0/20), JoyPress/enter(DE/01), Menu/Mode(C0/01), Menu long-press (C0/01 B3=0x02 = MMI video switch, non-BMW). Source: idCanSend.txt firmware (idrive_backup, deep-tested); loopybunny.co.uk/CarPC (structure); HIL-3 2026-03-24 (bitmask values) Fields named after functions of the CIC (e.g. ccsPushButton): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 246 "0x0F6: Exterior mirror control / mirror position status. Sender: KGM (Body Gateway Module, node 0x00). 2-byte, static 0xF3 0xF3 in t1.log (idle/no-command state). Follows the body-module door-status +4 sequence: 0x0E2 BFT (passenger front door), 0x0E6 BFH (passenger rear door), 0x0EA FAT (driver front door), 0x0EE FAH (driver rear door), 0x0F2 HK (boot/tailgate), 0x0F6 mirrors. Source: MorGuux BMW E90 K-CAN gist. ** IMPORTANT: Mirror motor control on E90 goes via LIN bus (FRM Footwell Module -> LIN -> mirror motor actuators). The joystick input on K-CAN may trigger an FRM frame, but the actual mirror movement commands are LIN-bus-only and will NOT appear in a K-CAN capture. 0x0F6 = 0 frames confirmed in 10-min real drive log (10minutes_run.log) even though mirror adjustments were physically performed. K-CAN only sees 0xF3 0xF3 (idle/no-command state) periodically. To capture mirror commands: tap LIN bus at FRM connector, or read mirror position via UDS (0x7C3 FRM diagnostic frames observed at ts=76575-78642ms before vehicle movement may be position readout). **";
 CM_ BO_ 494 "0x1EE (FRM — Footwell Module): Indicator / turn signal stalk position. Byte 0: 0=off, 1=up1st, 2=up2nd, 4=down1st, 8=down2nd, 16=full beam, 32=flash. Byte 1=0xFF. Source: loopybunny.co.uk/CarPC";
-CM_ BO_ 950 "0x3B6 (FRM): position of the driver front window. WindowPosition: 0 closed, about 83 to 88 fully open. WindowMovement is a state, not a movement: FC closed, FD partly open, FE fully open. WindowMotionFlags not decoded.";
-CM_ BO_ 951 "0x3B7 (Gate1): position of the driver rear window. WindowPosition: 0 closed, about 83 to 88 fully open. WindowMovement is a state, not a movement: F0 closed, F1 partly open, F2 fully open; F4 (closed) and F5 (partly open) seen in a few frames, the extra bit is not known. WindowMotionFlags not decoded.";
-CM_ BO_ 952 "0x3B8 (FRM): position of the passenger front window. WindowPosition: 0 closed, about 83 to 88 fully open. WindowMovement is a state, not a movement: FC closed, FD partly open, FE fully open. WindowMotionFlags not decoded.";
-CM_ BO_ 953 "0x3B9 (Gate1): position of the passenger rear window. WindowPosition: 0 closed, about 83 to 88 fully open. WindowMovement is a state, not a movement: F0 closed, F1 partly open, F2 fully open; F4 (closed) and F5 (partly open) seen in a few frames, the extra bit is not known. WindowMotionFlags not decoded.";
+CM_ BO_ 950 "0x3B6 (FRM): position of the driver front window, sent on change. WindowPosition: 0 closed, about 83 to 88 fully open, FF unknown by the code of FRM3. WindowMovement is a state, not a movement: FC closed, FD partly open, FE fully open. The top three bits of byte 2 are always 1.";
+CM_ BO_ 951 "0x3B7 (Gate1): position of the driver rear window. WindowPosition: 0 closed, about 83 to 88 fully open. WindowMovement is a state, not a movement: F0 closed, F1 partly open, F2 fully open; F4 (closed) and F5 (partly open) seen in a few frames, the extra bit is not known. WindowMotionFlags is always F8, no direction here. The position can jump at the end of closing: 33 with F0 was seen before 00 with F0.";
+CM_ BO_ 952 "0x3B8 (FRM): position of the passenger front window, sent on change. WindowPosition: 0 closed, about 83 to 88 fully open, FF unknown by the code of FRM3. WindowMovement is a state, not a movement: FC closed, FD partly open, FE fully open. The top three bits of byte 2 are always 1.";
+CM_ BO_ 953 "0x3B9 (Gate1): position of the passenger rear window. WindowPosition: 0 closed, about 83 to 88 fully open. WindowMovement is a state, not a movement: F0 closed, F1 partly open, F2 fully open; F4 (closed) and F5 (partly open) seen in a few frames, the extra bit is not known. WindowMotionFlags is always F8, no direction here. The position can jump at the end of closing: 33 with F0 was seen before 00 with F0.";
 CM_ BO_ 570 "0x23A (CAS or CIC gateway): Keyfob/CIC interaction state. B3=0x60 constant. B1 state: 0x30=idle/home, 0x33=active menu/CIC interaction ongoing. B2 countdown: 0x04→0x01→0x00 during startup init; 0x00 during normal operation. HIL-3 2026-03-24: B1 transitions 0x30→0x33 within 5ms of MENU hard button release (t=2365334ms), confirming B1=0x33 marks CIC menu mode active. Also B2 runs 0x04→0x00 countdown at both session start AND session end (shutdown). Loopybunny source labels B2 as keyfob button command (0x04=lock, 0x01=unlock) — this appears incorrect for CIC-equipped E90 LCI; in our data B2 is an init/deinit counter, not a keyfob command. Source: loopybunny.co.uk/CarPC (partial); HIL-3 2026-03-24 (override) Fields named after functions of the CIC (e.g. IgnitionKey): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 594 "0x252 (Gate1): Wiper status. Byte 0: 0xCE=down/parked, 0xCD=going up. Source: loopybunny.co.uk/CarPC";
 CM_ BO_ 714 "0x2CA (Kombi): Outside ambient temperature. Byte 0: (value-80)/2 = degC; byte 1=0xFF. Source: loopybunny.co.uk/CarPC";
@@ -1948,7 +1952,7 @@ CM_ SG_ 517 AudibleRequest "Requested sound: 1, then 0. Not a counter";
 CM_ BO_ 517 "0x205 (Kombi): request for a gong, DLC 2, event. F1 FF, then F0 FF twice. Seen together with 0x338 and 0x172.";
 CM_ BO_ 586 "0x24A (PDC): state of the park distance control, DLC 2. Examples from E9X-M-CAN-Integration-Module: 05 FF active, 06 FF inactive. Not seen in our car, which has no PDC.";
 CM_ SG_ 464 IJV_FU "Injected fuel, running sum that wraps at 65535. One count is close to one microlitre (idle about 1 l/h), not calibrated.";
-CM_ BO_ 622 "0x26E: window command. DLC 8, 2 s at rest. Byte 0 front, byte 1 rear windows. One frame gives one short movement; checked by sending on an E90 LCI 2026-10-20: 01 00 3F 01 FF FF FF FF opens front left, 03 00 3F 02 FF FF FF FF closes it. At rest 00 or 40 in bytes 0 and 1, 3F or 7F in byte 2, not decoded. Sender not confirmed.";
+CM_ BO_ 622 "0x26E: window commands, each window has a number of 3 bits. DLC 8, 2 s at rest. Coding of the front windows taken from the code of the footwell module FRM3, rear windows checked by sending on an E90 LCI. 3 closes until a frame with 0 comes; the car sends 0 every 2 s, so one frame moves the window for up to 2 s and has to be repeated. 4 runs to the end in FRM3 and does not stop at 0. All four: 1B 1B 3F 01 FF FF FF FF closes; the remote key sends 09 09 3F 01 to open and 1B 1B 3F 02 or 52 to close. To stop send the command 0. Bit 6 of bytes 0 and 1 (then 7F in byte 2) probably releases the window switches, it is not a pure ignition flag. Byte 3 not decoded. Sender not confirmed.";
 CM_ BO_ 436 "0x1B4 (Kombi): state of the instrument cluster, 100 ms. Speed as shown on the speedometer, 5 to 7 percent above the DSC speed in 0x1A0.";
 CM_ SG_ 436 SpeedDisplayed "0xFFF: not available";
 CM_ BO_ 470 "0x1D6 (SZL): Steering wheel buttons, DLC 2, 100 ms while pressed, 1 s at rest (C0 0C). The CIC reads pairs of bits: 0 telephone, 2 volume, 4 tracks, 8 voice, 12 special key 1, 14 special key 2.";
@@ -2087,6 +2091,10 @@ CM_ BO_ 646 "0x286 (FZD): light seen by the interior mirror. Byte 1 always 0xFF.
 CM_ SG_ 538 LightsByte1 "PROBABLE, from statistics of logs, not verified: bit 5 (0x20) is the daytime running lights: set with the engine on when the light sensor asks for no lights and the sidelights are off";
 CM_ SG_ 989 ConfigLM_4 "PROBABLE, from statistics of logs, not verified: time of the home lighting in seconds, 40, 50 and 60 seen";
 CM_ SG_ 470 VoiceControl "C0 0D. Checked on the car 2026-12-29: voice button pressed four times";
+CM_ SG_ 950 WindowStatus "From the code of the footwell module FRM3, only 0 was seen on the car. 3 and 4 are certain in the code, 1 (maybe protection against trapping), 2 and 5 are probable";
+CM_ SG_ 950 WindowDirection "Direction of the movement. Checked in logs: position never moved the other way";
+CM_ SG_ 952 WindowStatus "From the code of the footwell module FRM3, only 0 was seen on the car. 3 and 4 are certain in the code, 1 (maybe protection against trapping), 2 and 5 are probable";
+CM_ SG_ 952 WindowDirection "Direction of the movement. Checked in logs: position never moved the other way";
 
 VAL_ 168 ST_TORQ_AVL 0 "intervention request executed" 1 "intervention ignition request not executed" 2 "intervention injection request not executed" 3 "intervention ignition and injection request not executed" 15 "signal invalid";
 VAL_ 168 ST_RCPT_ENG_ACC 0 "status okay" 1 "plausibility/activity error" 2 "timeout error";
@@ -2189,8 +2197,6 @@ VAL_ 764 RearPassengerDoorOpen 0 "closed" 1 "open" ;
 VAL_ 824 CCMessageID 120 "LowBeam_120" 121 "LowBeam_121" 203 "WasherFluidLow" 65535 "None" ;
 VAL_ 370 CCMessageID 120 "LowBeam_120" 121 "LowBeam_121" 203 "WasherFluidLow" 65535 "None" ;
 VAL_ 514 CabinBrightness 0 "Level_0_min" 36 "Level_1" 72 "Level_2" 108 "Level_3" 145 "Level_4" 181 "Level_5" 217 "Level_6" 253 "Level_7_max" ;
-VAL_ 622 WindowCmdFront 0 "Idle" 1 "Left_open" 3 "Left_close" 8 "Right_open" 9 "Both_open" 24 "Right_close" 27 "Both_close" ;
-VAL_ 622 WindowCmdRear 0 "Idle" 1 "Left_open" 3 "Left_close" 8 "Right_open" 9 "Both_open" 24 "Right_close" 27 "Both_close" ;
 VAL_ 1152 NM_State 1 "Alive" 2 "Ring" 17 "State_11" 18 "State_12" 50 "BeforeSleep" 66 "Active" 82 "ReadyToSleep" ;
 VAL_ 1153 NM_State 1 "Alive" 2 "Ring" 17 "State_11" 18 "State_12" 50 "BeforeSleep" 66 "Active" 82 "ReadyToSleep" ;
 VAL_ 1170 NM_State 1 "Alive" 2 "Ring" 17 "State_11" 18 "State_12" 50 "BeforeSleep" 66 "Active" 82 "ReadyToSleep" ;
@@ -2213,6 +2219,14 @@ VAL_ 250 FrontPasWindow 0 "none" 1 "open_hold" 2 "open_auto" 3 "close_hold" 4 "c
 VAL_ 250 RearDrvWindow 0 "none" 1 "open_hold" 2 "open_auto" 3 "close_hold" 4 "close_auto";
 VAL_ 250 RearPasWindow 0 "none" 1 "open_hold" 2 "open_auto" 3 "close_hold" 4 "close_auto";
 VAL_ 251 FrontPasWindow 0 "none" 1 "open_hold" 2 "open_auto" 3 "close_hold" 4 "close_auto";
+VAL_ 622 FrontDrvWindow 0 "none" 1 "open_hold" 2 "open_auto" 3 "close_hold" 4 "close_auto";
+VAL_ 622 FrontPasWindow 0 "none" 1 "open_hold" 2 "open_auto" 3 "close_hold" 4 "close_auto";
+VAL_ 622 RearDrvWindow 0 "none" 1 "open_hold" 2 "open_auto" 3 "close_hold" 4 "close_auto";
+VAL_ 622 RearPasWindow 0 "none" 1 "open_hold" 2 "open_auto" 3 "close_hold" 4 "close_auto";
+VAL_ 950 WindowStatus 0 "normal" 1 "core_event" 2 "fault" 3 "thermal_protection" 4 "not_normalised" 5 "auto_run_disabled";
+VAL_ 950 WindowDirection 0 "stopped" 1 "opening" 2 "closing";
+VAL_ 952 WindowStatus 0 "normal" 1 "core_event" 2 "fault" 3 "thermal_protection" 4 "not_normalised" 5 "auto_run_disabled";
+VAL_ 952 WindowDirection 0 "stopped" 1 "opening" 2 "closing";
 
 BA_DEF_  "DatabaseVersion" STRING ;
 BA_DEF_  "BusType" STRING ;

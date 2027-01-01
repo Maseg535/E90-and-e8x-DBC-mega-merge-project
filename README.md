@@ -17,10 +17,12 @@ captured signal definitions from real vehicle and HIL (Hardware-in-the-Loop) ben
 
 ## Update of 2027-01-02
 
-Checked against 55 more logs. Now 410 messages, 835 signals.
+Checked against 55 more logs. Now 410 messages, 839 signals.
 
 - **Window switches `0x0FA`, `0x0FB` were wrong**, so check your code if you use them: each window has a number of 3 bits, 1 open while held, 2 open automatically, 3 close while held, 4 close automatically. The old single-bit signals (`FrontDrvClose` and others) had opening and closing mixed up. They are replaced by `FrontDrvWindow`, `FrontPasWindow`, `RearDrvWindow`, `RearPasWindow`. The bytes to send have not changed.
 - **Window state `0x3B6` to `0x3B9`**: the middle value means partly open, not moving. The rear windows use F0, F1, F2 instead of FC, FD, FE.
+- **Window commands `0x26E`** now have one signal per window with the same numbers and names as `0x0FA`. They replace `WindowCmdFront` and `WindowCmdRear`.
+- **Front windows `0x3B6`, `0x3B8`**: `WindowMotionFlags` is split into `WindowDirection` (stopped, opening, closing) and `WindowStatus` (thermal protection, not normalised and others, from the code of the footwell module).
 - **Scale**: `PowerFollowUpTime` in `0x3BE` is now in seconds, 10 s per step.
 - **`0x2C0`** is the brightness of the displays, not the rear window heater.
 - `0x286` goes to 0 in reverse gear. The voice button in `0x1D6` is checked on the car.
