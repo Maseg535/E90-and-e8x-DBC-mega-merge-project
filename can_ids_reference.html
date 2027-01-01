@@ -140,9 +140,9 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <p class="to-projects"><a href="#projects">Our other public projects &darr;</a></p>
 <div class="meta">
 <span>Source: bmw_e9x_e8x1_merged.dbc</span>
-<span>Generated: 2027-01-01 20:51:06</span>
+<span>Generated: 2027-01-01 21:18:39</span>
 <span>Messages: 410</span>
-<span>Signals: 845</span>
+<span>Signals: 835</span>
 </div>
 <div class="search-wrap">
 <input type="text" id="search" placeholder="Filter by hex ID (e.g. 0x1D2), name, or transmitter&hellip;" autocomplete="off">
@@ -3578,206 +3578,106 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 </div>
 <div class="badge-row">
 <span class='badge'>DLC 3</span>
-<span class='badge'>12 signals</span>
+<span class='badge'>4 signals</span>
 </div>
 </div>
-<div class='comment'>0x0FA (FRMFA — Footwell Module): All 4 window command frame. 3 bytes: B0=front commands, B1=rear commands, B2=0xFF constant. Idle: 80 00 FF. B0/B1 bit map (base 0x80): bit0=DrvClose(hold), bit1=DrvAutoClose(one-touch), bit2=DrvOpen(hold), bit3=PasClose(hold), bit4=PasAutoClose(one-touch), bit5=PasOpen(hold). Confirmed from Windows_cycle.log + injection tests 2026-04-06: front-both-autoclose=A4 00 FF, rear-both-autoclose=80 24 FF. INJECTION NOTE: sending B0+B1 combined (A4 24 FF) closes only rear — likely B0 rejected by FRM when B1 non-zero (FRM owns B0, JBE owns B1). Workaround: inject A4 00 FF then 80 24 FF sequentially (~500ms each). PARTIAL CONFIRM 2026-04-07: front driver autoclose (bit1 in B0) does NOT work via injection — front passenger and both rears confirmed. Front driver close mechanism unclear.</div>
+<div class='comment'>0x0FA (FRMFA): window switches in the driver door. DLC 3, byte 0 front, byte 1 rear, byte 2 always 0xFF; at rest C0 00 FF or C0 C0 FF. Each window has a number of 3 bits: 1 open while held, 2 open automatically, 3 close while held, 4 close automatically. Checked against the window position (0x3B6 to 0x3B9) in logs of an E90 LCI: no movement the other way on any window. Sending, 2026-04-06: A4 00 FF closes both front windows, 80 24 FF both rear ones; A4 24 FF closes only the rear ones, so send the two frames about 500 ms apart.</div>
 <div class="hexrow"><span class='hb hb-known'>C0</span><span class='hb hb-known'>00</span><span class='hb hb-unknown'>FF</span></div>
 <div class='bytemap-label'>Byte layout</div>
-<div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>FrontDrvClose, FrontDrvAutoClose, FrontDrvOpen, FrontPasClose, FrontPasAutoClose, FrontPasOpen</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>RearDrvClose, RearDrvAutoClose, RearDrvOpen, RearPasClose, RearPasAutoClose, RearPasOpen</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B2</div><div class='byte-sigs'>&mdash;</div></div></div>
+<div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>FrontDrvWindow, FrontPasWindow</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>RearDrvWindow, RearPasWindow</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B2</div><div class='byte-sigs'>&mdash;</div></div></div>
 <table>
 <thead><tr><th>Signal</th><th>Position</th><th>Format</th><th>Scale / Formula</th><th>Range</th><th>Receivers</th></tr></thead>
 <tbody>
 <tr>
 <td data-label="Signal">
-<strong>FrontDrvClose</strong>
+<strong>FrontDrvWindow</strong>
+<ul class="enum-list">
+<li><span class='enum-hex'>0x00</span> <span class='enum-dec'>(0)</span> = none</li>
+<li><span class='enum-hex'>0x01</span> <span class='enum-dec'>(1)</span> = open_hold</li>
+<li><span class='enum-hex'>0x02</span> <span class='enum-dec'>(2)</span> = open_auto</li>
+<li><span class='enum-hex'>0x03</span> <span class='enum-dec'>(3)</span> = close_hold</li>
+<li><span class='enum-hex'>0x04</span> <span class='enum-dec'>(4)</span> = close_auto</li>
+</ul>
 </td>
 <td data-label="Position">
-<div class='human-pos'>B0 bit0</div>
-<div class='dbc-pos'>DBC: 0|1</div>
+<div class='human-pos'>B0[2:0]</div>
+<div class='dbc-pos'>DBC: 0|3</div>
 </td>
 <td data-label="Format">Intel (little-endian)<br>Unsigned</td>
 <td data-label="Scale">
 <div class='formula'>raw value</div>
 <div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
 </td>
-<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Range"><code>[0 .. 7]</code></td>
 <td data-label="Rx">Gate1</td>
 </tr>
 <tr>
 <td data-label="Signal">
-<strong>FrontDrvAutoClose</strong>
+<strong>FrontPasWindow</strong>
+<ul class="enum-list">
+<li><span class='enum-hex'>0x00</span> <span class='enum-dec'>(0)</span> = none</li>
+<li><span class='enum-hex'>0x01</span> <span class='enum-dec'>(1)</span> = open_hold</li>
+<li><span class='enum-hex'>0x02</span> <span class='enum-dec'>(2)</span> = open_auto</li>
+<li><span class='enum-hex'>0x03</span> <span class='enum-dec'>(3)</span> = close_hold</li>
+<li><span class='enum-hex'>0x04</span> <span class='enum-dec'>(4)</span> = close_auto</li>
+</ul>
 </td>
 <td data-label="Position">
-<div class='human-pos'>B0 bit1</div>
-<div class='dbc-pos'>DBC: 1|1</div>
+<div class='human-pos'>B0[5:3]</div>
+<div class='dbc-pos'>DBC: 3|3</div>
 </td>
 <td data-label="Format">Intel (little-endian)<br>Unsigned</td>
 <td data-label="Scale">
 <div class='formula'>raw value</div>
 <div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
 </td>
-<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Range"><code>[0 .. 7]</code></td>
 <td data-label="Rx">Gate1</td>
 </tr>
 <tr>
 <td data-label="Signal">
-<strong>FrontDrvOpen</strong>
+<strong>RearDrvWindow</strong>
+<ul class="enum-list">
+<li><span class='enum-hex'>0x00</span> <span class='enum-dec'>(0)</span> = none</li>
+<li><span class='enum-hex'>0x01</span> <span class='enum-dec'>(1)</span> = open_hold</li>
+<li><span class='enum-hex'>0x02</span> <span class='enum-dec'>(2)</span> = open_auto</li>
+<li><span class='enum-hex'>0x03</span> <span class='enum-dec'>(3)</span> = close_hold</li>
+<li><span class='enum-hex'>0x04</span> <span class='enum-dec'>(4)</span> = close_auto</li>
+</ul>
 </td>
 <td data-label="Position">
-<div class='human-pos'>B0 bit2</div>
-<div class='dbc-pos'>DBC: 2|1</div>
+<div class='human-pos'>B1[2:0]</div>
+<div class='dbc-pos'>DBC: 8|3</div>
 </td>
 <td data-label="Format">Intel (little-endian)<br>Unsigned</td>
 <td data-label="Scale">
 <div class='formula'>raw value</div>
 <div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
 </td>
-<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Range"><code>[0 .. 7]</code></td>
 <td data-label="Rx">Gate1</td>
 </tr>
 <tr>
 <td data-label="Signal">
-<strong>FrontPasClose</strong>
+<strong>RearPasWindow</strong>
+<ul class="enum-list">
+<li><span class='enum-hex'>0x00</span> <span class='enum-dec'>(0)</span> = none</li>
+<li><span class='enum-hex'>0x01</span> <span class='enum-dec'>(1)</span> = open_hold</li>
+<li><span class='enum-hex'>0x02</span> <span class='enum-dec'>(2)</span> = open_auto</li>
+<li><span class='enum-hex'>0x03</span> <span class='enum-dec'>(3)</span> = close_hold</li>
+<li><span class='enum-hex'>0x04</span> <span class='enum-dec'>(4)</span> = close_auto</li>
+</ul>
 </td>
 <td data-label="Position">
-<div class='human-pos'>B0 bit3</div>
-<div class='dbc-pos'>DBC: 3|1</div>
+<div class='human-pos'>B1[5:3]</div>
+<div class='dbc-pos'>DBC: 11|3</div>
 </td>
 <td data-label="Format">Intel (little-endian)<br>Unsigned</td>
 <td data-label="Scale">
 <div class='formula'>raw value</div>
 <div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
 </td>
-<td data-label="Range"><code>[0 .. 1]</code></td>
-<td data-label="Rx">Gate1</td>
-</tr>
-<tr>
-<td data-label="Signal">
-<strong>FrontPasAutoClose</strong>
-</td>
-<td data-label="Position">
-<div class='human-pos'>B0 bit4</div>
-<div class='dbc-pos'>DBC: 4|1</div>
-</td>
-<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
-<td data-label="Scale">
-<div class='formula'>raw value</div>
-<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
-</td>
-<td data-label="Range"><code>[0 .. 1]</code></td>
-<td data-label="Rx">Gate1</td>
-</tr>
-<tr>
-<td data-label="Signal">
-<strong>FrontPasOpen</strong>
-</td>
-<td data-label="Position">
-<div class='human-pos'>B0 bit5</div>
-<div class='dbc-pos'>DBC: 5|1</div>
-</td>
-<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
-<td data-label="Scale">
-<div class='formula'>raw value</div>
-<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
-</td>
-<td data-label="Range"><code>[0 .. 1]</code></td>
-<td data-label="Rx">Gate1</td>
-</tr>
-<tr>
-<td data-label="Signal">
-<strong>RearDrvClose</strong>
-</td>
-<td data-label="Position">
-<div class='human-pos'>B1 bit0</div>
-<div class='dbc-pos'>DBC: 8|1</div>
-</td>
-<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
-<td data-label="Scale">
-<div class='formula'>raw value</div>
-<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
-</td>
-<td data-label="Range"><code>[0 .. 1]</code></td>
-<td data-label="Rx">Gate1</td>
-</tr>
-<tr>
-<td data-label="Signal">
-<strong>RearDrvAutoClose</strong>
-</td>
-<td data-label="Position">
-<div class='human-pos'>B1 bit1</div>
-<div class='dbc-pos'>DBC: 9|1</div>
-</td>
-<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
-<td data-label="Scale">
-<div class='formula'>raw value</div>
-<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
-</td>
-<td data-label="Range"><code>[0 .. 1]</code></td>
-<td data-label="Rx">Gate1</td>
-</tr>
-<tr>
-<td data-label="Signal">
-<strong>RearDrvOpen</strong>
-</td>
-<td data-label="Position">
-<div class='human-pos'>B1 bit2</div>
-<div class='dbc-pos'>DBC: 10|1</div>
-</td>
-<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
-<td data-label="Scale">
-<div class='formula'>raw value</div>
-<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
-</td>
-<td data-label="Range"><code>[0 .. 1]</code></td>
-<td data-label="Rx">Gate1</td>
-</tr>
-<tr>
-<td data-label="Signal">
-<strong>RearPasClose</strong>
-</td>
-<td data-label="Position">
-<div class='human-pos'>B1 bit3</div>
-<div class='dbc-pos'>DBC: 11|1</div>
-</td>
-<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
-<td data-label="Scale">
-<div class='formula'>raw value</div>
-<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
-</td>
-<td data-label="Range"><code>[0 .. 1]</code></td>
-<td data-label="Rx">Gate1</td>
-</tr>
-<tr>
-<td data-label="Signal">
-<strong>RearPasAutoClose</strong>
-</td>
-<td data-label="Position">
-<div class='human-pos'>B1 bit4</div>
-<div class='dbc-pos'>DBC: 12|1</div>
-</td>
-<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
-<td data-label="Scale">
-<div class='formula'>raw value</div>
-<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
-</td>
-<td data-label="Range"><code>[0 .. 1]</code></td>
-<td data-label="Rx">Gate1</td>
-</tr>
-<tr>
-<td data-label="Signal">
-<strong>RearPasOpen</strong>
-</td>
-<td data-label="Position">
-<div class='human-pos'>B1 bit5</div>
-<div class='dbc-pos'>DBC: 13|1</div>
-</td>
-<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
-<td data-label="Scale">
-<div class='formula'>raw value</div>
-<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
-</td>
-<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Range"><code>[0 .. 7]</code></td>
 <td data-label="Rx">Gate1</td>
 </tr>
 </tbody>
@@ -3791,65 +3691,37 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 </div>
 <div class="badge-row">
 <span class='badge'>DLC 3</span>
-<span class='badge'>3 signals</span>
+<span class='badge'>1 signals</span>
 </div>
 </div>
-<div class='comment'>0x0FB: window switch of the front passenger door. DLC 3, bytes 1 and 2 always 0xFF, at rest C7 FF FF.</div>
+<div class='comment'>0x0FB: window switch of the front passenger door. DLC 3, bytes 1 and 2 always 0xFF, at rest C7 FF FF. Same numbers as in 0x0FA: 1, 2 and 4 were seen and agree with the movement of the window.</div>
 <div class="hexrow"><span class='hb hb-known'>E7</span><span class='hb hb-unknown'>FF</span><span class='hb hb-unknown'>FF</span></div>
 <div class='bytemap-label'>Byte layout</div>
-<div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>FrontPasClose, FrontPasAutoClose, FrontPasOpen</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B1</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B2</div><div class='byte-sigs'>&mdash;</div></div></div>
+<div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>FrontPasWindow</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B1</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B2</div><div class='byte-sigs'>&mdash;</div></div></div>
 <table>
 <thead><tr><th>Signal</th><th>Position</th><th>Format</th><th>Scale / Formula</th><th>Range</th><th>Receivers</th></tr></thead>
 <tbody>
 <tr>
 <td data-label="Signal">
-<strong>FrontPasClose</strong>
-<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: switch in the passenger door, close. Same bit as in 0x0FA</div>
+<strong>FrontPasWindow</strong>
+<ul class="enum-list">
+<li><span class='enum-hex'>0x00</span> <span class='enum-dec'>(0)</span> = none</li>
+<li><span class='enum-hex'>0x01</span> <span class='enum-dec'>(1)</span> = open_hold</li>
+<li><span class='enum-hex'>0x02</span> <span class='enum-dec'>(2)</span> = open_auto</li>
+<li><span class='enum-hex'>0x03</span> <span class='enum-dec'>(3)</span> = close_hold</li>
+<li><span class='enum-hex'>0x04</span> <span class='enum-dec'>(4)</span> = close_auto</li>
+</ul>
 </td>
 <td data-label="Position">
-<div class='human-pos'>B0 bit3</div>
-<div class='dbc-pos'>DBC: 3|1</div>
+<div class='human-pos'>B0[5:3]</div>
+<div class='dbc-pos'>DBC: 3|3</div>
 </td>
 <td data-label="Format">Intel (little-endian)<br>Unsigned</td>
 <td data-label="Scale">
 <div class='formula'>raw value</div>
 <div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
 </td>
-<td data-label="Range"><code>[0 .. 1]</code></td>
-<td data-label="Rx">Vector__XXX</td>
-</tr>
-<tr>
-<td data-label="Signal">
-<strong>FrontPasAutoClose</strong>
-<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: switch in the passenger door, automatic close. Same bit as in 0x0FA</div>
-</td>
-<td data-label="Position">
-<div class='human-pos'>B0 bit4</div>
-<div class='dbc-pos'>DBC: 4|1</div>
-</td>
-<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
-<td data-label="Scale">
-<div class='formula'>raw value</div>
-<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
-</td>
-<td data-label="Range"><code>[0 .. 1]</code></td>
-<td data-label="Rx">Vector__XXX</td>
-</tr>
-<tr>
-<td data-label="Signal">
-<strong>FrontPasOpen</strong>
-<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: switch in the passenger door, open. Same bit as in 0x0FA</div>
-</td>
-<td data-label="Position">
-<div class='human-pos'>B0 bit5</div>
-<div class='dbc-pos'>DBC: 5|1</div>
-</td>
-<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
-<td data-label="Scale">
-<div class='formula'>raw value</div>
-<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
-</td>
-<td data-label="Range"><code>[0 .. 1]</code></td>
+<td data-label="Range"><code>[0 .. 7]</code></td>
 <td data-label="Rx">Vector__XXX</td>
 </tr>
 </tbody>
@@ -6819,6 +6691,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <tr>
 <td data-label="Signal">
 <strong>VoiceControl</strong>
+<div class='signal-comment'>C0 0D. Checked on the car 2026-12-29: voice button pressed four times</div>
 </td>
 <td data-label="Position">
 <div class='human-pos'>B1+ (1b BE)</div>
@@ -7148,7 +7021,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <tr>
 <td data-label="Signal">
 <strong>InteriorLightButton_1</strong>
-<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: first button, 1 pressed</div>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: switches all interior lights, 0x2F6 goes between 00 and 54</div>
 </td>
 <td data-label="Position">
 <div class='human-pos'>B0 bit0</div>
@@ -7165,7 +7038,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <tr>
 <td data-label="Signal">
 <strong>InteriorLightButton_2</strong>
-<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: second button, 1 pressed. Which one is front or rear is not known</div>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: switches the rear light only, 0x2F6 goes between 00 and 44</div>
 </td>
 <td data-label="Position">
 <div class='human-pos'>B0 bit2</div>
@@ -8103,11 +7976,15 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <tr>
 <td data-label="Signal">
 <strong>LightsByte1</strong>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: bit 5 (0x20) is the daytime running lights: set with the engine on when the light sensor asks for no lights and the sidelights are off</div>
 <ul class="enum-list">
 <li><span class='enum-hex'>0x00</span> <span class='enum-dec'>(0)</span> = all_off</li>
 <li><span class='enum-hex'>0x01</span> <span class='enum-dec'>(1)</span> = reverse_tail</li>
 <li><span class='enum-hex'>0x10</span> <span class='enum-dec'>(16)</span> = interior</li>
 <li><span class='enum-hex'>0x12</span> <span class='enum-dec'>(18)</span> = interior_exterior</li>
+<li><span class='enum-hex'>0x13</span> <span class='enum-dec'>(19)</span> = interior_exterior_reverse</li>
+<li><span class='enum-hex'>0x32</span> <span class='enum-dec'>(50)</span> = daytime_lights</li>
+<li><span class='enum-hex'>0x33</span> <span class='enum-dec'>(51)</span> = daytime_lights_reverse</li>
 </ul>
 </td>
 <td data-label="Position">
@@ -9882,6 +9759,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>1 signals</span>
 </div>
 </div>
+<div class='comment'>0x286 (FZD): light seen by the interior mirror. Byte 1 always 0xFF. Goes to 0 in reverse gear whatever the light is, 6 of 6 cases.</div>
 <div class="hexrow"><span class='hb hb-known'>00</span><span class='hb hb-unknown'>FF</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>AmbientLight</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B1</div><div class='byte-sigs'>&mdash;</div></div></div>
@@ -10838,7 +10716,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>2 signals</span>
 </div>
 </div>
-<div class='comment'>0x2C0 (Kombi): LCD lighting / rear window heater status. B0 lo-nibble: 0x1F=normal, 0x3F=at startup (settling). B1: 0x00=normal, 0x81=rear-window-heater-active [HYPOTHESIS — HIL 2026-03-23: B1 changed 0x00→0x81 at t=327s during rear window heater test, stayed 0x81 until ignition-off — single session, needs confirmation with explicit on/off cycle]. B2=0x01 constant. Source: HIL 2026-03-23 Fields named after functions of the CIC (e.g. LCDLuminance): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.</div>
+<div class='comment'>0x2C0 (Kombi): brightness of the lighting of the displays. Byte 0 follows the eight levels of the cluster in 0x202: 02 09 12 1B 24 2D 36 3F. Byte 1 not decoded: 00, 2A, 81 and EB seen. The earlier guess that it shows the rear window heater came from one session and is removed. Place and width of the fields from the CIC gateway table v41 (CI62F1 A9257183).</div>
 <div class="hexrow"><span class='hb hb-known'>1F</span><span class='hb hb-known'>81</span><span class='hb hb-unknown'>01</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>LCDLuminance_1</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>LCDLuminance_2</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B2</div><div class='byte-sigs'>&mdash;</div></div></div>
@@ -17279,7 +17157,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>3 signals</span>
 </div>
 </div>
-<div class='comment'>0x3B6 (FRM — Footwell Module): FL (driver front) Window position feedback. WindowPosition(B0): 0=closed to 87=fully open. WindowMovement(B1): 0xFC=closed, 0xFD=moving, 0xFE=open. WindowMotionFlags(B2): motion state bits. HIL-validated from Windows_cycle.log</div>
+<div class='comment'>0x3B6 (FRM): position of the driver front window. WindowPosition: 0 closed, about 83 to 88 fully open. WindowMovement is a state, not a movement: FC closed, FD partly open, FE fully open. WindowMotionFlags not decoded.</div>
 <div class="hexrow"><span class='hb hb-known'>00</span><span class='hb hb-known'>FD</span><span class='hb hb-known'>E0</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>WindowPosition</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>WindowMovement</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>WindowMotionFlags</div></div></div>
@@ -17307,7 +17185,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <strong>WindowMovement</strong>
 <ul class="enum-list">
 <li><span class='enum-hex'>0xFC</span> <span class='enum-dec'>(252)</span> = closed</li>
-<li><span class='enum-hex'>0xFD</span> <span class='enum-dec'>(253)</span> = moving</li>
+<li><span class='enum-hex'>0xFD</span> <span class='enum-dec'>(253)</span> = partly_open</li>
 <li><span class='enum-hex'>0xFE</span> <span class='enum-dec'>(254)</span> = open</li>
 </ul>
 </td>
@@ -17353,7 +17231,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>3 signals</span>
 </div>
 </div>
-<div class='comment'>0x3B7 (Gate1): RL (driver rear) Window position feedback. WindowPosition(B0): 0=closed to 87=fully open. WindowMovement(B1): 0xFC=closed, 0xFD=moving, 0xFE=open. WindowMotionFlags(B2): motion state bits. HIL-validated from Windows_cycle.log (limited data captured)</div>
+<div class='comment'>0x3B7 (Gate1): position of the driver rear window. WindowPosition: 0 closed, about 83 to 88 fully open. WindowMovement is a state, not a movement: F0 closed, F1 partly open, F2 fully open; F4 (closed) and F5 (partly open) seen in a few frames, the extra bit is not known. WindowMotionFlags not decoded.</div>
 <div class="hexrow"><span class='hb hb-known'>00</span><span class='hb hb-known'>F0</span><span class='hb hb-known'>F8</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>WindowPosition</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>WindowMovement</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>WindowMotionFlags</div></div></div>
@@ -17380,9 +17258,11 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <td data-label="Signal">
 <strong>WindowMovement</strong>
 <ul class="enum-list">
-<li><span class='enum-hex'>0xFC</span> <span class='enum-dec'>(252)</span> = closed</li>
-<li><span class='enum-hex'>0xFD</span> <span class='enum-dec'>(253)</span> = moving</li>
-<li><span class='enum-hex'>0xFE</span> <span class='enum-dec'>(254)</span> = open</li>
+<li><span class='enum-hex'>0xF0</span> <span class='enum-dec'>(240)</span> = closed</li>
+<li><span class='enum-hex'>0xF1</span> <span class='enum-dec'>(241)</span> = partly_open</li>
+<li><span class='enum-hex'>0xF2</span> <span class='enum-dec'>(242)</span> = open</li>
+<li><span class='enum-hex'>0xF4</span> <span class='enum-dec'>(244)</span> = closed_bit2</li>
+<li><span class='enum-hex'>0xF5</span> <span class='enum-dec'>(245)</span> = partly_open_bit2</li>
 </ul>
 </td>
 <td data-label="Position">
@@ -17427,7 +17307,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>3 signals</span>
 </div>
 </div>
-<div class='comment'>0x3B8 (FRM — Footwell Module): FR (passenger front) Window position feedback. WindowPosition(B0): 0=closed to 87=fully open. WindowMovement(B1): 0xFC=closed, 0xFD=moving, 0xFE=open. WindowMotionFlags(B2): motion state bits. HIL-validated from Windows_cycle.log</div>
+<div class='comment'>0x3B8 (FRM): position of the passenger front window. WindowPosition: 0 closed, about 83 to 88 fully open. WindowMovement is a state, not a movement: FC closed, FD partly open, FE fully open. WindowMotionFlags not decoded.</div>
 <div class="hexrow"><span class='hb hb-known'>00</span><span class='hb hb-known'>FC</span><span class='hb hb-known'>E0</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>WindowPosition</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>WindowMovement</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>WindowMotionFlags</div></div></div>
@@ -17455,7 +17335,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <strong>WindowMovement</strong>
 <ul class="enum-list">
 <li><span class='enum-hex'>0xFC</span> <span class='enum-dec'>(252)</span> = closed</li>
-<li><span class='enum-hex'>0xFD</span> <span class='enum-dec'>(253)</span> = moving</li>
+<li><span class='enum-hex'>0xFD</span> <span class='enum-dec'>(253)</span> = partly_open</li>
 <li><span class='enum-hex'>0xFE</span> <span class='enum-dec'>(254)</span> = open</li>
 </ul>
 </td>
@@ -17501,7 +17381,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>3 signals</span>
 </div>
 </div>
-<div class='comment'>0x3B9 (Gate1): RR (passenger rear) Window position feedback. WindowPosition(B0): 0=closed to 87=fully open. WindowMovement(B1): 0xFC=closed, 0xFD=moving, 0xFE=open. WindowMotionFlags(B2): motion state bits. HIL-validated from Windows_cycle.log (no data on this HIL setup)</div>
+<div class='comment'>0x3B9 (Gate1): position of the passenger rear window. WindowPosition: 0 closed, about 83 to 88 fully open. WindowMovement is a state, not a movement: F0 closed, F1 partly open, F2 fully open; F4 (closed) and F5 (partly open) seen in a few frames, the extra bit is not known. WindowMotionFlags not decoded.</div>
 <div class="hexrow"><span class='hb hb-known'>00</span><span class='hb hb-known'>F0</span><span class='hb hb-known'>F8</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>WindowPosition</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>WindowMovement</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>WindowMotionFlags</div></div></div>
@@ -17528,9 +17408,11 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <td data-label="Signal">
 <strong>WindowMovement</strong>
 <ul class="enum-list">
-<li><span class='enum-hex'>0xFC</span> <span class='enum-dec'>(252)</span> = closed</li>
-<li><span class='enum-hex'>0xFD</span> <span class='enum-dec'>(253)</span> = moving</li>
-<li><span class='enum-hex'>0xFE</span> <span class='enum-dec'>(254)</span> = open</li>
+<li><span class='enum-hex'>0xF0</span> <span class='enum-dec'>(240)</span> = closed</li>
+<li><span class='enum-hex'>0xF1</span> <span class='enum-dec'>(241)</span> = partly_open</li>
+<li><span class='enum-hex'>0xF2</span> <span class='enum-dec'>(242)</span> = open</li>
+<li><span class='enum-hex'>0xF4</span> <span class='enum-dec'>(244)</span> = closed_bit2</li>
+<li><span class='enum-hex'>0xF5</span> <span class='enum-dec'>(245)</span> = partly_open_bit2</li>
 </ul>
 </td>
 <td data-label="Position">
@@ -17701,7 +17583,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>1 signals</span>
 </div>
 </div>
-<div class='comment'>0x3BE (CAS): Power running time Fields named after functions of the CIC (e.g. PowerFollowUpTime): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.</div>
+<div class='comment'>0x3BE (CAS): time left until the consumers are switched off. Counts down by 1 every 10 s after the car is switched off, from 179 (about 30 min). FE FF (40940 s): not counting.</div>
 <div class="hexrow"><span class='hb hb-known'>FE</span><span class='hb hb-known'>FF</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>PowerFollowUpTime</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>PowerFollowUpTime</div></div></div>
@@ -17716,12 +17598,12 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <div class='human-pos'>B0..B1 (12b LE, 2 bytes)</div>
 <div class='dbc-pos'>DBC: 0|12</div>
 </td>
-<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned<br>Unit: s</td>
 <td data-label="Scale">
-<div class='formula'>raw value</div>
-<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
+<div class='formula'>raw &times; 10 = <em>s</em></div>
+<div class='dbc-scale'>Factor <code>10</code> Offset <code>0</code></div>
 </td>
-<td data-label="Range"><code>[0 .. 4095]</code></td>
+<td data-label="Range"><code>[0 .. 40950]</code></td>
 <td data-label="Rx">CIC</td>
 </tr>
 </tbody>
@@ -18407,6 +18289,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <tr>
 <td data-label="Signal">
 <strong>ConfigLM_4</strong>
+<div class='signal-comment'>PROBABLE, from statistics of logs, not verified: time of the home lighting in seconds, 40, 50 and 60 seen</div>
 </td>
 <td data-label="Position">
 <div class='human-pos'>B1 (full byte)</div>
