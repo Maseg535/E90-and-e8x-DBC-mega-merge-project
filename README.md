@@ -15,6 +15,18 @@ captured signal definitions from real vehicle and HIL (Hardware-in-the-Loop) ben
 
 ---
 
+## Update of 2027-01-02, second part: data from the firmware of the units
+
+Now 421 messages, 1019 signals. Source: firmware of CIC, cluster, CAS, climate control, footwell module, iDrive controller and seat module.
+
+- **Lengths of 44 messages corrected.** They had the default of 8 bytes because nobody had seen them on the bus. The length now comes from the unit that sends the message. Where a message is also in our logs, firmware and logs agree in 95 of 95 cases.
+- **Fields of the messages that the CIC sends** (climate settings, trip computer, time and date, chassis, navigation data and others), about 140 new signals. Place and width come from the gateway table of the CIC. Checked against about 117,000 logged frames: no bit changes outside these fields. The meaning is known only where the message mirrors a known status message; numbers in the other names are start bits.
+- **`0x21A` lamps**: `LightsByte0` and `LightsByte1` are split into single lamps (`DippedBeam`, `MainBeam`, `SideLights`, `BrakeLights`, `ReverseLight` and others). Check your code if you use the old names.
+- **`0x1B4`**: lamps of the handbrake and the DSC.
+- **Senders corrected** for 36 messages, for example `0x1B4` comes from the cluster. What was marked `CCC` and is in the table of the CIC now says `CIC`.
+- **Receivers added** to about 325 signals, from the receive tables of the units.
+- **11 new messages**, among them `0x3AE`, `0x3CA`, `0x3F0`.
+
 ## Update of 2027-01-02
 
 Checked against 55 more logs. Now 410 messages, 839 signals.
