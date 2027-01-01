@@ -15,6 +15,19 @@ captured signal definitions from real vehicle and HIL (Hardware-in-the-Loop) ben
 
 ---
 
+## Update of 2027-01-02, third part: junction box, roof unit, DSC
+
+Now 421 messages, 1048 signals. Source: firmware of the junction box (JBBF81 and JBBFR3 of the LCI), roof unit FZD, DSC, climate control and footwell module. Lengths from the firmware agree with our logs for 126 of 127 messages.
+
+- **Correction of the second part**: `0x22A` and `0x232` are sent by the junction box (`Gate1`), not by the seat modules.
+- **Rear windows `0x3B7`, `0x3B9`**: F4, F5, F6 mean the same as F0, F1, F2. If your code waits for F0 only, it misses a closed window. Compare only the two lowest bits. The extra bit repeats `WindowMode` of `0x26E`.
+- **Window switches in the rear doors**: `RearDrvWindow` in `0x0FC`, `RearPasWindow` in `0x0FD`, same numbers as in `0x0FA`.
+- **First fields from the code of the units**: fog light buttons `0x224`, `0x22C`, seat heating buttons `0x1E7`, `0x1E8`, park distance button `0x317`, convertible top `0x305`, `0x307`, rear blind `0x26D`, vehicle tilt `0x306`, water pump and water valve `0x2CF`, `0x3B5`, sunroof switch `0x1F8`, faults of the fuel sensors `0x349`. Most of these were never seen moving in a log.
+- **11 lengths corrected**: `0x0E1`, `0x0FC`, `0x0FD`, `0x1A3`, `0x1F8`, `0x1FC`, `0x206`, `0x310`, `0x326`, `0x32D`, `0x3B5`.
+- **Way through the junction box**: the comments of 81 messages say whether it passes them from K-CAN to PT-CAN or back.
+- **Cycle times** (`GenMsgCycleTime`) for 66 messages, measured on the K-CAN of an E90 LCI. On PT-CAN the same message can be faster.
+- **Receivers** added to about 280 more signals.
+
 ## Update of 2027-01-02, second part: data from the firmware of the units
 
 Now 421 messages, 1019 signals. Source: firmware of CIC, cluster, CAS, climate control, footwell module, iDrive controller and seat module.
