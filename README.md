@@ -59,7 +59,7 @@ This DBC is derived from and extends the following sources:
 
 ### GitHub Repositories
 - **[opendbc-BMW-E8x-E9x](https://github.com/dzid26/opendbc-BMW-E8x-E9x)** by dzid26 — primary base (MIT)
-- **[canbus](https://github.com/nberlette/canbus)** by nberlette — additional E90 signals
+- **[canbus](https://github.com/nberlette/canbus)** by nberlette — additional E90 signals (MIT)
 - **[E65_ReverseEngineering](https://github.com/HeinrichG-V12/E65_ReverseEngineering)** by HeinrichG-V12
 
 ### Websites and Forums
@@ -88,5 +88,5 @@ This DBC is derived from and extends the following sources:
 
 MIT — see [LICENSE](LICENSE).
 
-Derivative work based on [opendbc-BMW-E8x-E9x](https://github.com/dzid26/opendbc-BMW-E8x-E9x) (MIT).
+Derivative work based on [opendbc-BMW-E8x-E9x](https://github.com/dzid26/opendbc-BMW-E8x-E9x) (MIT, Copyright (c) 2020, Comma.ai, Inc.), with signals from [canbus](https://github.com/nberlette/canbus) (MIT, Copyright (c) 2022 Nicholas Berlette).
 Original copyright remains with respective authors.
