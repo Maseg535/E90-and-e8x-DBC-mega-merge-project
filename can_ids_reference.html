@@ -140,7 +140,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <p class="to-projects"><a href="#projects">Our other public projects &darr;</a></p>
 <div class="meta">
 <span>Source: bmw_e9x_e8x1_merged.dbc</span>
-<span>Generated: 2027-01-01 22:58:31</span>
+<span>Generated: 2027-01-02 16:30:35</span>
 <span>Messages: 431</span>
 <span>Signals: 1172</span>
 </div>
@@ -12960,7 +12960,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>8 signals</span>
 </div>
 </div>
-<div class='comment'>Sent by the CIC. Place and width of the fields from the CIC gateway table v41 (CI62F1 A9257183), unused bits are 1; numbers in the names are the start bits, meaning not checked. Not seen in our logs.</div>
+<div class='comment'>Sent by the CIC. Place and width of the fields from the CIC gateway table v41 (CI62F1 A9257183), unused bits are 1; numbers in the names are the start bits, meaning not checked. Resets the trip computer: seen once on an E90 LCI as BE FE FF FE FF 2E after a press of the iDrive controller. 0.3 s later the BC1 values in 0x362 and the trip in 0x35E and 0x360 went to no value, the BC2 values stayed. Which bits choose what to reset is not known.</div>
 <div class="hexrow"><span class='hb hb-known'>31</span><span class='hb hb-known'>00</span><span class='hb hb-known'>F0</span><span class='hb hb-known'>00</span><span class='hb hb-known'>00</span><span class='hb hb-known'>E3</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>OperationBordcomputer_0, OperationBordcomputer_6</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>OperationBordcomputer_8</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>OperationBordcomputer_16</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B3</div><div class='byte-sigs'>OperationBordcomputer_24</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B4</div><div class='byte-sigs'>OperationBordcomputer_32</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B5</div><div class='byte-sigs'>OperationBordcomputer_40, OperationBordcomputer_44</div></div></div>
@@ -15532,7 +15532,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>0 signals</span>
 </div>
 </div>
-<div class='comment'>0x311: Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN.</div>
+<div class='comment'>0x311: Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN. Never seen on our E90 LCI, also not in a log of the first start after refuelling, which began shortly after the cluster had noticed the fuel. Newer cars can reset the trip computer after refuelling.</div>
 <div class="hexrow"><span class='hb hb-unknown'>00</span><span class='hb hb-unknown'>F0</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-empty'><div class='byte-idx'>B0</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B1</div><div class='byte-sigs'>&mdash;</div></div></div>
@@ -16624,7 +16624,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>7 signals</span>
 </div>
 </div>
-<div class='comment'>0x330 (Kombi): odometer, fuel and remaining range. DLC 8, 10 s and on change. Range is km, not miles: checked against tank contents and the owner app. Layout: CIC gateway table v41 (CI62F1 A9257183), values: E90 LCI logs. Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN.</div>
+<div class='comment'>0x330 (Kombi): odometer, fuel and remaining range. DLC 8, 10 s and on change. Range is km, not miles: checked against tank contents and the owner app. Layout: CIC gateway table v41 (CI62F1 A9257183), values: E90 LCI logs. Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN. After refuelling the cluster counts FuelLevel up by 1 L every 0.75 s and sends the frame every 0.25 s meanwhile, also with the ignition off. Otherwise a rise of 1 L takes tens of seconds.</div>
 <div class="hexrow"><span class='hb hb-known'>CD</span><span class='hb hb-known'>3B</span><span class='hb hb-known'>04</span><span class='hb hb-known'>20</span><span class='hb hb-known'>00</span><span class='hb hb-known'>3B</span><span class='hb hb-known'>2C</span><span class='hb hb-known'>12</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>Odometer_km</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>Odometer_km</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>Odometer_km</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B3</div><div class='byte-sigs'>FuelLevel</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B4</div><div class='byte-sigs'>FuelLevelLeft</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B5</div><div class='byte-sigs'>FuelLevelRight</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B6</div><div class='byte-sigs'>RangeStatus_48, RangeStatus_50, RemainingRange_km</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B7</div><div class='byte-sigs'>RemainingRange_km</div></div></div>
@@ -18003,7 +18003,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>4 signals</span>
 </div>
 </div>
-<div class='comment'>0x349 (Gate1): Raw fuel level sensor data (left and right tank floats) DLC 5. 0xFFFF in either value: no data.</div>
+<div class='comment'>0x349 (Gate1): Raw fuel level sensor data (left and right tank floats) DLC 5. 0xFFFF in either value: no data. Raw reading, not litres: about 510 with an empty half, 9930 left and 9960 right with a full tank. The curve is not straight. For litres take 0x330.</div>
 <div class="hexrow"><span class='hb hb-known'>FE</span><span class='hb hb-known'>01</span><span class='hb hb-known'>7E</span><span class='hb hb-known'>16</span><span class='hb hb-known'>00</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>FuelSensorLeft</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>FuelSensorLeft</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>FuelSensorRight</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B3</div><div class='byte-sigs'>FuelSensorRight</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B4</div><div class='byte-sigs'>FuelSensorLeftFault, FuelSensorRightFault</div></div></div>
@@ -18018,12 +18018,12 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <div class='human-pos'>B0..B1 (16b LE, 2 bytes)</div>
 <div class='dbc-pos'>DBC: 0|16</div>
 </td>
-<td data-label="Format">Intel (little-endian)<br>Unsigned<br>Unit: L</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
 <td data-label="Scale">
-<div class='formula'>raw &times; 0.006249 = <em>L</em></div>
-<div class='dbc-scale'>Factor <code>0.006249</code> Offset <code>0</code></div>
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
 </td>
-<td data-label="Range"><code>[0 .. 62.5]</code></td>
+<td data-label="Range"><code>[0 .. 65535]</code></td>
 <td data-label="Rx">Kombi</td>
 </tr>
 <tr>
@@ -18034,12 +18034,12 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <div class='human-pos'>B2..B3 (16b LE, 2 bytes)</div>
 <div class='dbc-pos'>DBC: 16|16</div>
 </td>
-<td data-label="Format">Intel (little-endian)<br>Unsigned<br>Unit: L</td>
+<td data-label="Format">Intel (little-endian)<br>Unsigned</td>
 <td data-label="Scale">
-<div class='formula'>raw &times; 0.006249 = <em>L</em></div>
-<div class='dbc-scale'>Factor <code>0.006249</code> Offset <code>0</code></div>
+<div class='formula'>raw value</div>
+<div class='dbc-scale'>Factor <code>1</code> Offset <code>0</code></div>
 </td>
-<td data-label="Range"><code>[0 .. 62.5]</code></td>
+<td data-label="Range"><code>[0 .. 65535]</code></td>
 <td data-label="Rx">Kombi</td>
 </tr>
 <tr>
@@ -18775,6 +18775,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>4 signals</span>
 </div>
 </div>
+<div class='comment'>0x35E (Kombi): time and distance of the trip. After a reset by 0x2B8: hours 0xFFD, minutes 0xFD, distance 0xFFFD, no value.</div>
 <div class="hexrow"><span class='hb hb-known'>0D</span><span class='hb hb-known'>F0</span><span class='hb hb-known'>15</span><span class='hb hb-known'>93</span><span class='hb hb-known'>00</span><span class='hb hb-known'>F1</span><span class='hb hb-known'>D8</span><span class='hb hb-unknown'>FF</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>TripHours</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>TripHours</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>TripMinutes</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B3</div><div class='byte-sigs'>TripDistance_km</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B4</div><div class='byte-sigs'>TripDistance_km</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B5</div><div class='byte-sigs'>TripData_40</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B6</div><div class='byte-sigs'>TripData_40</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B7</div><div class='byte-sigs'>&mdash;</div></div></div>
@@ -18861,7 +18862,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>5 signals</span>
 </div>
 </div>
-<div class='comment'>0x360: Fields named after functions of the CIC (e.g. BordcomputerTravelStart): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.</div>
+<div class='comment'>0x360: Fields named after functions of the CIC (e.g. BordcomputerTravelStart): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. All values go to no value (0xFD) when 0x2B8 resets the trip computer.</div>
 <div class="hexrow"><span class='hb hb-known'>FD</span><span class='hb hb-known'>FD</span><span class='hb hb-unknown'>FF</span><span class='hb hb-known'>FD</span><span class='hb hb-known'>DF</span><span class='hb hb-known'>FD</span><span class='hb hb-known'>FF</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>BordcomputerTravelStart_3</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>BordcomputerTravelStart_4</div></div><div class='byte-cell byte-empty'><div class='byte-idx'>B2</div><div class='byte-sigs'>&mdash;</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B3</div><div class='byte-sigs'>BordcomputerTravelStart_2</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B4</div><div class='byte-sigs'>BordcomputerTravelStart_5</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B5</div><div class='byte-sigs'>BordcomputerTravelStart_1</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B6</div><div class='byte-sigs'>BordcomputerTravelStart_1</div></div></div>
@@ -18962,7 +18963,7 @@ td code{font-family:Consolas,Monaco,monospace;background:#f8fafc;padding:2px 4px
 <span class='badge'>6 signals</span>
 </div>
 </div>
-<div class='comment'>0x362 (Kombi): average speed and consumption of the two trip computers. DLC 7, 5 s. Consumption is in tenths of l/100km, confirmed against the instrument cluster by the owner 2026-12-31. The former factor 0.0625 was wrong.</div>
+<div class='comment'>0x362 (Kombi): average speed and consumption of the two trip computers. DLC 7, 5 s. Consumption is in tenths of l/100km, confirmed against the instrument cluster by the owner 2026-12-31. The former factor 0.0625 was wrong. 0x2B8 can reset the BC1 values.</div>
 <div class="hexrow"><span class='hb hb-known'>93</span><span class='hb hb-known'>D0</span><span class='hb hb-known'>09</span><span class='hb hb-known'>98</span><span class='hb hb-known'>A0</span><span class='hb hb-known'>08</span><span class='hb hb-known'>E5</span></div>
 <div class='bytemap-label'>Byte layout</div>
 <div class="bytemap"><div class='byte-cell byte-used'><div class='byte-idx'>B0</div><div class='byte-sigs'>AvgSpeed_BC2_kmh</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B1</div><div class='byte-sigs'>AvgSpeed_BC2_kmh, AvgConsumption_BC2</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B2</div><div class='byte-sigs'>AvgConsumption_BC2</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B3</div><div class='byte-sigs'>AvgSpeed_BC1_kmh</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B4</div><div class='byte-sigs'>AvgSpeed_BC1_kmh, AvgConsumption_BC1</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B5</div><div class='byte-sigs'>AvgConsumption_BC1</div></div><div class='byte-cell byte-used'><div class='byte-idx'>B6</div><div class='byte-sigs'>AvgStatus_48, AvgStatus_50</div></div></div>
