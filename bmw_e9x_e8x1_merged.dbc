@@ -1253,8 +1253,8 @@ BO_ 840 NavGraph_Alignment_348: 8 CIC
  SG_ Nav348_56 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
 BO_ 841 Raw_data_level_tank: 5 Gate1
- SG_ FuelSensorLeft : 0|16@1+ (0.006249,0) [0|62.5] "L" Kombi
- SG_ FuelSensorRight : 16|16@1+ (0.006249,0) [0|62.5] "L" Kombi
+ SG_ FuelSensorLeft : 0|16@1+ (1,0) [0|65535] "" Kombi
+ SG_ FuelSensorRight : 16|16@1+ (1,0) [0|65535] "" Kombi
  SG_ FuelSensorLeftFault : 32|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ FuelSensorRightFault : 36|4@1+ (1,0) [0|15] "" Vector__XXX
 
@@ -2197,7 +2197,7 @@ CM_ SG_ 790 setMe_0x3FFF "All ones";
 CM_ BO_ 797 "0x31D (DSC): Tire pressure status Fields named after functions of the CIC (e.g. RPAStatus): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. Passed on by the junction box (JBBFR3) from PT-CAN to K-CAN.";
 CM_ BO_ 814 "0x32E (IHKA — Automatic Climate Control): Climate internal control info. B0=LightSensor (dash dimming, 0-16). B3=IRTempSensor (interior cabin IR temp, formula raw*0.1+6=degC): HIL-observed 15.0C at cold start (14C ambient) rising to 16.5C after 10 min, 21.0C with cabin warmed by heater — physically consistent, best available interior temp signal on K-CAN. Formula and byte confirmed from loopybunny source + HIL 2026-03-24 cross-validation. B4=SolarSensor (0-255, raw lux proxy). NOTE: prior CM_ incorrectly cited this as 0x328 — correct hex ID is 0x32E. Source: loopybunny.co.uk/CarPC + HIL 2026-03-24 Fields named after functions of the CIC (e.g. TemperatureInside): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 823 "0x337 (DME): Fuel control status";
-CM_ BO_ 841 "0x349 (Gate1): Raw fuel level sensor data (left and right tank floats) DLC 5. 0xFFFF in either value: no data.";
+CM_ BO_ 841 "0x349 (Gate1): Raw fuel level sensor data (left and right tank floats) DLC 5. 0xFFFF in either value: no data. Raw reading, not litres: about 510 with an empty half, 9930 left and 9960 right with a full tank. The curve is not straight. For litres take 0x330.";
 CM_ BO_ 847 "0x34F (Gate1): Handbrake lever contact. B0 bit0=Handbrake_pushed_down (1=lever down/released), B0 bit1=Handbrake_pulled_up (1=lever up/engaged). Exactly one bit active at a time. 0xFE=engaged, 0xFD=released. Validated across all HIL sessions: stationary sessions=0xFE, driving sessions=0xFD. Source: 5ninutes_Full_Run_Cycle.log HIL capture";
 CM_ BO_ 884 "0x374 (DSC): Wheel tolerance adjustment";
 CM_ BO_ 896 "0x380 (CAS): Chassis / VIN number — bytes 0-6 are ASCII characters of VIN digits. Source: loopybunny.co.uk/CarPC Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN.";
@@ -2293,14 +2293,15 @@ CM_ SG_ 816 FuelLevelLeft "Left half of the tank; left and right add up to FuelL
 CM_ SG_ 816 RangeStatus_48 "Not decoded, 0 in all logs";
 CM_ SG_ 816 RangeStatus_50 "Not decoded, 3 in all logs";
 CM_ SG_ 816 RemainingRange_km "12 bits, whole km. Same number as RemainingRange in 0x366";
-CM_ BO_ 816 "0x330 (Kombi): odometer, fuel and remaining range. DLC 8, 10 s and on change. Range is km, not miles: checked against tank contents and the owner app. Layout: CIC gateway table v41 (CI62F1 A9257183), values: E90 LCI logs. Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN.";
+CM_ BO_ 816 "0x330 (Kombi): odometer, fuel and remaining range. DLC 8, 10 s and on change. Range is km, not miles: checked against tank contents and the owner app. Layout: CIC gateway table v41 (CI62F1 A9257183), values: E90 LCI logs. Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN. After refuelling the cluster counts FuelLevel up by 1 L every 0.75 s and sends the frame every 0.25 s meanwhile, also with the ignition off. Otherwise a rise of 1 L takes tens of seconds.";
 CM_ SG_ 862 TripDistance_km "16 bits, so it does not wrap at 255 km";
 CM_ SG_ 862 TripData_40 "Not decoded, 0xD8F1 in all logs";
 CM_ SG_ 866 AvgSpeed_BC2_kmh "12 bits, tenths. Above 0xFFC: not available";
 CM_ SG_ 866 AvgConsumption_BC2 "12 bits, tenths. Above 0xFFC: not available";
 CM_ SG_ 866 AvgSpeed_BC1_kmh "12 bits, tenths. Above 0xFFC: not available";
 CM_ SG_ 866 AvgConsumption_BC1 "12 bits, tenths. Above 0xFFC: not available";
-CM_ BO_ 866 "0x362 (Kombi): average speed and consumption of the two trip computers. DLC 7, 5 s. Consumption is in tenths of l/100km, confirmed against the instrument cluster by the owner 2026-12-31. The former factor 0.0625 was wrong.";
+CM_ BO_ 862 "0x35E (Kombi): time and distance of the trip. After a reset by 0x2B8: hours 0xFFD, minutes 0xFD, distance 0xFFFD, no value.";
+CM_ BO_ 866 "0x362 (Kombi): average speed and consumption of the two trip computers. DLC 7, 5 s. Consumption is in tenths of l/100km, confirmed against the instrument cluster by the owner 2026-12-31. The former factor 0.0625 was wrong. 0x2B8 can reset the BC1 values.";
 CM_ SG_ 870 ExternalTemp "Same raw value as OutsideTemp in 0x2CA, offset -40. The former -41 was wrong";
 CM_ SG_ 870 RemainingRange "Whole km. Same number as in 0x330";
 CM_ BO_ 870 "0x366 (Kombi): outside temperature and remaining range. DLC 4, 5 s. Layout: CIC gateway table v41 (CI62F1 A9257183).";
@@ -2393,7 +2394,7 @@ CM_ BO_ 794 "0x31A: Fields named after functions of the CIC (e.g. ECOButton): pl
 CM_ BO_ 796 "0x31C: Fields named after functions of the CIC (e.g. RDCStatus): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN. Length and fields agree with the code of the tyre pressure unit RDC.";
 CM_ BO_ 826 "0x33A: Fields named after functions of the CIC (e.g. MonitorStatusFront): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 860 "0x35C: Fields named after functions of the CIC (e.g. BordcomputerStatus): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
-CM_ BO_ 864 "0x360: Fields named after functions of the CIC (e.g. BordcomputerTravelStart): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
+CM_ BO_ 864 "0x360: Fields named after functions of the CIC (e.g. BordcomputerTravelStart): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. All values go to no value (0xFD) when 0x2B8 resets the trip computer.";
 CM_ BO_ 868 "0x364: Fields named after functions of the CIC (e.g. BordcomputerArrival): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
 CM_ BO_ 869 "0x365: Fields named after functions of the CIC (e.g. PDCDistanceFront): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked. From the code of the parking unit PDC84. 254: no sensor at this place. The message name comes from older lists and does not fit, this is the distance of the parking sensors, front.";
 CM_ BO_ 871 "0x367: Fields named after functions of the CIC (e.g. BOSExternalDisplay): place and width from the CIC gateway table v41 (CI62F1 A9257183), scale and use on the E90 not checked.";
@@ -2482,7 +2483,7 @@ CM_ BO_ 604 "Sent by the CIC. Place and width of the fields from the CIC gateway
 CM_ BO_ 617 "Sent by the CIC. Place and width of the fields from the CIC gateway table v41 (CI62F1 A9257183), unused bits are 1; numbers in the names are the start bits, meaning not checked. Not seen in our logs.";
 CM_ BO_ 636 "Sent by the CIC. Place and width of the fields from the CIC gateway table v41 (CI62F1 A9257183), unused bits are 1; numbers in the names are the start bits, meaning not checked. Not seen in our logs.";
 CM_ BO_ 674 "Sent by the CIC. Place and width of the fields from the CIC gateway table v41 (CI62F1 A9257183), unused bits are 1; names and scale taken over from 0x2F0, which has the same layout. Not seen in our logs.";
-CM_ BO_ 696 "Sent by the CIC. Place and width of the fields from the CIC gateway table v41 (CI62F1 A9257183), unused bits are 1; numbers in the names are the start bits, meaning not checked. Not seen in our logs.";
+CM_ BO_ 696 "Sent by the CIC. Place and width of the fields from the CIC gateway table v41 (CI62F1 A9257183), unused bits are 1; numbers in the names are the start bits, meaning not checked. Resets the trip computer: seen once on an E90 LCI as BE FE FF FE FF 2E after a press of the iDrive controller. 0.3 s later the BC1 values in 0x362 and the trip in 0x35E and 0x360 went to no value, the BC2 values stayed. Which bits choose what to reset is not known.";
 CM_ BO_ 710 "Sent by the CIC. Place and width of the fields from the CIC gateway table v41 (CI62F1 A9257183), unused bits are 1; numbers in the names are the start bits, meaning not checked. Not seen in our logs.";
 CM_ BO_ 718 "Sent by the CIC. Place and width of the fields from the CIC gateway table v41 (CI62F1 A9257183), unused bits are 1; numbers in the names are the start bits, meaning not checked. Table checked against logs of an E90 LCI.";
 CM_ BO_ 787 "Sent by the CIC. Place and width of the fields from the CIC gateway table v41 (CI62F1 A9257183), unused bits are 1; numbers in the names are the start bits, meaning not checked. Not seen in our logs.";
@@ -2536,7 +2537,7 @@ CM_ BO_ 756 "0x2F4: From the code of the climate control. Only bits 4 and 5 were
 CM_ BO_ 504 "0x1F8: From the code of the roof unit FZD81. Switch of the sunroof, one code for each position of the switch, codes not known. Byte 1 always 0xFF.";
 CM_ SG_ 622 WindowMode "From the code of the junction box JBBF81. When it is 1 the rear windows report F4, F5 instead of F0, F1 in 0x3B7 and 0x3B9: 441 of 441 frames in our logs. Meaning of the mode not known, seen as byte 3 = 50 and 52";
 CM_ BO_ 793 "0x319: In the firmware both the cluster and the junction box can send it.";
-CM_ BO_ 785 "0x311: Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN.";
+CM_ BO_ 785 "0x311: Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN. Never seen on our E90 LCI, also not in a log of the first start after refuelling, which began shortly after the cluster had noticed the fuel. Newer cars can reset the trip computer after refuelling.";
 CM_ BO_ 793 "0x319: Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN.";
 CM_ BO_ 917 "0x395: Passed on by the junction box (JBBFR3) from K-CAN to PT-CAN.";
 CM_ BO_ 169 "0x0A9: Passed on by the junction box (JBBFR3) from PT-CAN to K-CAN.";

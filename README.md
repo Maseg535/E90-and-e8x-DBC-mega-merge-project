@@ -15,6 +15,14 @@ captured signal definitions from real vehicle and HIL (Hardware-in-the-Loop) ben
 
 ---
 
+## Update of 2027-01-02, fifth part: refuelling and trip computer
+
+Source: a log of the first start after filling up, E90 LCI.
+
+- **Changed scale**: `FuelSensorLeft` and `FuelSensorRight` in `0x349` are raw readings without a unit. The former factor to litres was wrong, it gave 62 L for each half of the tank. For litres take `0x330`.
+- **`0x2B8`** from the head unit resets the trip computer, one frame seen.
+- **`0x330`**: how refuelling looks in it is described in the comment.
+
 ## Update of 2027-01-02, fourth part: units that many cars do not have
 
 Now 431 messages, 1172 signals. Source: firmware of the parking unit, camera with guide lines (TRSVC), tyre pressure (RDC), high beam assistant (FLA), radar cruise control (ACC, LDM), seats with memory, passive access (PGS), alarm (DWA), trailer, damper control, active steering, transfer case and soft top. **These units are not in our car. Places, widths and lengths come from the code; the meaning is often unknown, then the name ends in the start bit.**
